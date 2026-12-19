@@ -1,0 +1,438 @@
+{
+  "syncedAt": "2026-12-19T14:16:01.418Z",
+  "reposScanned": 32,
+  "reposSucceeded": 32,
+  "reposFailed": 0,
+  "totalImportedSkills": 746,
+  "duplicatesSkipped": 21,
+  "flaggedSkills": 52,
+  "categoryCounts": {
+    "graphic-design": 12,
+    "web-design": 113,
+    "software-engineering": 371,
+    "data-ai": 46,
+    "devops-cloud": 23,
+    "research-productivity": 147,
+    "security-re": 27,
+    "game-development": 6,
+    "3d-design": 1
+  },
+  "repoReports": [
+    {
+      "id": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "status": "ok",
+      "commit": "0e3b53b6ee21e4c5e7c2b8a0a2daf55238f98eb2",
+      "license": "MIT",
+      "skillsFound": 13,
+      "skillsImported": 7
+    },
+    {
+      "id": "deadinternetstudios/100x-engineer-skill",
+      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+      "status": "ok",
+      "commit": "da712c6837d124af7c20973864f88b0b5ded832a",
+      "license": "MIT",
+      "skillsFound": 27,
+      "skillsImported": 15
+    },
+    {
+      "id": "ciembor/agent-rules-books",
+      "url": "https://github.com/ciembor/agent-rules-books",
+      "status": "ok",
+      "commit": "893a88a6fce3a80c565bf39ac65021b43a8b2990",
+      "license": "MIT",
+      "skillsFound": 14,
+      "skillsImported": 14
+    },
+    {
+      "id": "borghei/claude-skills",
+      "url": "https://github.com/borghei/Claude-Skills",
+      "status": "ok",
+      "commit": "8af464db1719d78007b18bb60079f805ab857739",
+      "license": "Other",
+      "skillsFound": 411,
+      "skillsImported": 411
+    },
+    {
+      "id": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "status": "ok",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "UNKNOWN",
+      "skillsFound": 20,
+      "skillsImported": 20
+    },
+    {
+      "id": "vercel-labs/agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "status": "ok",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "license": "UNKNOWN",
+      "skillsFound": 9,
+      "skillsImported": 9
+    },
+    {
+      "id": "google-labs-code/stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "status": "ok",
+      "commit": "10b1e077b1f59054af29a3bce87988741f4784e3",
+      "license": "Apache-2.0",
+      "skillsFound": 16,
+      "skillsImported": 16
+    },
+    {
+      "id": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "status": "ok",
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "license": "MIT",
+      "skillsFound": 23,
+      "skillsImported": 23
+    },
+    {
+      "id": "ibelick/ui-skills",
+      "url": "https://github.com/ibelick/ui-skills",
+      "status": "ok",
+      "commit": "5087a0ab5b73590855296d5dd929caf71312b19e",
+      "license": "MIT",
+      "skillsFound": 0,
+      "skillsImported": 0
+    },
+    {
+      "id": "jakubkrehel/make-interfaces-feel-better",
+      "url": "https://github.com/jakubkrehel/make-interfaces-feel-better",
+      "status": "ok",
+      "commit": "2a1d3affe5ba207b68e084feef52b3254e9f7485",
+      "license": "MIT",
+      "skillsFound": 1,
+      "skillsImported": 1
+    },
+    {
+      "id": "nutlope/hallmark",
+      "url": "https://github.com/Nutlope/hallmark",
+      "status": "ok",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "license": "MIT",
+      "skillsFound": 1,
+      "skillsImported": 1
+    },
+    {
+      "id": "miqdadbadjuber/anti-slop",
+      "url": "https://github.com/miqdadbadjuber/anti-slop",
+      "status": "ok",
+      "commit": "37bbd153a9b41714acf04772ed0b6cb20660a234",
+      "license": "MIT",
+      "skillsFound": 7,
+      "skillsImported": 7
+    },
+    {
+      "id": "marvkr/better-design",
+      "url": "https://github.com/marvkr/better-design",
+      "status": "ok",
+      "commit": "606e6f7e1f12414a605d9f04dd153cb9bb8647bd",
+      "license": "MIT",
+      "skillsFound": 2,
+      "skillsImported": 2
+    },
+    {
+      "id": "leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "status": "ok",
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "license": "MIT",
+      "skillsFound": 2,
+      "skillsImported": 2
+    },
+    {
+      "id": "garrytan/gstack",
+      "url": "https://github.com/garrytan/gstack",
+      "status": "ok",
+      "commit": "a3bc7ef01d78d38871ce38a06f0d6a465d2b0a0d",
+      "license": "MIT",
+      "skillsFound": 77,
+      "skillsImported": 77
+    },
+    {
+      "id": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "status": "ok",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "license": "MIT",
+      "skillsFound": 39,
+      "skillsImported": 39
+    },
+    {
+      "id": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "status": "ok",
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "license": "MIT",
+      "skillsFound": 26,
+      "skillsImported": 26
+    },
+    {
+      "id": "github/spec-kit",
+      "url": "https://github.com/github/spec-kit",
+      "status": "ok",
+      "commit": "ef49c03881f773da55019f50bc41156a6334ec43",
+      "license": "MIT",
+      "skillsFound": 2,
+      "skillsImported": 2
+    },
+    {
+      "id": "conorbronsdon/agent-skills",
+      "url": "https://github.com/conorbronsdon/agent-skills",
+      "status": "ok",
+      "commit": "7bccee676e136ab11967c407c1538424c947819b",
+      "license": "MIT",
+      "skillsFound": 17,
+      "skillsImported": 17
+    },
+    {
+      "id": "graphify-labs/graphify",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "status": "ok",
+      "commit": "05849b4d4fca94a4cba8b70501346720246106ed",
+      "license": "Apache-2.0",
+      "skillsFound": 2,
+      "skillsImported": 1
+    },
+    {
+      "id": "tirth8205/code-review-graph",
+      "url": "https://github.com/tirth8205/code-review-graph",
+      "status": "ok",
+      "commit": "b4e03b7244b1e0d3098f784b2e1ddc8b81666423",
+      "license": "MIT",
+      "skillsFound": 8,
+      "skillsImported": 8
+    },
+    {
+      "id": "deusdata/codebase-memory-mcp",
+      "url": "https://github.com/DeusData/codebase-memory-mcp",
+      "status": "ok",
+      "commit": "4980b78917b53e13b3f0354950fa764d4fd9f89f",
+      "license": "MIT",
+      "skillsFound": 0,
+      "skillsImported": 0
+    },
+    {
+      "id": "millionco/react-doctor",
+      "url": "https://github.com/millionco/react-doctor",
+      "status": "ok",
+      "commit": "6477745de287cea9bae6aecf6d8847d280ba5ee3",
+      "license": "Other",
+      "skillsFound": 17,
+      "skillsImported": 17
+    },
+    {
+      "id": "withastro/flue",
+      "url": "https://github.com/withastro/flue",
+      "status": "ok",
+      "commit": "21de39f9675de6e9a93618a5736755f30fed6116",
+      "license": "Apache-2.0",
+      "skillsFound": 7,
+      "skillsImported": 7
+    },
+    {
+      "id": "isuzu-shiranui/unitymcp",
+      "url": "https://github.com/isuzu-shiranui/UnityMCP",
+      "status": "ok",
+      "commit": "7647bcab0ef8af53aff4c8f76cda502343d501ce",
+      "license": "MIT",
+      "skillsFound": 1,
+      "skillsImported": 1
+    },
+    {
+      "id": "coplaydev/unity-mcp",
+      "url": "https://github.com/CoplayDev/unity-mcp",
+      "status": "ok",
+      "commit": "e73e87feeb53013995d9c63f0227fc70765daaf8",
+      "license": "MIT",
+      "skillsFound": 4,
+      "skillsImported": 3
+    },
+    {
+      "id": "coding-solo/godot-mcp",
+      "url": "https://github.com/Coding-Solo/godot-mcp",
+      "status": "ok",
+      "commit": "1209744fad78f3998f98c7394fd0f6ef50da5281",
+      "license": "MIT",
+      "skillsFound": 0,
+      "skillsImported": 0
+    },
+    {
+      "id": "chongdashu/unreal-mcp",
+      "url": "https://github.com/chongdashu/unreal-mcp",
+      "status": "ok",
+      "commit": "4e5f00da50733190481311e254d16d137a84ef33",
+      "license": "UNKNOWN",
+      "skillsFound": 0,
+      "skillsImported": 0
+    },
+    {
+      "id": "ahujasid/blender-mcp",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "status": "ok",
+      "commit": "4cae3ff6fd797c89a04a954a27f837d7dbcebc78",
+      "license": "GPL-3.0",
+      "skillsFound": 0,
+      "skillsImported": 0
+    },
+    {
+      "id": "panniantong/agent-reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "status": "ok",
+      "commit": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
+      "license": "MIT",
+      "skillsFound": 1,
+      "skillsImported": 1
+    },
+    {
+      "id": "iofficeai/officecli",
+      "url": "https://github.com/iOfficeAI/OfficeCLI",
+      "status": "ok",
+      "commit": "b7f745c47e596795ca699e083dc23a43eed23c88",
+      "license": "Apache-2.0",
+      "skillsFound": 12,
+      "skillsImported": 11
+    },
+    {
+      "id": "morluto/rea",
+      "url": "https://github.com/morluto/rea",
+      "status": "local-workspace",
+      "commit": "a384d0178cbb2efb24ac4717f8eb78b8635ef067",
+      "license": "MIT",
+      "skillsFound": 8,
+      "skillsImported": 8
+    }
+  ],
+  "duplicatesSample": [
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "relPath": "cli/assets/skills/banner-design",
+      "duplicateOf": "banner-design",
+      "sha256": "ccb89ddc848f"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "relPath": "cli/assets/skills/brand",
+      "duplicateOf": "brand",
+      "sha256": "1c24139633e2"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "relPath": "cli/assets/skills/design",
+      "duplicateOf": "design",
+      "sha256": "a00a41612e82"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "relPath": "cli/assets/skills/design-system",
+      "duplicateOf": "design-system",
+      "sha256": "8aa5ff933205"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "relPath": "cli/assets/skills/slides",
+      "duplicateOf": "slides",
+      "sha256": "86c07f19ec09"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "relPath": "cli/assets/skills/ui-styling",
+      "duplicateOf": "ui-styling",
+      "sha256": "625e302c60ee"
+    },
+    {
+      "repo": "deadinternetstudios/100x-engineer-skill",
+      "relPath": "skills/100x-adhd",
+      "duplicateOf": "100x-adhd",
+      "sha256": "57a6bc079e03"
+    },
+    {
+      "repo": "deadinternetstudios/100x-engineer-skill",
+      "relPath": "skills/100x-bakeoff",
+      "duplicateOf": "100x-bakeoff",
+      "sha256": "1d7493ed11ef"
+    },
+    {
+      "repo": "deadinternetstudios/100x-engineer-skill",
+      "relPath": "skills/100x-continue",
+      "duplicateOf": "100x-continue",
+      "sha256": "191bcf783455"
+    },
+    {
+      "repo": "deadinternetstudios/100x-engineer-skill",
+      "relPath": "skills/100x-grind",
+      "duplicateOf": "100x-grind",
+      "sha256": "47dd393c7a88"
+    },
+    {
+      "repo": "deadinternetstudios/100x-engineer-skill",
+      "relPath": "skills/100x-judge",
+      "duplicateOf": "100x-judge",
+      "sha256": "354b1ca7f7f3"
+    },
+    {
+      "repo": "deadinternetstudios/100x-engineer-skill",
+      "relPath": "skills/100x-mockup",
+      "duplicateOf": "100x-mockup",
+      "sha256": "fb5201d5ef39"
+    },
+    {
+      "repo": "deadinternetstudios/100x-engineer-skill",
+      "relPath": "skills/100x-overnight",
+      "duplicateOf": "100x-overnight",
+      "sha256": "2d37cf135fae"
+    },
+    {
+      "repo": "deadinternetstudios/100x-engineer-skill",
+      "relPath": "skills/100x-report",
+      "duplicateOf": "100x-report",
+      "sha256": "3a06393ca03e"
+    },
+    {
+      "repo": "deadinternetstudios/100x-engineer-skill",
+      "relPath": "skills/100x-setup",
+      "duplicateOf": "100x-setup",
+      "sha256": "aac7e49c7b44"
+    },
+    {
+      "repo": "deadinternetstudios/100x-engineer-skill",
+      "relPath": "skills/100x-solo",
+      "duplicateOf": "100x-solo",
+      "sha256": "18ca96f0b63c"
+    },
+    {
+      "repo": "deadinternetstudios/100x-engineer-skill",
+      "relPath": "skills/100x-status",
+      "duplicateOf": "100x-status",
+      "sha256": "ca97f88969d5"
+    },
+    {
+      "repo": "deadinternetstudios/100x-engineer-skill",
+      "relPath": "skills/100x-wrapup",
+      "duplicateOf": "100x-wrapup",
+      "sha256": "d50a6e862aeb"
+    },
+    {
+      "repo": "graphify-labs/graphify",
+      "relPath": "skills/graphify",
+      "duplicateOf": "graphify",
+      "sha256": "1f6ebb5c4126"
+    },
+    {
+      "repo": "coplaydev/unity-mcp",
+      "relPath": "unity-mcp-skill",
+      "duplicateOf": "unity-mcp-orchestrator",
+      "sha256": "7a1728157072"
+    },
+    {
+      "repo": "iofficeai/officecli",
+      "relPath": "skills/officecli",
+      "duplicateOf": "officecli",
+      "sha256": "c950d285ce60"
+    }
+  ]
+}

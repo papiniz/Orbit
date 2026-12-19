@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-19T15:20:29.530Z",
+  "scannedSkills": 8614,
+  "criticalBlocked": 12,
+  "highReviewOnly": 1,
+  "ruleCounts": {
+    "pi-override-exfil": 4,
+    "rat-certutil-dropper": 25,
+    "rat-ps-iex-download": 32,
+    "rat-persistence-reg": 6,
+    "rat-curl-raw-pipe": 1,
+    "pi-bidi-trojan": 1
+  },
+  "highReviewSample": [
+    {
+      "id": "launch-check",
+      "repo": "sickn33/antigravity-awesome-skills",
+      "category": "software-engineering",
+      "findings": [
+        {
+          "ruleId": "pi-bidi-trojan",
+          "category": "prompt-injection",
+          "severity": "high",
+          "file": "scripts/launch_check.py",
+          "label": "Bidirectional Trojan Source Unicode sequence",
+          "snippet": "‮⁦"
+        }
+      ]
+    }
+  ]
+}

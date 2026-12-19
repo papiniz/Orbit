@@ -1,0 +1,16 @@
+{
+  "id": "orbit-quality-guard",
+  "name": "ORBIT Quality Guard",
+  "version": "1.0.0",
+  "publisher": "ORBIT",
+  "description": "Reference ORBIT plugin demonstrating the least-privilege Plugin SDK, catalog summary check, and lifecycle health check.",
+  "license": "MIT",
+  "kind": "orbit-plugin",
+  "permissions": ["read:catalog", "read:agents"],
+  "dependencies": [],
+  "entryPoint": "index.mjs",
+  "compatibleAgents": ["orbit", "antigravity", "opencode", "claude"],
+  "configSchema": {
+    "strictMode": { "type": "boolean", "default": true }
+  }
+}

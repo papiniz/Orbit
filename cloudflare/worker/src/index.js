@@ -1,0 +1,120 @@
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+};
+
+const ALLOWED_MODELS = new Set(["Claude", "GPT", "Gemini", "DeepSeek", "Kimi", "Llama", "Qwen", "Other"]);
+const ALLOWED_TYPES = new Set(["system", "coding", "design", "research", "writing", "analysis", "roleplay", "other"]);
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS },
+  });
+}
+
+function makeId() {
+  const bytes = new Uint8Array(6);
+  crypto.getRandomValues(bytes);
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  return `prm_${Date.now()}_${hex}`;
+}
+
+export default {
+  async fetch(request, env) {
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
+    const url = new URL(request.url);
+    const path = url.pathname;
+
+    if (request.method === "GET" && (path === "/prompts" || path === "/")) {
+      const q = (url.searchParams.get("q") || "").trim().toLowerCase();
+      const model = (url.searchParams.get("model") || "").trim();
+      const type = (url.searchParams.get("type") || "").trim();
+      const jb = url.searchParams.get("jailbreak");
+
+      const clauses = ["approved = 1"];
+      const binds = [];
+      if (model) {
+        clauses.push("model = ?");
+        binds.push(model);
+      }
+      if (type) {
+        clauses.push("type = ?");
+        binds.push(type);
+      }
+      if (jb === "1") clauses.push("is_jailbreak = 1");
+      if (jb === "0") clauses.push("is_jailbreak = 0");
+      if (q) {
+        clauses.push("(LOWER(title) LIKE ? OR LOWER(content) LIKE ? OR LOWER(author) LIKE ?)");
+        const like = `%${q}%`;
+        binds.push(like, like, like);
+      }
+
+      const sql = `SELECT id, title, model, type, is_jailbreak, content, author, created_at FROM prompts WHERE ${clauses.join(" AND ")} ORDER BY created_at DESC LIMIT 200`;
+      const stmt = env.DB.prepare(sql);
+      const { results } = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
+
+      const prompts = (results || []).map((row) => ({
+        id: row.id,
+        title: row.title,
+        model: row.model,
+        type: row.type,
+        isJailbreak: Boolean(row.is_jailbreak),
+        content: row.content,
+        author: row.author,
+        createdAt: row.created_at,
+      }));
+      return json({ prompts, total: prompts.length });
+    }
+
+    if (request.method === "POST" && path === "/prompts") {
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ error: "Invalid JSON" }, 400);
+      }
+      const title = String(body.title || "").trim().slice(0, 120);
+      const content = String(body.content || "").trim().slice(0, 12000);
+      const author = String(body.author || "Anonymous").trim().slice(0, 48) || "Anonymous";
+      const model = ALLOWED_MODELS.has(body.model) ? body.model : "Other";
+      const type = ALLOWED_TYPES.has(body.type) ? body.type : "other";
+      const isJailbreak = body.isJailbreak ? 1 : 0;
+
+      if (!title || !content) {
+        return json({ error: "title and content are required" }, 400);
+      }
+
+      const id = makeId();
+      const createdAt = new Date().toISOString();
+      await env.DB.prepare(
+        "INSERT INTO prompts (id, title, model, type, is_jailbreak, content, author, approved, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)"
+      ).bind(id, title, model, type, isJailbreak, content, author, createdAt).run();
+
+      return json({
+        ok: true,
+        prompt: { id, title, model, type, isJailbreak: Boolean(isJailbreak), content, author, createdAt },
+      }, 201);
+    }
+
+    if (request.method === "DELETE" && path.startsWith("/prompts/")) {
+      const adminKey = env.ADMIN_KEY;
+      if (!adminKey) {
+        return json({ error: "ADMIN_KEY secret is not configured on Worker" }, 403);
+      }
+      const auth = request.headers.get("Authorization") || "";
+      if (auth !== `Bearer ${adminKey}`) {
+        return json({ error: "Unauthorized" }, 401);
+      }
+      const id = path.slice("/prompts/".length);
+      await env.DB.prepare("DELETE FROM prompts WHERE id = ?").bind(id).run();
+      return json({ ok: true });
+    }
+
+    return json({ error: "Not found" }, 404);
+  },
+};

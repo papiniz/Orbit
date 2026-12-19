@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit</title>
+  <link rel="icon" type="image/png" href="/assets/OrbitWhite.png" id="favicon-link" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-band band-one"></div>
+    <div class="aurora-band band-two"></div>
+    <div class="aurora-band band-three"></div>
+  </div>
+
+  <div id="splash-screen" class="splash-screen" aria-hidden="true">
+    <div class="splash-core">
+      <img src="/assets/OrbitWhite.png" alt="" class="splash-logo" data-orbit-logo />
+      <div class="splash-wordmark">Orbit</div>
+      <div class="splash-line"><span class="splash-line-fill"></span></div>
+    </div>
+    <div class="splash-sign">Papiniz</div>
+  </div>
+
+  <header class="window-bar" id="window-bar">
+    <div class="window-drag" id="window-drag">
+      <img src="/assets/OrbitWhite.png" alt="Orbit" class="window-bar-logo" data-orbit-logo />
+      <span class="window-bar-title">Orbit</span>
+    </div>
+    <div class="window-controls">
+      <button class="win-lang-btn" id="bar-lang-btn" aria-label="Change language">TR</button>
+      <button class="win-ctrl" id="win-min-btn" aria-label="Minimize">
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 5.5H10" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button class="win-ctrl" id="win-max-btn" aria-label="Maximize">
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><rect x="1.5" y="1.5" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button class="win-ctrl win-close" id="win-close-btn" aria-label="Close">
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1.5 1.5L9.5 9.5M9.5 1.5L1.5 9.5" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-frame">
+    <div id="setup-screen" class="setup-screen hidden" role="main"></div>
+
+    <div id="app-shell" class="app-shell hidden">
+      <aside class="sidebar">
+        <nav class="nav-list" id="nav-list">
+          <button class="nav-item active" data-view="home"></button>
+          <button class="nav-item" data-view="agents"></button>
+          <button class="nav-item" data-view="skills"></button>
+          <button class="nav-item" data-view="packs"></button>
+          <button class="nav-item" data-view="prompts"></button>
+          <button class="nav-item" data-view="mcp"></button>
+          <button class="nav-item" data-view="security"></button>
+          <button class="nav-item" data-view="settings"></button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button id="open-wizard-btn" class="sidebar-action"></button>
+          <button id="theme-toggle-btn" class="sidebar-action"></button>
+          <div class="sidebar-sign">Papiniz</div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <h1 id="page-title" class="page-title"></h1>
+            <p id="page-subtitle" class="page-subtitle"></p>
+          </div>
+          <button id="refresh-btn" class="btn btn-quiet btn-sm"></button>
+        </header>
+
+        <div id="notice-bar" class="notice hidden" role="status" aria-live="polite"></div>
+        <section id="view-root" class="view-root" tabindex="-1"></section>
+      </main>
+    </div>
+  </div>
+
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <aside class="drawer-panel">
+      <header class="drawer-header">
+        <h2 id="drawer-title" class="drawer-title"></h2>
+        <button id="drawer-close" class="btn btn-quiet btn-sm"></button>
+      </header>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

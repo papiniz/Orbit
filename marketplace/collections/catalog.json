@@ -1,0 +1,500 @@
+[
+  {
+    "id": "web-designer",
+    "name": "Web & UI/UX Designer",
+    "description": "Top real upstream UI/UX, frontend design, polish, anti-slop, and Stitch skills.",
+    "category": "web-design",
+    "skillIds": [
+      "frontend-design",
+      "ui-ux-pro-max",
+      "make-interfaces-feel-better",
+      "hallmark",
+      "design-taste-frontend",
+      "web-design-guidelines",
+      "accessibility-engineering",
+      "a11y-audit",
+      "babylonjs-engine",
+      "blender-web-pipeline",
+      "frame-liquid-bg-hero",
+      "hps-academic-paper",
+      "lightweight-3d-effects",
+      "mockup-device-3d",
+      "nexu-io--threejs",
+      "pixijs-2d"
+    ],
+    "recommendedMcpIds": [
+      "playwright",
+      "chrome-devtools",
+      "figma",
+      "shadcn-mcp"
+    ],
+    "targetRoles": [
+      "Web Designer",
+      "UI/UX Designer"
+    ]
+  },
+  {
+    "id": "frontend-engineer",
+    "name": "Frontend & React Engineer",
+    "description": "Real React best practices, composition patterns, diagnostics, and performance skills.",
+    "category": "web-design",
+    "skillIds": [
+      "react-best-practices",
+      "frontend-design",
+      "web-artifacts-builder",
+      "ui-styling",
+      "babylonjs-engine",
+      "blender-web-pipeline",
+      "frame-liquid-bg-hero",
+      "hps-academic-paper",
+      "lightweight-3d-effects",
+      "mockup-device-3d",
+      "nexu-io--threejs",
+      "pixijs-2d",
+      "substance-3d-texturing",
+      "threejs-animation",
+      "threejs-webgl",
+      "video-template-frame-liquid-bg-hero"
+    ],
+    "recommendedMcpIds": [
+      "playwright",
+      "chrome-devtools",
+      "context7",
+      "shadcn-mcp"
+    ],
+    "targetRoles": [
+      "Frontend Engineer"
+    ]
+  },
+  {
+    "id": "software-engineer",
+    "name": "Software Engineering",
+    "description": "Architecture, engineering rule books, code review, refactoring, and debugging skills.",
+    "category": "software-engineering",
+    "skillIds": [
+      "api-design-reviewer",
+      "a-philosophy-of-software-design",
+      "skill-creator",
+      "ai-inference-service-mesh",
+      "java-hibernate-jpa",
+      "odoo-project-timesheet",
+      "service-mesh",
+      "service-mesh-expert",
+      "threejs-fundamentals",
+      "threejs-geometry",
+      "threejs-gltf-loading",
+      "threejs-interaction",
+      "threejs-lighting",
+      "threejs-loaders",
+      "threejs-materials",
+      "threejs-materials-lighting",
+      "threejs-postprocessing",
+      "threejs-scene"
+    ],
+    "recommendedMcpIds": [
+      "git",
+      "github",
+      "context7",
+      "codebase-memory-mcp"
+    ],
+    "targetRoles": [
+      "Software Engineer"
+    ]
+  },
+  {
+    "id": "qa-testing",
+    "name": "QA & Browser Testing",
+    "description": "Real E2E browser QA, Playwright, API test suites, and test audit skills.",
+    "category": "qa-testing",
+    "skillIds": [
+      "webapp-testing",
+      "api-test-suite-builder",
+      "browser-act",
+      "browser-bridge",
+      "browser-dst-fold-check",
+      "browser-extension-builder",
+      "browser-extension-launch",
+      "browser-harness",
+      "ghost-qa",
+      "jet-browser",
+      "korean-text-qa",
+      "sickn33--browser-automation-2",
+      "skyvern-browser-automation",
+      "webrouter-browser",
+      "wiki-qa",
+      "mcp-release-qa"
+    ],
+    "recommendedMcpIds": [
+      "playwright",
+      "chrome-devtools"
+    ],
+    "targetRoles": [
+      "QA Engineer",
+      "SDET"
+    ]
+  },
+  {
+    "id": "devops-cloud",
+    "name": "DevOps & Cloud",
+    "description": "Real CI/CD, deployment, Docker, cloud infra, and observability skills.",
+    "category": "devops-cloud",
+    "skillIds": [
+      "deploy-to-vercel",
+      "sickn33--service-mesh-observability",
+      "claude-monitor",
+      "mentorship-program",
+      "monte-carlo-monitor-creation",
+      "monte-carlo-monitoring-advisor",
+      "pre-ship-gate",
+      "ship-check",
+      "shipping-artifacts",
+      "shipvela-publish",
+      "sickn33--carrier-relationship-management",
+      "sickn33--shipping-and-launch",
+      "tune-monitor",
+      "unship",
+      "uptime-monitoring",
+      "affaan-m--carrier-relationship-management"
+    ],
+    "recommendedMcpIds": [
+      "vercel",
+      "cloudflare-docs",
+      "docker-hub",
+      "terraform"
+    ],
+    "targetRoles": [
+      "DevOps / SRE"
+    ]
+  },
+  {
+    "id": "data-ai-ml",
+    "name": "Data, AI & MCP Engineering",
+    "description": "Real LLM, agent design, MCP builder, SQL, analytics, and spreadsheet skills.",
+    "category": "data-ai-ml",
+    "skillIds": [
+      "mcp-builder",
+      "agent-designer",
+      "agent-workflow-designer",
+      "analytics-engineer",
+      "xlsx",
+      "a7s-analytics",
+      "advanced-analytics-dashboard",
+      "advanced-evaluation",
+      "affaan-m--agent-architecture-audit",
+      "affaan-m--agent-eval",
+      "affaan-m--agent-eval-2",
+      "affaan-m--agent-harness-construction",
+      "affaan-m--agent-harness-construction-2",
+      "affaan-m--agent-introspection-debugging",
+      "affaan-m--agent-introspection-debugging-2",
+      "affaan-m--agent-introspection-debugging-3",
+      "affaan-m--agent-payment-x402",
+      "affaan-m--agent-payment-x402-2"
+    ],
+    "recommendedMcpIds": [
+      "sqlite",
+      "postgres",
+      "duckdb",
+      "huggingface"
+    ],
+    "targetRoles": [
+      "AI Engineer",
+      "Data Engineer"
+    ]
+  },
+  {
+    "id": "windows-kernel",
+    "name": "Windows Kernel & Internals",
+    "description": "Windows kernel drivers, KMDF/WDM, WinDbg, DSE, PatchGuard, and internals research skills.",
+    "category": "windows-kernel",
+    "skillIds": [
+      "anti-cheat-systems",
+      "awesome-game-security-overview",
+      "dma-attack-techniques",
+      "game-engine-resources",
+      "game-hacking-techniques",
+      "game-security-research-rigor",
+      "game-server-security",
+      "game-supply-chain-security",
+      "graphics-api-hooking",
+      "linux-platform-security",
+      "mobile-security",
+      "reverse-engineering-tools",
+      "windbg-diagnostic-method",
+      "windbg-kernel-bugcheck-triage",
+      "windbg-kernel-irp-lifecycle-triage",
+      "windbg-kernel-lock-deadlock-triage",
+      "windbg-kernel-verifier-triage",
+      "windbg-user-exception-triage"
+    ],
+    "recommendedMcpIds": [
+      "rea-mcp",
+      "git"
+    ],
+    "targetRoles": [
+      "Windows Systems Engineer",
+      "Kernel Researcher"
+    ]
+  },
+  {
+    "id": "security-re",
+    "name": "Security & Reverse Engineering",
+    "description": "Real AppSec, Ghidra/IDA, malware analysis, threat audit, and REA reverse engineering skills.",
+    "category": "security-re",
+    "skillIds": [
+      "reverse-engineer-anything",
+      "ghidra-reverse",
+      "ai-security",
+      "rea-artifact-format",
+      "rea-analysis-optimization",
+      "broken-authentication",
+      "clerk-auth",
+      "connection-auth-rules",
+      "diagram-generator",
+      "domain-authority-simulator",
+      "hunt-auth-bypass",
+      "hunt-oauth",
+      "mcd-secret-menu-lab",
+      "omp-js-replay",
+      "saas-authorization",
+      "seo-authority-builder",
+      "sickn33--auth-implementation-patterns-2",
+      "sickn33--doc-coauthoring-2"
+    ],
+    "recommendedMcpIds": [
+      "rea-mcp",
+      "semgrep",
+      "git"
+    ],
+    "targetRoles": [
+      "Security Engineer",
+      "Reverse Engineer"
+    ]
+  },
+  {
+    "id": "game-developer",
+    "name": "Game Development (Unity)",
+    "description": "Real upstream Unity MCP & game dev skills found across cataloged repos.",
+    "category": "game-development",
+    "skillIds": [
+      "threejs-scene-setup",
+      "audio-design",
+      "camera-systems",
+      "create-game-assets",
+      "defold-core",
+      "game-jam",
+      "godogen-asset-gen",
+      "itch-publish",
+      "phaser-core",
+      "pixijs-rendering",
+      "roblox-simulator-economy",
+      "sfxmint",
+      "soundza",
+      "steam-publish",
+      "2d-games",
+      "add-community-extension"
+    ],
+    "recommendedMcpIds": [
+      "unity-mcp",
+      "godot-mcp",
+      "unreal-mcp"
+    ],
+    "targetRoles": [
+      "Game Developer"
+    ]
+  },
+  {
+    "id": "3d-design",
+    "name": "3D Design",
+    "description": "Real upstream 3D presentation/asset skills found in cataloged repos.",
+    "category": "3d-design",
+    "skillIds": [
+      "3d-science-shorts",
+      "3d-web-experience",
+      "blender-analog-found-footage-horror",
+      "blender-animation",
+      "blender-anime-style",
+      "blender-apocalypse-worlds",
+      "blender-archviz",
+      "blender-asset-optimization",
+      "blender-biome-worlds",
+      "blender-body-horror-style",
+      "blender-brutalist-mood",
+      "blender-camera-cinematography"
+    ],
+    "recommendedMcpIds": [
+      "blender-mcp"
+    ],
+    "targetRoles": [
+      "3D Artist"
+    ]
+  },
+  {
+    "id": "graphic-brand-design",
+    "name": "Graphic, Brand & Slides",
+    "description": "Real brand guidelines, canvas design, algorithmic art, themes, and presentation skills.",
+    "category": "graphic-brand-design",
+    "skillIds": [
+      "canvas-design",
+      "algorithmic-art",
+      "theme-factory",
+      "pptx",
+      "2slides-ppt-generator",
+      "affaan-m--brand-discovery",
+      "affaan-m--brand-voice",
+      "affaan-m--brand-voice-2",
+      "affaan-m--brand-voice-3",
+      "ai-logo-maker",
+      "alirezarezvani--board-deck-builder",
+      "alirezarezvani--brand-guidelines",
+      "alirezarezvani--md-slides",
+      "apify-brand-reputation-monitoring",
+      "article-illustrations",
+      "banner-design"
+    ],
+    "recommendedMcpIds": [
+      "figma"
+    ],
+    "targetRoles": [
+      "Brand Designer",
+      "Graphic Designer"
+    ]
+  },
+  {
+    "id": "mobile-development",
+    "name": "Mobile Development",
+    "description": "Real iOS, Apple HIG, and React Native upstream skills.",
+    "category": "mobile-development",
+    "skillIds": [
+      "apple-hig-expert",
+      "react-native-skills",
+      "affaan-m--android-clean-architecture",
+      "affaan-m--android-clean-architecture-2",
+      "affaan-m--cisco-ios-patterns",
+      "affaan-m--dart-flutter-patterns",
+      "affaan-m--dart-flutter-patterns-2",
+      "affaan-m--flutter-dart-code-review",
+      "affaan-m--flutter-dart-code-review-2",
+      "affaan-m--ios-icon-gen",
+      "affaan-m--swift-actor-persistence",
+      "affaan-m--swift-actor-persistence-2",
+      "affaan-m--swift-actor-persistence-3",
+      "affaan-m--swift-actor-persistence-4",
+      "affaan-m--swift-concurrency-6-2",
+      "affaan-m--swift-concurrency-6-2-2"
+    ],
+    "recommendedMcpIds": [
+      "context7",
+      "git"
+    ],
+    "targetRoles": [
+      "Mobile Engineer"
+    ]
+  },
+  {
+    "id": "product-strategy",
+    "name": "Product, Project & Strategy",
+    "description": "Real PRDs, discovery, agile, strategy frameworks, and executive advisory skills.",
+    "category": "product-strategy",
+    "skillIds": [
+      "ai-feature-prd",
+      "agile-product-owner",
+      "agile-coach",
+      "gtm-enterprise-account-planning",
+      "active-directory-attacks",
+      "advogado-especialista",
+      "ai-content-detector",
+      "ai-podcast-voiceover",
+      "ai-product",
+      "ai-wrapper-product",
+      "apify-actor-development",
+      "apify-actorization",
+      "apify-influencer-discovery",
+      "ask-questions-if-underspecified",
+      "boring-marketing-local-seo-plan",
+      "buywhere-product-catalog",
+      "capacity-workload-planner",
+      "claude-win11-speckit-update-skill"
+    ],
+    "recommendedMcpIds": [
+      "linear",
+      "notion",
+      "atlassian"
+    ],
+    "targetRoles": [
+      "Product Manager",
+      "Founder"
+    ]
+  },
+  {
+    "id": "marketing-growth",
+    "name": "Marketing, Sales & Growth",
+    "description": "Real SEO, AEO, ads, copywriting, LinkedIn, sales, and growth skills.",
+    "category": "marketing-growth",
+    "skillIds": [
+      "ai-seo",
+      "ad-creative",
+      "ab-test-setup",
+      "ai-content-improver",
+      "ai-content-outline-generator",
+      "ai-headshot-studio",
+      "ai-seo-report",
+      "aiseotracker",
+      "apify-facebook-ads-library-scraper",
+      "apify-linkedin-jobs-scraper",
+      "blitz-copy",
+      "blitz-seo",
+      "boring-marketing-ads-incrementality-check",
+      "boring-marketing-ai-search",
+      "boring-marketing-audience-research",
+      "boring-marketing-competitive-intel",
+      "boring-marketing-content-atomizer",
+      "boring-marketing-creative"
+    ],
+    "recommendedMcpIds": [
+      "brave-search",
+      "firecrawl",
+      "fetch"
+    ],
+    "targetRoles": [
+      "Marketer",
+      "Growth Lead"
+    ]
+  },
+  {
+    "id": "docs-writing-office",
+    "name": "Docs, Office & Research",
+    "description": "Real technical writing, DOCX, PDF, research, and productivity skills.",
+    "category": "docs-writing-office",
+    "skillIds": [
+      "doc-coauthoring",
+      "docx",
+      "pdf",
+      "writing-guidelines",
+      "mesh-memory",
+      "memory-merger",
+      "ahrefs-research",
+      "ai-blog-intro-writer",
+      "ai-competitor-title-rewriter",
+      "ai-meta-tag-writer",
+      "api-documentation-generator",
+      "api-documenter",
+      "apple-notes-search",
+      "auto-research",
+      "better-writing",
+      "blockvectra-docs",
+      "blog-writing-guide",
+      "bluebook-writing"
+    ],
+    "recommendedMcpIds": [
+      "fetch",
+      "context7",
+      "arxiv",
+      "deepwiki"
+    ],
+    "targetRoles": [
+      "Researcher",
+      "Technical Writer"
+    ]
+  }
+]
