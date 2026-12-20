@@ -36,7 +36,7 @@ const I18N = {
       skills: ['Yetenekler', 'Orijinal GitHub kaynaklarından indirilen yetenekleri incele ve kur'],
       packs: ['Paketler', 'İhtiyacına göre hazırlanmış hazır yetenek setlerini tek seferde kur'],
       plugins: ['Pluginler', 'Antigravity için slash komutlu yerel pluginleri tek tıkla kur ve yönet'],
-      appstore: ['App Store', '918 doğrulanmış araç — resmi indirme linkleri, gereksinimler ve winget desteği'],
+      appstore: ['App Store', '1.258 doğrulanmış araç — resmi indirme linkleri, gereksinimler ve winget desteği'],
       prompts: ['Promptlar', 'Model, tür ve jailbreak etiketine göre prompt paylaş ve sakla'],
       mcp: ['Bağlantılar', 'Araçlarına dosya, tarayıcı, veritabanı ve servis bağlantıları ekle'],
       doctor: ['Sistem doktoru', 'Geliştirme araçları, bağımlılıklar ve profil yedekleme/geri yükleme'],
@@ -253,7 +253,7 @@ const I18N = {
       skills: ['Skills', 'Browse original upstream GitHub skills and install in one click'],
       packs: ['Packs', 'Install curated skill bundles tailored to your workflow'],
       plugins: ['Plugins', 'Browse and install native slash-command plugins for Antigravity in one click'],
-      appstore: ['App Store', '918 verified tools from official upstream links with requirements and winget'],
+      appstore: ['App Store', '1,258 verified tools from official upstream links with requirements and winget'],
       prompts: ['Prompts', 'Upload, tag, and filter prompts by AI model, type, and jailbreak flag'],
       mcp: ['Connections', 'Add filesystem, browser, database, and service tools via MCP'],
       doctor: ['Doctor', 'System dependencies, agent health checks, and profile export/import'],
@@ -1424,11 +1424,19 @@ async function renderAppStore() {
   let curQ = '';
   let curCat = '';
   let onlyFav = false;
+  let loadedApps = [];
+  let curOffset = 0;
+  let hasMore = false;
+  let curMatched = 0;
   let favSet = new Set();
   try { favSet = new Set(JSON.parse(localStorage.getItem('orbit-fav-apps') || '[]')); } catch {}
   const saveFavs = () => localStorage.setItem('orbit-fav-apps', JSON.stringify(Array.from(favSet)));
 
-  const initial = await api.appstore({});
+  const initial = await api.appstore({ limit: '60', offset: '0' });
+  loadedApps = initial.apps || [];
+  curOffset = loadedApps.length;
+  hasMore = Boolean(initial.hasMore);
+  curMatched = initial.matched || initial.total || 0;
   viewRoot.innerHTML = `
     <div class="pl-toolbar">
       <input id="as-q" class="input pl-search" placeholder="${esc(labels.searchPh)}" />
@@ -1443,14 +1451,19 @@ async function renderAppStore() {
     </div>
     <div class="pl-meta"><span id="as-meta"></span></div>
     <div id="as-grid" class="pl-grid"></div>
+    <div style="display:flex;justify-content:center;margin-top:18px">
+      <button type="button" class="btn btn-quiet btn-sm hidden" id="as-more">${isTr ? 'Daha fazla göster' : 'Load more'}</button>
+    </div>
   `;
 
   const paint = (list, total) => {
     const grid = document.getElementById('as-grid');
     const meta = document.getElementById('as-meta');
+    const moreBtn = document.getElementById('as-more');
     if (!grid) return;
     const rows = onlyFav ? list.filter((a) => favSet.has(a.id)) : list;
-    if (meta) meta.textContent = labels.showing(rows.length, total);
+    if (meta) meta.textContent = labels.showing(rows.length, `${curMatched} / ${total}`);
+    if (moreBtn) moreBtn.classList.toggle('hidden', onlyFav || !hasMore);
     if (!rows.length) {
       grid.innerHTML = `<div class="muted">${esc(labels.empty)}</div>`;
       return;
@@ -1512,14 +1525,19 @@ async function renderAppStore() {
     });
   };
 
-  const reload = async () => {
-    const r = await api.appstore({ q: curQ, category: curCat });
-    paint(r.apps || [], r.total || 0);
+  const reload = async (append = false) => {
+    const r = await api.appstore({ q: curQ, category: curCat, limit: '60', offset: append ? String(curOffset) : '0' });
+    loadedApps = append ? [...loadedApps, ...(r.apps || [])] : (r.apps || []);
+    curOffset = loadedApps.length;
+    hasMore = Boolean(r.hasMore);
+    curMatched = r.matched || 0;
+    paint(loadedApps, r.total || 0);
   };
 
-  paint(initial.apps || [], initial.total || 0);
-  document.getElementById('as-q').addEventListener('input', (e) => { curQ = e.target.value.trim(); reload(); });
-  document.getElementById('as-cat').addEventListener('change', (e) => { curCat = e.target.value; reload(); });
+  paint(loadedApps, initial.total || 0);
+  document.getElementById('as-more').addEventListener('click', () => reload(true));
+  document.getElementById('as-q').addEventListener('input', (e) => { curQ = e.target.value.trim(); reload(false); });
+  document.getElementById('as-cat').addEventListener('change', (e) => { curCat = e.target.value; reload(false); });
   document.getElementById('as-all').addEventListener('click', (e) => {
     onlyFav = false;
     e.currentTarget.classList.add('active');

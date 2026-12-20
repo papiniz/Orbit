@@ -1049,8 +1049,18 @@ func (a *AppServer) handler() http.Handler {
 		case r.Method == "GET" && p == "/api/appstore":
 			q := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
 			cat := strings.TrimSpace(r.URL.Query().Get("category"))
+			offset := 0
+			limit := 60
+			_, _ = fmt.Sscanf(r.URL.Query().Get("offset"), "%d", &offset)
+			_, _ = fmt.Sscanf(r.URL.Query().Get("limit"), "%d", &limit)
+			if offset < 0 {
+				offset = 0
+			}
+			if limit <= 0 || limit > 200 {
+				limit = 60
+			}
 			cats := map[string]int{}
-			filtered := make([]AppStoreItem, 0, 120)
+			filtered := make([]AppStoreItem, 0, 160)
 			for _, it := range a.apps {
 				cats[it.Category]++
 				if cat != "" && it.Category != cat {
@@ -1061,11 +1071,16 @@ func (a *AppServer) handler() http.Handler {
 				}
 				filtered = append(filtered, it)
 			}
-			limit := 120
-			if len(filtered) > limit {
-				filtered = filtered[:limit]
+			matched := len(filtered)
+			if offset > matched {
+				offset = matched
 			}
-			writeJSON(w, 200, map[string]any{"apps": filtered, "total": len(a.apps), "matched": len(filtered), "categories": sortCounts(cats)})
+			end := offset + limit
+			if end > matched {
+				end = matched
+			}
+			page := filtered[offset:end]
+			writeJSON(w, 200, map[string]any{"apps": page, "total": len(a.apps), "matched": matched, "offset": offset, "hasMore": end < matched, "categories": sortCounts(cats)})
 
 		case r.Method == "POST" && p == "/api/appstore/open":
 			body := readBody(r)
