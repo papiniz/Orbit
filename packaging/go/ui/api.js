@@ -50,6 +50,7 @@ export const api = {
   startMarketplaceInstall: () => request('/api/install/marketplace', { method: 'POST', body: '{}' }),
   checkUpdates: () => request('/api/update/check'),
   applyUpdate: () => request('/api/update/apply', { method: 'POST', body: '{}' }),
+  applyAppUpdate: () => request('/api/update/app', { method: 'POST', body: '{}' }),
   settings: () => request('/api/settings'),
   saveSettings: (settings) => request('/api/settings', { method: 'POST', body: JSON.stringify({ settings }) }),
   uninstall: (payload) => request('/api/uninstall', { method: 'POST', body: JSON.stringify(payload) }),

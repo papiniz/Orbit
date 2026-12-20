@@ -21,6 +21,8 @@ function makeId() {
   return `prm_${Date.now()}_${hex}`;
 }
 
+const ALLOWED_MKT_RE = /^(manifest(?:-zip)?\.json|marketplace\.(?:z?part\d+))$/;
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
@@ -29,6 +31,39 @@ export default {
 
     const url = new URL(request.url);
     const path = url.pathname;
+
+    if ((request.method === "GET" || request.method === "HEAD") && path.startsWith("/marketplace/")) {
+      const key = path.slice("/marketplace/".length);
+      if (!ALLOWED_MKT_RE.test(key) || !env.MARKETPLACE) {
+        return json({ error: "Not found" }, 404);
+      }
+      if (request.method === "HEAD") {
+        const meta = await env.MARKETPLACE.head(key);
+        if (!meta) return json({ error: "Not found" }, 404);
+        return new Response(null, {
+          status: 200,
+          headers: {
+            "Content-Type": meta.httpMetadata?.contentType || "application/octet-stream",
+            "Content-Length": String(meta.size),
+            "ETag": meta.httpEtag,
+            ...CORS_HEADERS,
+          },
+        });
+      }
+      const obj = await env.MARKETPLACE.get(key);
+      if (!obj) return json({ error: "Not found" }, 404);
+      const isJson = key.endsWith(".json");
+      return new Response(obj.body, {
+        status: 200,
+        headers: {
+          "Content-Type": isJson ? "application/json; charset=utf-8" : "application/octet-stream",
+          "Content-Length": String(obj.size),
+          "ETag": obj.httpEtag,
+          "Cache-Control": isJson ? "no-store" : "public, max-age=3600",
+          ...CORS_HEADERS,
+        },
+      });
+    }
 
     if (request.method === "GET" && (path === "/prompts" || path === "/")) {
       const q = (url.searchParams.get("q") || "").trim().toLowerCase();

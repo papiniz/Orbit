@@ -1155,6 +1155,14 @@ func (a *AppServer) handler() http.Handler {
 		case r.Method == "POST" && p == "/api/update/apply":
 			writeJSON(w, 200, a.startRemoteUpdate())
 
+		case r.Method == "POST" && p == "/api/update/app":
+			res, err := a.startAppSelfUpdate()
+			if err != nil {
+				writeJSON(w, 400, map[string]any{"error": err.Error()})
+				return
+			}
+			writeJSON(w, 200, res)
+
 		case r.Method == "GET" && p == "/api/install/status":
 			writeJSON(w, 200, a.getInstallStatus())
 

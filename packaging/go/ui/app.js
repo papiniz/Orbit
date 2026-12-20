@@ -1358,16 +1358,10 @@ async function renderPlugins() {
     reload();
   });
   document.getElementById('pl-upd-btn').addEventListener('click', async () => {
-    const slot = document.getElementById('pl-upd-slot');
     try {
       const u = await api.checkUpdates();
-      if (u.marketplaceUpdateAvailable && slot) {
-        slot.innerHTML = `<div class="upd-banner"><span>${esc(labels.updAvail(u.remoteMarketplaceVersion))}</span><button type="button" class="btn btn-primary btn-sm" id="pl-upd-apply">${esc(labels.updApply)}</button></div>`;
-        document.getElementById('pl-upd-apply')?.addEventListener('click', async () => {
-          await api.applyUpdate();
-          showNotice(labels.updStarted, 'ok');
-          slot.innerHTML = '';
-        });
+      if (u.marketplaceUpdateAvailable || u.appUpdateAvailable) {
+        showUpdatePopup(u);
       } else {
         showNotice(labels.updOk, 'ok');
       }
@@ -1597,6 +1591,7 @@ async function renderSettings() {
         </label>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn btn-primary btn-sm" id="set-save-btn">${esc(dict.save)}</button>
+          <button class="btn btn-secondary btn-sm" id="set-check-upd">${cachedLang === 'tr' ? 'Güncelleme kontrol et' : 'Check updates'}</button>
           <button class="btn btn-secondary btn-sm" id="set-rerun-wizard">${esc(dict.rerun)}</button>
         </div>
         <details class="details-toggle"><summary>${esc(dict.dataDir)}</summary><p class="mono muted" style="margin:6px 0 0">${esc(dataDir)}</p><p class="mono muted" style="margin:6px 0 0">Orbit · Papiniz</p></details>
@@ -1622,6 +1617,18 @@ async function renderSettings() {
     showNotice(dict.saved, 'ok');
   });
   document.getElementById('set-rerun-wizard').addEventListener('click', () => launchSetupWizard());
+  document.getElementById('set-check-upd')?.addEventListener('click', async () => {
+    try {
+      const u = await api.checkUpdates();
+      if (u.appUpdateAvailable || u.marketplaceUpdateAvailable) {
+        showUpdatePopup(u);
+      } else {
+        showNotice(cachedLang === 'tr' ? `Her şey güncel (Orbit v${u.appVersion} · Katalog v${u.remoteMarketplaceVersion || u.localMarketplaceVersion})` : `Up to date (Orbit v${u.appVersion} · Catalog v${u.remoteMarketplaceVersion || u.localMarketplaceVersion})`, 'ok');
+      }
+    } catch (e) {
+      showNotice(e.message, 'error');
+    }
+  });
   document.getElementById('set-uninstall-btn').addEventListener('click', () => {
     openDrawer(dict.uninstallDrawerTitle, `
       <p class="muted" style="margin-top:0">${esc(dict.uninstallSub)}</p>
@@ -1655,6 +1662,95 @@ themeToggleBtn.addEventListener('click', async () => {
   await api.saveSettings({ theme: next });
 });
 
+function showUpdatePopup(info) {
+  document.getElementById('upd-modal-backdrop')?.remove();
+  const isTr = cachedLang === 'tr';
+  const rows = [];
+  if (info.appUpdateAvailable) {
+    rows.push(`<div class="upd-row"><span>${isTr ? 'Orbit uygulaması' : 'Orbit app'}</span><span class="mono">v${esc(info.appVersion)} → v${esc(info.latestAppVersion)}</span></div>`);
+  }
+  if (info.marketplaceUpdateAvailable) {
+    const mb = info.remoteZipSize ? ` (${(info.remoteZipSize / (1024 * 1024)).toFixed(0)} MB)` : '';
+    rows.push(`<div class="upd-row"><span>${isTr ? 'Yetenek & plugin kataloğu' : 'Skills & plugins catalog'}</span><span class="mono">v${esc(info.localMarketplaceVersion)} → v${esc(info.remoteMarketplaceVersion)}${mb}</span></div>`);
+  }
+  if (!rows.length) return;
+
+  const backdrop = document.createElement('div');
+  backdrop.id = 'upd-modal-backdrop';
+  backdrop.className = 'upd-modal-backdrop';
+  backdrop.innerHTML = `
+    <div class="upd-modal" role="dialog" aria-modal="true">
+      <h2 class="upd-modal-title">${isTr ? 'Güncelleme hazır' : 'Update available'}</h2>
+      <p class="muted" style="margin:0;font-size:13px">${isTr ? 'Yeni sürüm SHA-256 doğrulamasıyla güvenli şekilde kurulacak.' : 'The new release will be downloaded and verified with SHA-256.'}</p>
+      <div class="upd-modal-rows">${rows.join('')}</div>
+      <div id="upd-prog-wrap" class="hidden">
+        <div class="progress-track"><div id="upd-prog-bar" class="progress-fill" style="width:0%"></div></div>
+        <div id="upd-prog-txt" class="mono muted" style="font-size:11.5px;margin-top:6px"></div>
+      </div>
+      <div class="upd-actions">
+        <button type="button" class="btn btn-quiet btn-sm" id="upd-later">${isTr ? 'Daha sonra' : 'Later'}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="upd-now">${isTr ? 'Şimdi güncelle' : 'Update now'}</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+
+  const close = () => { backdrop.remove(); window.removeEventListener('keydown', onEsc); };
+  const onEsc = (e) => { if (e.key === 'Escape') close(); };
+  window.addEventListener('keydown', onEsc);
+  document.getElementById('upd-later').addEventListener('click', close);
+
+  document.getElementById('upd-now').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const later = document.getElementById('upd-later');
+    btn.disabled = true;
+    later.disabled = true;
+    const wrap = document.getElementById('upd-prog-wrap');
+    const bar = document.getElementById('upd-prog-bar');
+    const txt = document.getElementById('upd-prog-txt');
+    wrap.classList.remove('hidden');
+
+    try {
+      if (info.marketplaceUpdateAvailable) {
+        await api.applyUpdate();
+        await new Promise((resolve, reject) => {
+          const iv = setInterval(async () => {
+            try {
+              const s = await api.installStatus();
+              bar.style.width = `${s.percent || 0}%`;
+              txt.textContent = `${s.percent || 0}% · ${((s.copiedBytes || 0) / 1048576).toFixed(1)} / ${((s.totalBytes || 0) / 1048576).toFixed(1)} MB · ${s.etaSeconds || 0}s`;
+              if (s.state === 'done') { clearInterval(iv); resolve(); }
+              if (s.state === 'error') { clearInterval(iv); reject(new Error(s.error || 'update failed')); }
+            } catch (err) { clearInterval(iv); reject(err); }
+          }, 450);
+        });
+      }
+      if (info.appUpdateAvailable) {
+        txt.textContent = isTr ? 'Orbit.exe indiriliyor ve yeniden başlatılıyor...' : 'Downloading Orbit.exe and restarting...';
+        bar.style.width = '100%';
+        await api.applyAppUpdate();
+        return;
+      }
+      showNotice(isTr ? 'Güncelleme tamamlandı.' : 'Update completed.', 'ok');
+      close();
+      renderView(activeView);
+    } catch (err) {
+      txt.textContent = err.message;
+      btn.disabled = false;
+      later.disabled = false;
+    }
+  });
+}
+
+async function checkUpdatesSilently() {
+  try {
+    const info = await api.checkUpdates();
+    if (info.appUpdateAvailable || info.marketplaceUpdateAvailable) {
+      showUpdatePopup(info);
+    }
+  } catch {}
+}
+
 async function bootstrap() {
   const { settings } = await api.settings();
   cachedWorkspace = settings.defaultWorkspace || '';
@@ -1666,6 +1762,7 @@ async function bootstrap() {
     setupScreen.classList.add('hidden');
     appShell.classList.remove('hidden');
     await renderView('home');
+    setTimeout(() => checkUpdatesSilently(), 1800);
   }
   setTimeout(() => {
     splashScreen.classList.add('splash-out');
