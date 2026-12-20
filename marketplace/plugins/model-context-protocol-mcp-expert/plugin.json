@@ -1,0 +1,10 @@
+{
+  "name": "model-context-protocol-mcp-expert",
+  "displayName": "model-context-protocol-mcp-expert",
+  "version": "1.0.0",
+  "description": "Model Context Protocol Mcp Expert subagent",
+  "author": {
+    "name": "Community"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

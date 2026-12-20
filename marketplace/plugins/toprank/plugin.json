@@ -1,0 +1,10 @@
+{
+  "name": "toprank",
+  "displayName": "toprank",
+  "version": "1.0.0",
+  "description": "SEO + Google Ads skills for Claude Code. Audits Search Console data, finds wasted ad spend, rewrites meta tags, generates schema markup, and ships fixes.",
+  "author": {
+    "name": "nowork-studio"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

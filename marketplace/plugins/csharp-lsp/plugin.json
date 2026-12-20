@@ -1,0 +1,10 @@
+{
+  "name": "csharp-lsp",
+  "displayName": "csharp-lsp",
+  "version": "1.0.0",
+  "description": "C# language server for code intelligence",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

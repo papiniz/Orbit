@@ -1,0 +1,10 @@
+{
+  "name": "linear",
+  "displayName": "linear",
+  "version": "1.0.0",
+  "description": "Linear issue tracking integration. Create issues, manage projects, update statuses, search across workspaces, and streamline your software development workflow with Linear's modern issue tracker.",
+  "author": {
+    "name": "Linear"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

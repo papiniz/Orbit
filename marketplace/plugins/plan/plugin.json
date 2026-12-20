@@ -1,0 +1,10 @@
+{
+  "name": "plan",
+  "displayName": "plan",
+  "version": "1.0.0",
+  "description": "For easy problems, start here. For harder problems, do this after Explore.",
+  "author": {
+    "name": "Galen Ward"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

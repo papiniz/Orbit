@@ -1,0 +1,10 @@
+{
+  "name": "thermal-fluid-research-workflow",
+  "displayName": "thermal-fluid-research-workflow",
+  "version": "0.1.0",
+  "description": "Thermal-fluid mechanical engineering research workflow for literature review, technical writing, data analysis, presentations, proposals, research coding, and AI/ML-assisted workflows.",
+  "author": {
+    "name": "Han Hu"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

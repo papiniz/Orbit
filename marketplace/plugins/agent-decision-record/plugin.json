@@ -1,0 +1,10 @@
+{
+  "name": "agent-decision-record",
+  "displayName": "agent-decision-record",
+  "version": "1.1.0",
+  "description": "Structured decision-making for AI coding agents. Creates auditable Agent Decision Records (AgDR) when technical choices are made.",
+  "author": {
+    "name": "me2resh"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

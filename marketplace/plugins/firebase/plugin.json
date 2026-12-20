@@ -1,0 +1,10 @@
+{
+  "name": "firebase",
+  "displayName": "firebase",
+  "version": "1.0.0",
+  "description": "Google Firebase MCP integration. Manage Firestore databases, authentication, cloud functions, hosting, and storage. Build and manage your Firebase backend directly from your development workflow.",
+  "author": {
+    "name": "Google"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "theme-factory",
+  "displayName": "theme-factory",
+  "version": "1.0.0",
+  "description": "Toolkit for styling artifacts with professional themes. Includes 10 pre-set themes with colors/fonts for slides, docs, reports, HTML landing pages, and more.",
+  "author": {
+    "name": "Composio"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

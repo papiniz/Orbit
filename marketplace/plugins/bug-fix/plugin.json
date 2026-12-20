@@ -1,0 +1,10 @@
+{
+  "name": "bug-fix",
+  "displayName": "bug-fix",
+  "version": "1.0.0",
+  "description": "Streamlines bug fixing by creating a GitHub issue first, then a feature branch for implementing and thoroughly testing the solution before merging.",
+  "author": {
+    "name": "danielscholl"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

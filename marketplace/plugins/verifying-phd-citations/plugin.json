@@ -1,0 +1,10 @@
+{
+  "name": "verifying-phd-citations",
+  "displayName": "verifying-phd-citations",
+  "version": "0.4.0",
+  "description": "Verifies and formats APA 7 Korean academic citations across 14 source types, augments DOIs via CrossRef, and applies CopyKiller 99-rule avoidance.",
+  "author": {
+    "name": "Jaeyong Choi"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

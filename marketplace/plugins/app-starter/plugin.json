@@ -1,0 +1,10 @@
+{
+  "name": "app-starter",
+  "displayName": "app-starter",
+  "version": "0.2.0",
+  "description": "Bootstrap new Next.js, Flutter, and FastAPI apps with current packages, no deprecated APIs, and a consistent house style. Ships skills nextjs-app, flutter-app, and fastapi-app.",
+  "author": {
+    "name": "Aneeb Baig"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

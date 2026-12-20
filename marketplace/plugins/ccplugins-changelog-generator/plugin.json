@@ -1,0 +1,10 @@
+{
+  "name": "ccplugins-changelog-generator",
+  "displayName": "changelog-generator",
+  "version": "1.0.0",
+  "description": "Changelog Generator subagent",
+  "author": {
+    "name": "Joe Heitzeberg"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

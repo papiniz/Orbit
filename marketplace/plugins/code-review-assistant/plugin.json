@@ -1,0 +1,10 @@
+{
+  "name": "code-review-assistant",
+  "displayName": "code-review-assistant",
+  "version": "1.0.0",
+  "description": "Get comprehensive code reviews with suggestions for improvements, best practices, and potential issues.",
+  "author": {
+    "name": "Anonymous"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

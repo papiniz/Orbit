@@ -1,0 +1,10 @@
+{
+  "name": "fullstack-dev-team",
+  "displayName": "fullstack-dev-team",
+  "version": "1.0.0",
+  "description": "Complete fullstack development team with specialized agents for frontend, backend, code review, QA, documentation, and UX design",
+  "author": {
+    "name": "Development Team"
+  },
+  "repository": "https://github.com/1broseidon/marketplace"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "reddit-community-builder",
+  "displayName": "reddit-community-builder",
+  "version": "1.0.0",
+  "description": "Reddit Community Builder subagent",
+  "author": {
+    "name": "Michael Galpert"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

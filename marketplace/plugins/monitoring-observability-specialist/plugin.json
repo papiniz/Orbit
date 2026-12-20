@@ -1,0 +1,10 @@
+{
+  "name": "monitoring-observability-specialist",
+  "displayName": "monitoring-observability-specialist",
+  "version": "1.0.0",
+  "description": "Use this agent when you need to implement comprehensive monitoring, observability, and alerting systems for enterprise B2B applications. This agent specializes in APM, logging, metrics, distributed tracing, SLA monitoring, and proactive incident management for business-critical systems. Examples:",
+  "author": {
+    "name": "Alysson Franklin"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "autoresearch",
+  "displayName": "autoresearch",
+  "version": "1.1.1",
+  "description": "Autonomous skill optimizer using Karpathy's autoresearch methodology. Scores outputs 0-100, mutates prompts, keeps improvements. Includes auto-screenshot and stop-gate hooks.",
+  "author": {
+    "name": "Tony Davis"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

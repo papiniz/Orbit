@@ -1,0 +1,10 @@
+{
+  "name": "pyright-lsp",
+  "displayName": "pyright-lsp",
+  "version": "1.0.0",
+  "description": "Python language server (Pyright) for type checking and code intelligence",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

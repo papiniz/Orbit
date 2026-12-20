@@ -1,0 +1,10 @@
+{
+  "name": "commit",
+  "displayName": "commit",
+  "version": "1.0.0",
+  "description": "Creates git commits using conventional commit format with appropriate emojis, following project standards and creating descriptive messages that explain the purpose of changes.",
+  "author": {
+    "name": "evmts"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

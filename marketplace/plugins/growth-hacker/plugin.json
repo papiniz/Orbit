@@ -1,0 +1,10 @@
+{
+  "name": "growth-hacker",
+  "displayName": "growth-hacker",
+  "version": "1.0.0",
+  "description": "Growth Hacker subagent",
+  "author": {
+    "name": "Michael Galpert"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

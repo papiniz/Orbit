@@ -1,0 +1,10 @@
+{
+  "name": "magic-codex",
+  "displayName": "magic-codex",
+  "version": "0.3.3",
+  "description": "Parallel Codex workers inside Claude Code — multi-agent orchestration with git worktree isolation, resumable sessions, and dual-model PR review.",
+  "author": {
+    "name": "Wenqing Yu"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

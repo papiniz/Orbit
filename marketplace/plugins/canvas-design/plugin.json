@@ -1,0 +1,10 @@
+{
+  "name": "canvas-design",
+  "displayName": "canvas-design",
+  "version": "1.0.0",
+  "description": "Create beautiful visual art in PNG and PDF documents using design philosophy. Use for posters, art pieces, designs, or other static visual works with museum-quality craftsmanship.",
+  "author": {
+    "name": "Composio"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

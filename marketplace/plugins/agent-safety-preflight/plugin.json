@@ -1,0 +1,10 @@
+{
+  "name": "agent-safety-preflight",
+  "displayName": "agent-safety-preflight",
+  "version": "1.0.0",
+  "description": "Claude Code slash command that runs a local AI-agent repo preflight before tool-enabled coding sessions get shell, package-script, MCP, or secret-adjacent scope.",
+  "author": {
+    "name": "Signal Loom Works"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

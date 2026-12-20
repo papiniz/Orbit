@@ -1,0 +1,10 @@
+{
+  "name": "kubestellar-console",
+  "displayName": "kubestellar-console",
+  "version": "1.0.0",
+  "description": "Use this agent when working on multi-cluster Kubernetes dashboards, Kubernetes observability UIs, or projects using React + TypeScript with a Go/Fiber backend. Specializes in card-based dashboard patterns, data caching with SWR, multi-cluster operations, and CNCF project integrations.",
+  "author": {
+    "name": "KubeStellar"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

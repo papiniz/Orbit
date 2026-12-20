@@ -1,0 +1,10 @@
+{
+  "name": "laravel-boost",
+  "displayName": "laravel-boost",
+  "version": "1.0.0",
+  "description": "Laravel development toolkit MCP server. Provides intelligent assistance for Laravel applications including Artisan commands, Eloquent queries, routing, migrations, and framework-specific code generation.",
+  "author": {
+    "name": "Laravel"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

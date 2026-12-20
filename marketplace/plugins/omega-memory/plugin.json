@@ -1,0 +1,10 @@
+{
+  "name": "omega-memory",
+  "displayName": "omega-memory",
+  "version": "1.0.0",
+  "description": "Persistent memory for AI coding agents with semantic search, auto-capture, intelligent forgetting, and cross-session learning. Works as an MCP server for Claude Code. Local-first, zero cloud dependency. Install: pip install omega-memory[server]",
+  "author": {
+    "name": "omega-memory"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

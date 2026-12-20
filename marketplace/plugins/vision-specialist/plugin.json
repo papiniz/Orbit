@@ -1,0 +1,10 @@
+{
+  "name": "vision-specialist",
+  "displayName": "vision-specialist",
+  "version": "1.0.0",
+  "description": "Expert in vision models, OCR systems, barcode detection, and visual AI. Stays current with latest models (GPT-4V, Claude Vision, Mistral-OCR, etc.), optimization techniques, and specialized libraries. Use PROACTIVELY for image processing, document analysis, or visual AI tasks.",
+  "author": {
+    "name": "alanKerrigan"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

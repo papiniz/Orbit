@@ -1214,69 +1214,97 @@ async function renderMcp() {
 async function renderPlugins() {
   const isTr = cachedLang === 'tr';
   const labels = isTr ? {
-    searchPh: 'Plugin ara (freeslop, apple, ghidra, mcp...)',
+    searchPh: 'Plugin ara (freeslop, apple, ghidra, mcp, windbg...)',
     allCats: 'Tüm kategoriler',
     install: 'Kur',
     remove: 'Kaldır',
     installed: 'Kurulu',
+    all: 'Tümü',
+    onlyInstalled: 'Kurulu olanlar',
     doneInstall: (n) => `${n} plugini kuruldu.`,
     doneRemove: (n) => `${n} plugini kaldırıldı.`,
-    target: 'Kurulum dizini',
+    showing: (n, t, inst) => `${n} / ${t} plugin gösteriliyor · ${inst} kurulu`,
     empty: 'Eşleşen plugin bulunamadı.',
-    allBtn: 'Tümü',
+    updCheck: 'Güncelleme kontrol et',
+    updAvail: (v) => `Yeni katalog sürümü hazır: v${v}`,
+    updApply: 'Şimdi güncelle',
+    updOk: 'Katalog güncel.',
+    updStarted: 'Güncelleme arka planda indiriliyor...',
   } : {
-    searchPh: 'Search plugins (freeslop, apple, ghidra, mcp...)',
+    searchPh: 'Search plugins (freeslop, apple, ghidra, mcp, windbg...)',
     allCats: 'All categories',
     install: 'Install',
     remove: 'Remove',
     installed: 'Installed',
+    all: 'All',
+    onlyInstalled: 'Installed',
     doneInstall: (n) => `${n} plugin installed.`,
     doneRemove: (n) => `${n} plugin removed.`,
-    target: 'Install directory',
+    showing: (n, t, inst) => `Showing ${n} / ${t} plugins · ${inst} installed`,
     empty: 'No matching plugins found.',
-    allBtn: 'All',
+    updCheck: 'Check updates',
+    updAvail: (v) => `New catalog version available: v${v}`,
+    updApply: 'Update now',
+    updOk: 'Catalog is up to date.',
+    updStarted: 'Update downloading in background...',
   };
 
   let curQ = '';
   let curCat = '';
+  let onlyInst = false;
   const initial = await api.plugins({});
 
   viewRoot.innerHTML = `
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-      <input id="pl-search" class="input" style="flex:1;min-width:220px" placeholder="${esc(labels.searchPh)}" />
-      <select id="pl-cat" class="input" style="width:200px">
+    <div id="pl-upd-slot"></div>
+    <div class="pl-toolbar">
+      <input id="pl-search" class="input pl-search" placeholder="${esc(labels.searchPh)}" />
+      <select id="pl-cat" class="input pl-select">
         <option value="">${esc(labels.allCats)} (${initial.total})</option>
         ${(initial.categories || []).map((c) => `<option value="${esc(c.id)}">${esc(c.id)} (${c.count})</option>`).join('')}
       </select>
+      <div class="pl-seg">
+        <button type="button" class="pl-seg-btn active" id="pl-seg-all">${esc(labels.all)}</button>
+        <button type="button" class="pl-seg-btn" id="pl-seg-inst">${esc(labels.onlyInstalled)}</button>
+      </div>
+      <button type="button" class="btn btn-quiet btn-sm" id="pl-upd-btn">${esc(labels.updCheck)}</button>
     </div>
-    <div class="muted mono" style="font-size:11.5px;margin-bottom:12px">${esc(labels.target)}: ${esc(initial.installDir || '')}</div>
-    <div id="pl-grid" class="pack-grid"></div>
+    <div class="pl-meta">
+      <span id="pl-count"></span>
+      <span class="mono">${esc(initial.installDir || '')}</span>
+    </div>
+    <div id="pl-grid" class="pl-grid"></div>
   `;
 
-  const paint = (list) => {
+  const paint = (list, total) => {
     const grid = document.getElementById('pl-grid');
+    const countEl = document.getElementById('pl-count');
     if (!grid) return;
-    if (!list.length) {
+    const filtered = onlyInst ? list.filter((p) => p.installed) : list;
+    const instCount = list.filter((p) => p.installed).length;
+    if (countEl) countEl.textContent = labels.showing(filtered.length, total, instCount);
+    if (!filtered.length) {
       grid.innerHTML = `<div class="muted">${esc(labels.empty)}</div>`;
       return;
     }
-    grid.innerHTML = list.map((p) => `
-      <div class="pack-card">
-        <div class="pack-card-head">
-          <span class="pack-title">${esc(p.name)}</span>
-          <span class="muted mono" style="font-size:11px">${esc(p.author || 'Papiniz')}</span>
+    grid.innerHTML = filtered.map((p) => `
+      <article class="pl-card ${p.installed ? 'is-installed' : ''}" data-pl-card="${esc(p.id)}">
+        <div class="pl-card-head">
+          <div class="pl-title">${esc(p.name)}</div>
+          <span class="pl-author mono">${esc(p.author || 'Papiniz')}</span>
         </div>
-        <p class="pack-desc">${esc(p.description)}</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
-          ${(p.skills || []).slice(0, 4).map((s) => `<span class="tag mono">/${esc(s)}</span>`).join('')}
-          ${p.installed ? `<span class="tag tag-ok">${esc(labels.installed)}</span>` : ''}
+        <div class="pl-cat">${esc(p.category || 'general')}</div>
+        <p class="pl-desc">${esc(p.description)}</p>
+        <div class="pl-chips">
+          ${(p.skills || []).slice(0, 3).map((s) => `<span class="pl-chip">/${esc(s)}</span>`).join('')}
+          ${(p.skills || []).length > 3 ? `<span class="pl-chip">+${p.skills.length - 3}</span>` : ''}
         </div>
-        <div style="display:flex;gap:8px">
+        <div class="pl-foot">
+          ${p.installed ? `<span class="pl-status-ok">${esc(labels.installed)}</span>` : `<span class="muted mono" style="font-size:11px">v${esc(p.version || '1.0.0')}</span>`}
           ${p.installed
-            ? `<button class="btn btn-quiet btn-sm" data-pl-rm="${esc(p.id)}">${esc(labels.remove)}</button>`
-            : `<button class="btn btn-primary btn-sm" data-pl-in="${esc(p.id)}">${esc(labels.install)}</button>`}
+            ? `<button type="button" class="btn btn-quiet btn-sm" data-pl-rm="${esc(p.id)}">${esc(labels.remove)}</button>`
+            : `<button type="button" class="btn btn-primary btn-sm" data-pl-in="${esc(p.id)}">${esc(labels.install)}</button>`}
         </div>
-      </div>
+      </article>
     `).join('');
 
     grid.querySelectorAll('[data-pl-in]').forEach((btn) => {
@@ -1311,12 +1339,42 @@ async function renderPlugins() {
 
   const reload = async () => {
     const res = await api.plugins({ q: curQ, category: curCat });
-    paint(res.plugins || []);
+    paint(res.plugins || [], res.total || 0);
   };
 
-  paint(initial.plugins || []);
+  paint(initial.plugins || [], initial.total || 0);
   document.getElementById('pl-search').addEventListener('input', (e) => { curQ = e.target.value.trim(); reload(); });
   document.getElementById('pl-cat').addEventListener('change', (e) => { curCat = e.target.value; reload(); });
+  document.getElementById('pl-seg-all').addEventListener('click', (e) => {
+    onlyInst = false;
+    e.currentTarget.classList.add('active');
+    document.getElementById('pl-seg-inst').classList.remove('active');
+    reload();
+  });
+  document.getElementById('pl-seg-inst').addEventListener('click', (e) => {
+    onlyInst = true;
+    e.currentTarget.classList.add('active');
+    document.getElementById('pl-seg-all').classList.remove('active');
+    reload();
+  });
+  document.getElementById('pl-upd-btn').addEventListener('click', async () => {
+    const slot = document.getElementById('pl-upd-slot');
+    try {
+      const u = await api.checkUpdates();
+      if (u.marketplaceUpdateAvailable && slot) {
+        slot.innerHTML = `<div class="upd-banner"><span>${esc(labels.updAvail(u.remoteMarketplaceVersion))}</span><button type="button" class="btn btn-primary btn-sm" id="pl-upd-apply">${esc(labels.updApply)}</button></div>`;
+        document.getElementById('pl-upd-apply')?.addEventListener('click', async () => {
+          await api.applyUpdate();
+          showNotice(labels.updStarted, 'ok');
+          slot.innerHTML = '';
+        });
+      } else {
+        showNotice(labels.updOk, 'ok');
+      }
+    } catch (e) {
+      showNotice(e.message, 'error');
+    }
+  });
 }
 
 async function renderPrompts() {

@@ -1,0 +1,10 @@
+{
+  "name": "craftsman",
+  "displayName": "craftsman",
+  "version": "0.5.1",
+  "description": "Agent-discipline toolkit: a portable agent set plus skills enforcing minimal-diff coding, root-cause debugging, recurring-bug detection via graphify, environment-quirk memory, and an ask-before-writing project scaffolder",
+  "author": {
+    "name": "bufferbrew"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

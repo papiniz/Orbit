@@ -1,0 +1,10 @@
+{
+  "name": "lua-lsp",
+  "displayName": "lua-lsp",
+  "version": "1.0.0",
+  "description": "Lua language server for code intelligence",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

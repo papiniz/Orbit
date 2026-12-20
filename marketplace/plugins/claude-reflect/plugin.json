@@ -1,0 +1,10 @@
+{
+  "name": "claude-reflect",
+  "displayName": "claude-reflect",
+  "version": "1.4.1",
+  "description": "Self-learning system for Claude Code that captures corrections and updates CLAUDE.md automatically",
+  "author": {
+    "name": "Bayram Annakov"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "screenshot-janitor",
+  "displayName": "screenshot-janitor",
+  "version": "1.0.0",
+  "description": "Finds screenshots that pile up during each Claude Code session and, before you leave, asks to move them to the Trash. macOS + Linux. Per-session scoping, safe (recoverable) deletion, zero dependencies.",
+  "author": {
+    "name": "MECoban"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

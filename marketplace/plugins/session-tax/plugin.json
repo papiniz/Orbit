@@ -1,0 +1,10 @@
+{
+  "name": "session-tax",
+  "displayName": "session-tax",
+  "version": "1.0.0",
+  "description": "Measure what your Claude Code setup costs on every session before you type anything - opening context, what loads, and how much of it never gets used.",
+  "author": {
+    "name": "CraniusMaximus LLC"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

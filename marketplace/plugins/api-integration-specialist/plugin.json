@@ -1,0 +1,10 @@
+{
+  "name": "api-integration-specialist",
+  "displayName": "api-integration-specialist",
+  "version": "1.0.0",
+  "description": "Use this agent when you need to design and implement internal API architecture, developer experience, and API infrastructure for B2B applications. This agent specializes in REST API design, GraphQL implementation, API documentation, SDK development, and developer portal creation. Handles API performance optimization, versioning strategies, and internal service communication. Examples:",
+  "author": {
+    "name": "Alysson Franklin"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

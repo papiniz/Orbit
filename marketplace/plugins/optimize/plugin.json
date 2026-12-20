@@ -1,0 +1,10 @@
+{
+  "name": "optimize",
+  "displayName": "optimize",
+  "version": "1.0.0",
+  "description": "Analyze and optimize code performance",
+  "author": {
+    "name": " Anand Tyagi"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

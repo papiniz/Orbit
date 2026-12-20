@@ -1,0 +1,10 @@
+{
+  "name": "image-link",
+  "displayName": "image-link",
+  "version": "1.0.0",
+  "description": "Make pasted images clickable in Claude Code. Saves images and provides Cmd+click paths.",
+  "author": {
+    "name": "Gyeom"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "discuss",
+  "displayName": "discuss",
+  "version": "1.0.0",
+  "description": "Collaborative technical discussion with proactive requirements gathering",
+  "author": {
+    "name": "Bohdan Triapitsyn"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

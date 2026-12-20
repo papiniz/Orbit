@@ -1,0 +1,10 @@
+{
+  "name": "refractor",
+  "displayName": "refractor",
+  "version": "1.0.0",
+  "description": "Refactor code following best practices and design patterns",
+  "author": {
+    "name": " Anand Tyagi"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

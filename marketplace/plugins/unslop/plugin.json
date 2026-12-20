@@ -1,0 +1,10 @@
+{
+  "name": "unslop",
+  "displayName": "unslop",
+  "version": "0.4.5",
+  "description": "Strip AI writing patterns from Claude Code output before publishing. Removes sycophancy, stock vocabulary, hedging stacks, and em-dash pileups. Engineers sentence burstiness. Code and URLs pass through unchanged.",
+  "author": {
+    "name": "Mohamed Abdallah"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

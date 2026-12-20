@@ -1,0 +1,10 @@
+{
+  "name": "slack-message-formatter",
+  "displayName": "slack-message-formatter",
+  "version": "1.0.0",
+  "description": "Format Markdown for Slack. Rich HTML copy-paste + mrkdwn API output.",
+  "author": {
+    "name": "karanb192"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "developer-growth-analysis",
+  "displayName": "developer-growth-analysis",
+  "version": "1.0.0",
+  "description": "Analyzes your recent Claude Code chat history to identify coding patterns, development gaps, and areas for improvement, curates relevant learning resources from HackerNews, and sends a personalized growth report.",
+  "author": {
+    "name": "Composio"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "plugin-dev",
+  "displayName": "plugin-dev",
+  "version": "0.1.2",
+  "description": "Plugin development toolkit with skills for creating agents, commands, hooks, MCP integrations, and comprehensive plugin structure guidance",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

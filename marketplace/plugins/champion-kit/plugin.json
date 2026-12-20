@@ -1,0 +1,10 @@
+{
+  "name": "champion-kit",
+  "displayName": "champion-kit",
+  "version": "0.5.1",
+  "description": "Help Claude Code champions run hackathons and office hours, find patterns worth sharing, help teammates climb the steps of AI adoption, and write a maturity report.",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

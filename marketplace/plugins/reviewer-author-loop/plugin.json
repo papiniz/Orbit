@@ -1,0 +1,10 @@
+{
+  "name": "reviewer-author-loop",
+  "displayName": "reviewer-author-loop",
+  "version": "0.1.0",
+  "description": "Human-in-the-loop manuscript improvement workflow that cycles through reviewer critique, author revision, verification, and re-review until acceptance or a pause condition.",
+  "author": {
+    "name": "Han Hu"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

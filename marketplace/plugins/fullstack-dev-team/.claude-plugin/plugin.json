@@ -1,0 +1,27 @@
+{
+  "name": "fullstack-dev-team",
+  "description": "Complete fullstack development team with specialized agents for frontend, backend, code review, QA, documentation, and UX design",
+  "version": "1.0.0",
+  "author": {
+    "name": "Development Team"
+  },
+  "license": "MIT",
+  "keywords": [
+    "fullstack",
+    "development",
+    "frontend",
+    "backend",
+    "qa",
+    "code-review",
+    "documentation",
+    "ux-design"
+  ],
+  "agents": "./agents/",
+  "commands": "./commands/",
+  "mcpServers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp",
+      "transport": "http"
+    }
+  }
+}

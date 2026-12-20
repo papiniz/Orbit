@@ -1,0 +1,10 @@
+{
+  "name": "lyra",
+  "displayName": "lyra",
+  "version": "1.0.0",
+  "description": "Lyra - a master-level AI prompt optimization specialist.",
+  "author": {
+    "name": " Anand Tyagi"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

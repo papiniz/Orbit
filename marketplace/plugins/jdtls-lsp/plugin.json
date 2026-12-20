@@ -1,0 +1,10 @@
+{
+  "name": "jdtls-lsp",
+  "displayName": "jdtls-lsp",
+  "version": "1.0.0",
+  "description": "Java language server (Eclipse JDT.LS) for code intelligence",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

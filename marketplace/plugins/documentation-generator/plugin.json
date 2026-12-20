@@ -1,0 +1,10 @@
+{
+  "name": "documentation-generator",
+  "displayName": "documentation-generator",
+  "version": "1.0.0",
+  "description": "Create comprehensive documentation for code, APIs, and projects.",
+  "author": {
+    "name": "Anonymous"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

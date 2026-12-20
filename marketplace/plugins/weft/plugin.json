@@ -1,0 +1,10 @@
+{
+  "name": "weft",
+  "displayName": "weft",
+  "version": "0.3.0",
+  "description": "Deterministic workflow tracking with event-sourced logs for Claude Code",
+  "author": {
+    "name": "ccplugins"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

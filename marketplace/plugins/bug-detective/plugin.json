@@ -1,0 +1,10 @@
+{
+  "name": "bug-detective",
+  "displayName": "bug-detective",
+  "version": "1.0.0",
+  "description": "Systematically debug issues with step-by-step troubleshooting approaches.",
+  "author": {
+    "name": "Anonymous"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

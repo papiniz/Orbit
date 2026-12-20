@@ -1,0 +1,10 @@
+{
+  "name": "drbinary-chat-plugin",
+  "displayName": "drbinary-chat-plugin",
+  "version": "1.1.0",
+  "description": "Local cyber security assistant for PC issue detection, malware analysis, and system scanning",
+  "author": {
+    "name": "Deepbits Technology Inc."
+  },
+  "repository": "https://github.com/DeepBitsTechnology/claude-plugins"
+}

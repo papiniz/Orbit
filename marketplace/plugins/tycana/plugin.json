@@ -1,0 +1,10 @@
+{
+  "name": "tycana",
+  "displayName": "tycana",
+  "version": "1.0.1",
+  "description": "AI productivity partner — persistent tasks, energy-aware planning, intelligent reviews, and daily workflows through natural conversation. Requires a Tycana account.",
+  "author": {
+    "name": "Tycana"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

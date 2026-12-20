@@ -1,0 +1,10 @@
+{
+  "name": "skill-bus",
+  "displayName": "skill-bus",
+  "version": "0.7.0",
+  "description": "The skill for connecting skills. Connect context, conditions, and other skills to any skill — no modification required.",
+  "author": {
+    "name": "Joey Nguyen"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

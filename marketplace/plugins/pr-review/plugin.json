@@ -1,0 +1,10 @@
+{
+  "name": "pr-review",
+  "displayName": "pr-review",
+  "version": "1.0.0",
+  "description": "Reviews pull request changes to provide feedback, check for issues, and suggest improvements before merging into the main codebase.",
+  "author": {
+    "name": "arkavo-org"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

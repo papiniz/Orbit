@@ -1,0 +1,10 @@
+{
+  "name": "fix-pr",
+  "displayName": "fix-pr",
+  "version": "1.0.0",
+  "description": "Fetches and fixes unresolved PR comments by automatically retrieving feedback, addressing reviewer concerns, making targeted code improvements, and streamlining the review process.",
+  "author": {
+    "name": "metabase"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

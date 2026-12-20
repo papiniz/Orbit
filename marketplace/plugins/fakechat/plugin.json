@@ -1,0 +1,10 @@
+{
+  "name": "fakechat",
+  "displayName": "fakechat",
+  "version": "0.0.1",
+  "description": "Localhost iMessage-style web chat for Claude Code — test surface with file upload and edits. No tokens, no access control.",
+  "author": {
+    "name": "anthropics"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

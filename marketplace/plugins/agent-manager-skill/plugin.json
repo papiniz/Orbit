@@ -1,0 +1,10 @@
+{
+  "name": "agent-manager-skill",
+  "displayName": "agent-manager-skill",
+  "version": "0.1.0",
+  "description": "Orchestrate multiple local CLI agents via tmux using agent-manager-skill (start/stop/monitor/assign + cron-friendly scheduling).",
+  "author": {
+    "name": "fractalmind-ai"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

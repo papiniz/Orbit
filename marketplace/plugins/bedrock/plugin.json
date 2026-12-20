@@ -1,0 +1,10 @@
+{
+  "name": "bedrock",
+  "displayName": "bedrock",
+  "version": "1.2.0",
+  "description": "Second Brain automation for Obsidian vaults — entity management, ingestion, compression, and sync via Claude Code skills",
+  "author": {
+    "name": "Iury Krieger"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

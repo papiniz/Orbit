@@ -1,0 +1,10 @@
+{
+  "name": "connect-apps",
+  "displayName": "connect-apps",
+  "version": "1.0.0",
+  "description": "Manage auth and connect to 500+ apps using Composio. Perform real actions from Claude Code - send emails, create issues, post messages, and more.",
+  "author": {
+    "name": "Composio"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

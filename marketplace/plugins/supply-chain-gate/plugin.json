@@ -1,0 +1,10 @@
+{
+  "name": "supply-chain-gate",
+  "displayName": "supply-chain-gate",
+  "version": "1.0.0",
+  "description": "Supply chain security gate — audit dependencies for behavioral risk and install IDE hooks that block CRITICAL packages",
+  "author": {
+    "name": "piiiico"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

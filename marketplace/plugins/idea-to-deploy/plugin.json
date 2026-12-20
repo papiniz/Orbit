@@ -1,0 +1,10 @@
+{
+  "name": "idea-to-deploy",
+  "displayName": "idea-to-deploy",
+  "version": "1.17.2",
+  "description": "Complete project lifecycle methodology — 19 skills + 6 specialized subagents from idea to deployed product",
+  "author": {
+    "name": "HiH-DimaN"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

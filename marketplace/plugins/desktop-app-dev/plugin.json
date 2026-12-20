@@ -1,0 +1,10 @@
+{
+  "name": "desktop-app-dev",
+  "displayName": "desktop-app-dev",
+  "version": "1.0.0",
+  "description": "Desktop App Dev subagent",
+  "author": {
+    "name": "safayavatsal"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

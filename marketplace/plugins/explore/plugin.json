@@ -1,0 +1,10 @@
+{
+  "name": "explore",
+  "displayName": "explore",
+  "version": "1.0.0",
+  "description": "Helps Claude read a planning document and explore related files to get familiar with a topic. Asking Claude to prepare to discuss seems to work better than asking it to prepare to do specific work. This is followed by Plan, then Execute.",
+  "author": {
+    "name": "Galen Ward"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

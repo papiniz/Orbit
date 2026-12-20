@@ -1,0 +1,10 @@
+{
+  "name": "update-claudemd",
+  "displayName": "update-claudemd",
+  "version": "1.0.0",
+  "description": "Automatically update CLAUDE.md file based on recent code changes",
+  "author": {
+    "name": " Anand Tyagi"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

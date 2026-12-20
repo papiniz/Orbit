@@ -1,0 +1,10 @@
+{
+  "name": "composio-com-code-review",
+  "displayName": "code-review",
+  "version": "1.0.0",
+  "description": "Perform a comprehensive code review of recent changes",
+  "author": {
+    "name": " Anand Tyagi"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

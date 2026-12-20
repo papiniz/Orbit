@@ -1,0 +1,10 @@
+{
+  "name": "update-branch-name",
+  "displayName": "update-branch-name",
+  "version": "1.0.0",
+  "description": "Updates branch names with proper prefixes and formats, enforcing naming conventions, supporting semantic prefixes, and managing remote branch updates.",
+  "author": {
+    "name": "giselles-ai"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "swift-lsp",
+  "displayName": "swift-lsp",
+  "version": "1.0.0",
+  "description": "Swift language server (SourceKit-LSP) for code intelligence",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

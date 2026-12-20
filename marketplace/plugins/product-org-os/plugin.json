@@ -1,0 +1,10 @@
+{
+  "name": "product-org-os",
+  "displayName": "product-org-os",
+  "version": "4.0.0",
+  "description": "Product organization agent for product management, strategy, go-to-market planning, and competitive intelligence.",
+  "author": {
+    "name": "Yohay Etsion"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

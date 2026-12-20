@@ -1,0 +1,10 @@
+{
+  "name": "claude-persona",
+  "displayName": "claude-persona",
+  "version": "0.1.0",
+  "description": "Build AI persona panels and pressure-test product concepts before fieldwork. Agent-separated simulation with theme synthesis, cross-tabs, and verbatims. Inspired by TinyTroupe.",
+  "author": {
+    "name": "takechanman1228"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

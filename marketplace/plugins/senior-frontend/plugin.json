@@ -1,0 +1,10 @@
+{
+  "name": "senior-frontend",
+  "displayName": "senior-frontend",
+  "version": "1.0.0",
+  "description": "Frontend development skill for React, Next.js, TypeScript, and Tailwind CSS. Includes component scaffolding, bundle analysis, performance optimization, and accessibility best practices.",
+  "author": {
+    "name": "alirezarezvani"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

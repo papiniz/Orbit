@@ -1,0 +1,10 @@
+{
+  "name": "test-file",
+  "displayName": "test-file",
+  "version": "1.0.0",
+  "description": "Generate comprehensive tests for a specific file",
+  "author": {
+    "name": " Anand Tyagi"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

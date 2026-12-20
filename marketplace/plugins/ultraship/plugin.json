@@ -1,0 +1,10 @@
+{
+  "name": "ultraship",
+  "displayName": "ultraship",
+  "version": "1.4.2",
+  "description": "All-in-one builder toolkit. Ship production-ready SaaS with one plugin.",
+  "author": {
+    "name": "Houseofmvps"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

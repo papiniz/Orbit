@@ -1,0 +1,10 @@
+{
+  "name": "ai-divination-skills",
+  "displayName": "ai-divination-skills",
+  "version": "0.6.1",
+  "description": "Audited tarot, I Ching (Yijing), and Xiao Liu Ren (小六壬) divination skill. Calls local seeded-or-system-entropy Python tools that emit deterministic JSON; the model never invents the result, it only interprets the JSON output.",
+  "author": {
+    "name": "sapuyou45-bit"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

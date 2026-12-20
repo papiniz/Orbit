@@ -1,0 +1,10 @@
+{
+  "name": "debugger",
+  "displayName": "debugger",
+  "version": "1.0.0",
+  "description": "Debugging specialist for errors, test failures, and unexpected behavior. Use proactively when encountering any issues.",
+  "author": {
+    "name": "Anand Tyagi"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

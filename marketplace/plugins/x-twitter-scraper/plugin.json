@@ -1,0 +1,10 @@
+{
+  "name": "x-twitter-scraper",
+  "displayName": "x-twitter-scraper",
+  "version": "1.0.0",
+  "description": "Connect Claude Code to Xquik for X data research, extraction, monitoring, and exports. Run approved actions through its remote MCP server. Not affiliated with X Corp.",
+  "author": {
+    "name": "Xquik"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

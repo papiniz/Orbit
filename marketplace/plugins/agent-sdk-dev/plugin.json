@@ -1,0 +1,10 @@
+{
+  "name": "agent-sdk-dev",
+  "displayName": "agent-sdk-dev",
+  "version": "1.0.1",
+  "description": "Claude Agent SDK Development Plugin",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

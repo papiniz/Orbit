@@ -1,0 +1,10 @@
+{
+  "name": "php-lsp",
+  "displayName": "php-lsp",
+  "version": "1.0.0",
+  "description": "PHP language server (Intelephense) for code intelligence",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

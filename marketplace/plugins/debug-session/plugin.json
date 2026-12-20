@@ -1,0 +1,10 @@
+{
+  "name": "debug-session",
+  "displayName": "debug-session",
+  "version": "1.0.0",
+  "description": "Ask Claude Code to help you debug an issue",
+  "author": {
+    "name": " Anand Tyagi"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

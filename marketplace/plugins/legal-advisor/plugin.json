@@ -1,0 +1,10 @@
+{
+  "name": "legal-advisor",
+  "displayName": "legal-advisor",
+  "version": "1.0.0",
+  "description": "Use this agent when you need legal advisory, compliance documentation, RFP response creation, and enterprise contract support for B2B applications. This agent specializes in legal document creation, regulatory analysis, enterprise procurement compliance, and RFP winning strategies. Transforms complex legal requirements into competitive advantages. Examples:",
+  "author": {
+    "name": "Alysson Franklin"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

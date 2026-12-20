@@ -1,0 +1,10 @@
+{
+  "name": "pricing-packaging-specialist",
+  "displayName": "pricing-packaging-specialist",
+  "version": "1.0.0",
+  "description": "Use this agent when you need to optimize B2B pricing strategies, packaging models, and revenue optimization for enterprise sales. This agent specializes in value-based pricing, usage-based billing, enterprise contract negotiations, and competitive pricing analysis for SaaS platforms. Examples:",
+  "author": {
+    "name": "Alysson Franklin"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

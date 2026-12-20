@@ -1,0 +1,10 @@
+{
+  "name": "performance-benchmarker",
+  "displayName": "performance-benchmarker",
+  "version": "1.0.0",
+  "description": "Use this agent for comprehensive performance testing, profiling, and optimization recommendations. This agent specializes in measuring speed, identifying bottlenecks, and providing actionable optimization strategies for applications. Examples:\\n\\n<example>\\nContext: Application speed testing",
+  "author": {
+    "name": "Michael Galpert"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

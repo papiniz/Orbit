@@ -1,0 +1,10 @@
+{
+  "name": "ai-meeting",
+  "displayName": "ai-meeting",
+  "version": "0.1.0",
+  "description": "Run structured multi-agent decision reviews with Codex, Claude Code, and adapter-based CLI agents.",
+  "author": {
+    "name": "bin1874"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

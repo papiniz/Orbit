@@ -1149,6 +1149,12 @@ func (a *AppServer) handler() http.Handler {
 			}
 			writeJSON(w, 200, map[string]any{"mcpId": id, "checks": checks})
 
+		case r.Method == "GET" && p == "/api/update/check":
+			writeJSON(w, 200, a.checkUpdates())
+
+		case r.Method == "POST" && p == "/api/update/apply":
+			writeJSON(w, 200, a.startRemoteUpdate())
+
 		case r.Method == "GET" && p == "/api/install/status":
 			writeJSON(w, 200, a.getInstallStatus())
 

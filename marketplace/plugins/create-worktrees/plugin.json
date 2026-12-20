@@ -1,0 +1,10 @@
+{
+  "name": "create-worktrees",
+  "displayName": "create-worktrees",
+  "version": "1.0.0",
+  "description": "Creates git worktrees for all open PRs or specific branches, handling branches with slashes, cleaning up stale worktrees, and supporting custom branch creation for development.",
+  "author": {
+    "name": "evmts"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

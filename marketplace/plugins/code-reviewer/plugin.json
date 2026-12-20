@@ -1,0 +1,10 @@
+{
+  "name": "code-reviewer",
+  "displayName": "code-reviewer",
+  "version": "1.0.0",
+  "description": "Expert code review specialist. Proactively reviews code for quality, security, and maintainability. Use immediately after writing or modifying code.",
+  "author": {
+    "name": "Anand Tyagi"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "commit-commands",
+  "displayName": "commit-commands",
+  "version": "1.0.1",
+  "description": "Streamline your git workflow with simple commands for committing, pushing, and creating pull requests",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

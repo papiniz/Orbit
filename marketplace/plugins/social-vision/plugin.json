@@ -1,0 +1,10 @@
+{
+  "name": "social-vision",
+  "displayName": "social-vision",
+  "version": "1.0.0",
+  "description": "Paste an Instagram, TikTok, YouTube (Shorts), or X/Twitter link and Claude watches it for you — transcribes the audio, reads the on-screen text and visuals, and explains what it's actually about. Runs locally and cross-platform.",
+  "author": {
+    "name": "Shivang Trivedi"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

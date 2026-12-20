@@ -1,0 +1,10 @@
+{
+  "name": "project-curator",
+  "displayName": "project-curator",
+  "version": "1.0.0",
+  "description": "Reorganizes project structure by cleaning root clutter, creating logical folder hierarchies, and moving files to optimal locations. Tracks dependencies and fixes broken imports/paths. Use PROACTIVELY when project structure becomes unwieldy or needs architectural cleanup.",
+  "author": {
+    "name": "alanKerrigan"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

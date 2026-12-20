@@ -1,0 +1,10 @@
+{
+  "name": "tldr",
+  "displayName": "tldr",
+  "version": "1.0.0",
+  "description": "Keeps Claude Code's replies short. Turn it on and every answer stays under five lines until you turn it off.",
+  "author": {
+    "name": "rodrigooler"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

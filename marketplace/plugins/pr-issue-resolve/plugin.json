@@ -1,0 +1,10 @@
+{
+  "name": "pr-issue-resolve",
+  "displayName": "pr-issue-resolve",
+  "version": "1.0.0",
+  "description": "this is to analyze the PRs and solve the requested changes in them",
+  "author": {
+    "name": "safayavatsal"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

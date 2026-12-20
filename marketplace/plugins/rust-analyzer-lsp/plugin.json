@@ -1,0 +1,10 @@
+{
+  "name": "rust-analyzer-lsp",
+  "displayName": "rust-analyzer-lsp",
+  "version": "1.0.0",
+  "description": "Rust language server for code intelligence and analysis",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

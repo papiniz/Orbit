@@ -1,0 +1,10 @@
+{
+  "name": "github-issue-fix",
+  "displayName": "github-issue-fix",
+  "version": "1.0.0",
+  "description": "This is a detailed way you can analyze the GitHub issues and let Claude handle them in best possible way.",
+  "author": {
+    "name": "safayavatsal"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

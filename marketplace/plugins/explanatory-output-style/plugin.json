@@ -1,0 +1,10 @@
+{
+  "name": "explanatory-output-style",
+  "displayName": "explanatory-output-style",
+  "version": "1.0.1",
+  "description": "Adds educational insights about implementation choices and codebase patterns (mimics the deprecated Explanatory output style)",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

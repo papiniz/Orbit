@@ -1,0 +1,10 @@
+{
+  "name": "mcp-builder",
+  "displayName": "mcp-builder",
+  "version": "1.0.0",
+  "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools.",
+  "author": {
+    "name": "Composio"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

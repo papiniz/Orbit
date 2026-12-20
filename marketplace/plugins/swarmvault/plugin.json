@@ -1,0 +1,10 @@
+{
+  "name": "swarmvault",
+  "displayName": "swarmvault",
+  "version": "0.7.30",
+  "description": "Local-first RAG knowledge vault. Compile raw sources into a durable markdown wiki with a knowledge graph and hybrid SQLite FTS plus embeddings. Ships an MCP server and slash commands for compile, query, and graph.",
+  "author": {
+    "name": "SwarmClaw AI"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

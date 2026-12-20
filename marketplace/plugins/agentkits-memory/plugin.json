@@ -1,0 +1,10 @@
+{
+  "name": "agentkits-memory",
+  "displayName": "agentkits-memory",
+  "version": "2.2.0",
+  "description": "Persistent memory system for AI coding assistants with hybrid search, session tracking, and web viewer",
+  "author": {
+    "name": "AityTech"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

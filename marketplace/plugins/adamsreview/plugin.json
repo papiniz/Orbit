@@ -1,0 +1,10 @@
+{
+  "name": "adamsreview",
+  "displayName": "adamsreview",
+  "version": "0.4.0",
+  "description": "Multi-lens code review pipeline: deep review (Claude or Codex), automated fix loop, interactive walkthrough, manual promote, external-finding injection.",
+  "author": {
+    "name": "Adam Miller"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

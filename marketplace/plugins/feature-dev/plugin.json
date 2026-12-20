@@ -1,0 +1,10 @@
+{
+  "name": "feature-dev",
+  "displayName": "feature-dev",
+  "version": "1.0.1",
+  "description": "Comprehensive feature development workflow with specialized agents for codebase exploration, architecture design, and quality review",
+  "author": {
+    "name": "Anthropic"
+  },
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

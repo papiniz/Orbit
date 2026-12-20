@@ -1,0 +1,10 @@
+{
+  "name": "perf",
+  "displayName": "perf",
+  "version": "3.7.2",
+  "description": "Rigorous performance investigation workflow with baselines, profiling, and evidence-backed decisions",
+  "author": {
+    "name": "Avi Fenesh"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

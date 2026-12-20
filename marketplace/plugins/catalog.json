@@ -1,23 +1,18 @@
 [
   {
-    "id": "orbit-quality-guard",
-    "name": "ORBIT Quality Guard",
-    "version": "1.0.0",
-    "author": "ORBIT",
-    "description": "Reference ORBIT plugin demonstrating the least-privilege Plugin SDK, catalog summary check, and lifecycle health check.",
-    "category": "platform",
-    "tags": [],
-    "skills": [],
-    "kind": "native-plugin"
-  },
-  {
     "id": "freeslop",
     "name": "freeslop",
     "version": "1.4.0",
     "author": "Papiniz",
     "description": "Papiniz anti-slop plugin inspired by Apple, Samsung, Netflix, Linear & Stripe craftsmanship: real typography, restrained native cursors, controlled blur/motion, upfront design discovery, RE (packers/VM devirt/anti-mutation), malware triage, and MCP engineering.",
-    "category": "craftsmanship",
-    "tags": [],
+    "category": "frontend",
+    "tags": [
+      "papiniz",
+      "anti-slop",
+      "re",
+      "malware",
+      "mcp"
+    ],
     "skills": [
       "freeslop",
       "freeslop-ui",
@@ -27,822 +22,4535 @@
       "freeslop-malware",
       "freeslop-mcp"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/papiniz/Orbit",
+    "kind": "local"
   },
   {
-    "id": "apple-hig-web",
-    "name": "Apple-Inspired Web Craft",
+    "id": "orbit-quality-guard",
+    "name": "ORBIT Quality Guard",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Single-family optical typography (-0.025em display, 1.5 body), disciplined whitespace, hardware-anchored storytelling, native OS cursor restraint, and tabular numerals.",
-    "category": "web-design",
+    "author": "ORBIT",
+    "description": "Reference ORBIT plugin demonstrating the least-privilege Plugin SDK, catalog summary check, and lifecycle health check.",
+    "category": "productivity",
     "tags": [
-      "apple",
-      "typography",
-      "optical-sizing"
+      "orbit"
     ],
-    "skills": [
-      "apple-hig-web"
-    ],
-    "kind": "native-plugin"
+    "skills": [],
+    "repository": "https://github.com/papiniz/Orbit",
+    "kind": "local"
   },
   {
-    "id": "samsung-one-ui-web",
-    "name": "Samsung-Inspired Multi-Script UI",
+    "id": "asana",
+    "name": "asana",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Multi-script humanist readability, bold calm scale, generous open terminals, crisp touch/desktop ergonomics, and balanced product grids.",
-    "category": "web-design",
+    "author": "Asana",
+    "description": "Asana project management integration. Connects Claude Code to Asana's V2 MCP server (https://mcp.asana.com/v2/mcp) to create and manage tasks, search projects, update assignments, and track progress. Requires a one-time setup of your own Asana OAuth app — run ",
+    "category": "backend",
     "tags": [
-      "samsung",
-      "multilingual",
-      "grid"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "samsung-one-ui-web"
+      "asana-setup"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "netflix-cinema-ui",
-    "name": "Netflix-Inspired Cinematic Dark UI",
+    "id": "context7",
+    "name": "context7",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Matte near-black canvas (#141414), zero noisy card borders, compact UI labels, aspect-locked key art, smooth horizontal rails, and high-contrast focus cues.",
-    "category": "web-design",
+    "author": "Upstash",
+    "description": "Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source r",
+    "category": "backend",
     "tags": [
-      "netflix",
-      "dark-ui",
-      "media"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "netflix-cinema-ui"
+      "context7"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "stripe-precision-ui",
-    "name": "Stripe-Inspired Docs & Pricing UI",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Crystal-clear pricing tables with no dark patterns, interactive API snippets, tight alignment grid, restrained hairline borders, and effortless scannability.",
-    "category": "web-design",
+    "id": "discord",
+    "name": "discord",
+    "version": "0.0.6",
+    "author": "anthropics",
+    "description": "Discord channel for Claude Code — messaging bridge with built-in access control. Manage pairing, allowlists, and policy via /discord:access.",
+    "category": "productivity",
     "tags": [
-      "stripe",
-      "docs",
-      "pricing"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "stripe-precision-ui"
+      "access",
+      "configure"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "linear-keyboard-ui",
-    "name": "Linear-Inspired Fast SaaS UI",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Keyboard-first command palette workflows, instant state feedback, dense yet calm list rows, monochrome chrome with surgical status color.",
-    "category": "web-design",
+    "id": "fakechat",
+    "name": "fakechat",
+    "version": "0.0.1",
+    "author": "anthropics",
+    "description": "Localhost iMessage-style web chat for Claude Code — test surface with file upload and edits. No tokens, no access control.",
+    "category": "productivity",
     "tags": [
-      "linear",
-      "keyboard",
-      "saas"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "linear-keyboard-ui"
+      "fakechat"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "vercel-launch-ui",
-    "name": "Vercel-Inspired Developer Launch UI",
+    "id": "firebase",
+    "name": "firebase",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Crisp geometric typography, hairline grid dividers, live code/CLI demos over fake screenshots, zero visual bloat, and sub-second perceived load.",
-    "category": "web-design",
+    "author": "Google",
+    "description": "Google Firebase MCP integration. Manage Firestore databases, authentication, cloud functions, hosting, and storage. Build and manage your Firebase backend directly from your development workflow.",
+    "category": "backend",
     "tags": [
-      "vercel",
-      "devtools",
-      "editorial"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "vercel-launch-ui"
+      "firebase"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "editorial-magazine-web",
-    "name": "Editorial Magazine Layout",
+    "id": "github",
+    "name": "github",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "62-72ch reading measure, serif/sans optical pairing, disciplined baseline rhythm, drop/lead contrast, footnotes, and print-ready styles.",
-    "category": "web-design",
+    "author": "GitHub",
+    "description": "Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.",
+    "category": "backend",
     "tags": [
-      "editorial",
-      "serif",
-      "reading"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "editorial-magazine-web"
+      "github"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "ecommerce-craft-ui",
-    "name": "E-Commerce Craft Storefront",
+    "id": "gitlab",
+    "name": "gitlab",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Photography-led product grids, clean variant matrices, inline shipping/returns facts, accessible cart drawer, and zero fake urgency timers.",
-    "category": "web-design",
+    "author": "GitLab",
+    "description": "GitLab DevOps platform integration. Manage repositories, merge requests, CI/CD pipelines, issues, and wikis. Full access to GitLab's comprehensive DevOps lifecycle tools.",
+    "category": "devops",
     "tags": [
-      "ecommerce",
-      "checkout",
-      "conversion"
+      "anthropics",
+      "devops"
     ],
     "skills": [
-      "ecommerce-craft-ui"
+      "gitlab"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "design-token-architect",
-    "name": "Design Token Architect",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Three-tier CSS custom properties (primitive, semantic, component) with clean light/dark polarity and nested border-radius math.",
-    "category": "web-design",
+    "id": "imessage",
+    "name": "imessage",
+    "version": "0.2.0",
+    "author": "anthropics",
+    "description": "iMessage channel for Claude Code — reads chat.db directly, sends via AppleScript. Built-in access control; manage pairing, allowlists, and policy via /imessage:access.",
+    "category": "productivity",
     "tags": [
-      "tokens",
-      "css",
-      "theming"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "design-token-architect"
+      "access",
+      "configure"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "motion-physics-craft",
-    "name": "GPU Motion Physics Craft",
+    "id": "laravel-boost",
+    "name": "laravel-boost",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Transform/opacity-only micro-interactions, 120-320ms calibrated curves, click-origin ripples, zero sibling flicker, and prefers-reduced-motion compliance.",
-    "category": "web-design",
+    "author": "Laravel",
+    "description": "Laravel development toolkit MCP server. Provides intelligent assistance for Laravel applications including Artisan commands, Eloquent queries, routing, migrations, and framework-specific code generation.",
+    "category": "backend",
     "tags": [
-      "motion",
-      "animation",
-      "a11y"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "motion-physics-craft"
+      "laravel-boost"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "wcag22-a11y-auditor",
-    "name": "WCAG 2.2 AA Auditor",
+    "id": "linear",
+    "name": "linear",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Strict audit of landmarks, labels, ARIA roles, keyboard focus traps, touch targets (>=24px), contrast ratios (>=4.5:1), and error announcements.",
-    "category": "web-design",
+    "author": "Linear",
+    "description": "Linear issue tracking integration. Create issues, manage projects, update statuses, search across workspaces, and streamline your software development workflow with Linear's modern issue tracker.",
+    "category": "productivity",
     "tags": [
-      "accessibility",
-      "wcag",
-      "aria"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "wcag22-a11y-auditor"
+      "linear"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "webview2-desktop-polish",
-    "name": "WebView2 Native Desktop Polish",
+    "id": "playwright",
+    "name": "playwright",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Frameless Win32 WM_NCCALCSIZE=0 titlebar, DWM corners, native drag/resize, chrome user-select:none, thin scrollbars, and suppressed browser context menu.",
-    "category": "web-design",
+    "author": "Microsoft",
+    "description": "Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.",
+    "category": "frontend",
     "tags": [
-      "webview2",
-      "frameless",
-      "desktop"
+      "anthropics",
+      "frontend"
     ],
     "skills": [
-      "webview2-desktop-polish"
+      "playwright"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "ghidra-headless-flow",
-    "name": "Ghidra Headless Analysis Flow",
+    "id": "serena",
+    "name": "serena",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Structured headless Ghidra script workflow: symbol triage, struct recovery, xref mapping, exact address citations, and JSON report export.",
-    "category": "security-re",
+    "author": "Oraios",
+    "description": "Semantic code analysis MCP server providing intelligent code understanding, refactoring suggestions, and codebase navigation through language server protocol integration.",
+    "category": "backend",
     "tags": [
-      "ghidra",
-      "decompiler",
-      "static-re"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "ghidra-headless-flow"
+      "serena"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "ida9-idapython-craft",
-    "name": "IDA 9 IDAPython Automation",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Clean IDA 8/9 compatible IDAPython scripts using ida_funcs/ida_bytes/ida_xref/ida_hexrays with dry-run previews and zero deprecated shims.",
-    "category": "security-re",
+    "id": "telegram",
+    "name": "telegram",
+    "version": "0.0.7",
+    "author": "anthropics",
+    "description": "Telegram channel for Claude Code — messaging bridge with built-in access control. Manage pairing, allowlists, and policy via /telegram:access.",
+    "category": "productivity",
     "tags": [
-      "ida",
-      "idapython",
-      "automation"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "ida9-idapython-craft"
+      "access",
+      "configure"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "binja-il-analysis",
-    "name": "Binary Ninja IL Analysis",
+    "id": "terraform",
+    "name": "terraform",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Evidence-backed analysis across LLIL, MLIL, and HLIL for data-flow tracking, SSA variable recovery, and type propagation.",
-    "category": "security-re",
+    "author": "HashiCorp",
+    "description": "The Terraform MCP Server provides seamless integration with Terraform ecosystem, enabling advanced automation and interaction capabilities for Infrastructure as Code (IaC) development.",
+    "category": "backend",
     "tags": [
-      "binary-ninja",
-      "mlil",
-      "hlil"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "binja-il-analysis"
+      "terraform"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "radare2-rizin-cli",
-    "name": "Radare2 / Rizin CLI Workflow",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Fast headless CLI binary inspection with Rizin/r2 JSON commands, section/import triage, CFG slicing, and reproducible analysis scripts.",
-    "category": "security-re",
+    "id": "agent-sdk-dev",
+    "name": "agent-sdk-dev",
+    "version": "1.0.1",
+    "author": "Anthropic",
+    "description": "Claude Agent SDK Development Plugin",
+    "category": "productivity",
     "tags": [
-      "rizin",
-      "radare2",
-      "cli"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "radare2-rizin-cli"
+      "new-sdk-app"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "x64dbg-trace-workflow",
-    "name": "x64dbg Dynamic Trace Workflow",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Methodical user-mode debugging using hardware/conditional log breakpoints, x64 ABI register inspection (RCX/RDX/R8/R9), and call-stack snapshots.",
-    "category": "security-re",
+    "id": "champion-kit",
+    "name": "champion-kit",
+    "version": "0.5.1",
+    "author": "Anthropic",
+    "description": "Help Claude Code champions run hackathons and office hours, find patterns worth sharing, help teammates climb the steps of AI adoption, and write a maturity report.",
+    "category": "productivity",
     "tags": [
-      "x64dbg",
-      "debugging",
-      "windows"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "x64dbg-trace-workflow"
+      "climb",
+      "faq",
+      "hackathon",
+      "maturity",
+      "office-hours",
+      "patterns",
+      "routines"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "windbg-crash-triage",
-    "name": "WinDbg Crash & Stack Triage",
+    "id": "clangd-lsp",
+    "name": "clangd-lsp",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Read-only WinDbg dump triage (!analyze -v, kP, lmvm, !pool, !irql, !locks) separating faulting frame from root caller with next verification steps.",
-    "category": "security-re",
+    "author": "Anthropic",
+    "description": "C/C++ language server (clangd) for code intelligence",
+    "category": "backend",
     "tags": [
-      "windbg",
-      "dump",
-      "kernel"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "windbg-crash-triage"
+      "clangd-lsp"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "custom-packer-triage",
-    "name": "Custom Packer Triage",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Static identification of custom packers via section entropy, RWX stubs, raw/virtual gaps, sparse/hashed IAT, TLS callbacks, and overlay layout.",
-    "category": "security-re",
+    "id": "claude-code-setup",
+    "name": "claude-code-setup",
+    "version": "1.0.1",
+    "author": "Anthropic",
+    "description": "Analyze codebases and recommend tailored Claude Code automations such as hooks, skills, MCP servers, and subagents.",
+    "category": "backend",
     "tags": [
-      "packer",
-      "entropy",
-      "pe"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "custom-packer-triage"
+      "claude-automation-recommender"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "vm-devirt-analyst",
-    "name": "VM Devirtualization Analyst",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Analytical workflow for VM-based obfuscation: VIP/VSP entry mapping, semantic handler classification, IR lifting, and dead scratch elimination.",
-    "category": "security-re",
+    "id": "claude-for-manufacturing",
+    "name": "Claude for Manufacturing",
+    "version": "1.0.3",
+    "author": "Anthropic",
+    "description": "The manufacturing plugin. Skills for the work a plant actually runs on: joining the exports and systems into one dataset, quoting make-to-order jobs from drawings, writing nonconformances and 8Ds, diagnosing breakdowns, and reporting the morning numbers. Works",
+    "category": "productivity",
     "tags": [
-      "vm",
-      "devirt",
-      "ir"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "vm-devirt-analyst"
+      "breakdown-diagnosis",
+      "breakdown-to-next-report",
+      "custom-connector",
+      "customer-inquiry-intake",
+      "daily-production-report",
+      "data-consolidate",
+      "design-space-explore",
+      "inspection-to-capa",
+      "morning-plant-pulse",
+      "ncr-writeup",
+      "onboarding",
+      "quote-build"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "anti-mutation-simplify",
-    "name": "Anti-Mutation Simplifier",
+    "id": "claude-md-management",
+    "name": "claude-md-management",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Constant folding, junk-instruction stripping, Mixed Boolean-Arithmetic (MBA) algebraic/SMT simplification, and proven opaque-predicate pruning.",
-    "category": "security-re",
+    "author": "Anthropic",
+    "description": "Tools to maintain and improve CLAUDE.md files - audit quality, capture session learnings, and keep project memory current.",
+    "category": "security",
     "tags": [
-      "mba",
-      "deobfuscation",
-      "smt"
+      "anthropics",
+      "security"
     ],
     "skills": [
-      "anti-mutation-simplify"
+      "claude-md-improver"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "binary-protocol-spec",
-    "name": "Binary Protocol Reversing",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Deduce framing, length prefixes, endianness, opcodes, checksums, and state machines from packet captures plus Wireshark Lua dissector skeletons.",
-    "category": "security-re",
+    "id": "claude-security",
+    "name": "Claude Security plugin",
+    "version": "0.13.1",
+    "author": "Anthropic",
+    "description": "Find and fix vulnerabilities before attackers exploit them. A team of agents maps your code, hunts for exploitable flaws and challenges every finding, so you spend your time on real bugs. Get patches analyzed by a panel of agents, and apply them when you choos",
+    "category": "security",
     "tags": [
-      "protocol",
-      "wireshark",
-      "pcap"
+      "anthropics",
+      "security"
     ],
     "skills": [
-      "binary-protocol-spec"
+      "attack-surface-analysis",
+      "ci-review",
+      "claude-security",
+      "hosted",
+      "install-cli",
+      "threat-model"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "lua-js-ast-deobf",
-    "name": "Lua & JS AST Deobfuscator",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Static-only AST simplification for obfuscated JS/Lua: decoder extraction, constant folding, switch-dispatcher unflattening, and safe symbol renaming.",
-    "category": "security-re",
+    "id": "code-review",
+    "name": "code-review",
+    "version": "1.0.1",
+    "author": "Anthropic",
+    "description": "Automated code review for pull requests using multiple specialized agents with confidence-based scoring",
+    "category": "security",
     "tags": [
-      "lua",
-      "javascript",
-      "ast"
+      "anthropics",
+      "security"
     ],
     "skills": [
-      "lua-js-ast-deobf"
+      "code-review"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "firmware-iot-auditor",
-    "name": "Firmware & IoT Image Auditor",
+    "id": "code-simplifier",
+    "name": "code-simplifier",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Defensive entropy, bootloader, partition, SquashFS, default-credential, outdated-library, and update-signature audit for firmware images.",
-    "category": "security-re",
+    "author": "Anthropic",
+    "description": "Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality",
+    "category": "productivity",
     "tags": [
-      "firmware",
-      "iot",
-      "embedded"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "firmware-iot-auditor"
+      "code-simplifier"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "static-malware-triage",
-    "name": "Static Malware Triage",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Host-safe static inspection of suspicious binaries/scripts: magic mismatch, SHA-256, signatures, grouped imports, and defanged IOC tables.",
-    "category": "security-re",
+    "id": "commit-commands",
+    "name": "commit-commands",
+    "version": "1.0.1",
+    "author": "Anthropic",
+    "description": "Streamline your git workflow with simple commands for committing, pushing, and creating pull requests",
+    "category": "devops",
     "tags": [
-      "malware",
-      "triage",
-      "defensive"
+      "anthropics",
+      "devops"
     ],
     "skills": [
-      "static-malware-triage"
+      "clean-gone",
+      "commit-push-pr",
+      "commit"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "yara-rule-engineer",
-    "name": "High-Signal YARA Engineer",
+    "id": "csharp-lsp",
+    "name": "csharp-lsp",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Draft low-false-positive YARA rules from verified unique byte/code artifacts with strict filesize guards, metadata, and FP test notes.",
-    "category": "security-re",
+    "author": "Anthropic",
+    "description": "C# language server for code intelligence",
+    "category": "backend",
     "tags": [
-      "yara",
-      "detection",
-      "dfir"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "yara-rule-engineer"
+      "csharp-lsp"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "win-persistence-audit",
-    "name": "Windows Persistence Auditor",
+    "id": "cwc-makers",
+    "name": "cwc-makers",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Read-only endpoint persistence inspection across Run/RunOnce keys, Startup folders, Scheduled Tasks, Services, WMI subscriptions, and Defender exclusions.",
-    "category": "security-re",
+    "author": "Anthropic",
+    "description": "Seamless onboarding for the Code-with-Claude Makers Cardputer: one /maker-setup command clones the build-with-claude repo, flashes UIFlow firmware, and installs the Claude Buddy app bundle onto a freshly-plugged-in M5Stack Cardputer-Adv.",
+    "category": "reverse-engineering",
     "tags": [
-      "windows",
-      "autoruns",
-      "ir"
+      "anthropics",
+      "reverse-engineering"
     ],
     "skills": [
-      "win-persistence-audit"
+      "cardputer-buddy",
+      "m5-onboard"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "pe-elf-macho-audit",
-    "name": "PE/ELF/Mach-O Header Audit",
+    "id": "example-plugin",
+    "name": "example-plugin",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Comprehensive header, mitigation (NX/CFG/PIE/RELRO/ForceIntegrity), TLS, overlay, and signature verification summary backed by offsets.",
-    "category": "security-re",
+    "author": "Anthropic",
+    "description": "A comprehensive example plugin demonstrating all Claude Code extension options including commands, agents, skills, hooks, and MCP servers",
+    "category": "backend",
     "tags": [
-      "pe",
-      "elf",
-      "mach-o"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "pe-elf-macho-audit"
+      "example-command",
+      "example-skill"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "web-app-sec-audit",
-    "name": "Web App Security Auditor",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Trace untrusted web input to SQL/exec/SSRF/filesystem/DOM sinks, audit auth/CSRF/CORS/IDOR, and return minimal patched code with regression tests.",
-    "category": "security-re",
+    "id": "explanatory-output-style",
+    "name": "explanatory-output-style",
+    "version": "1.0.1",
+    "author": "Anthropic",
+    "description": "Adds educational insights about implementation choices and codebase patterns (mimics the deprecated Explanatory output style)",
+    "category": "productivity",
     "tags": [
-      "owasp",
-      "appsec",
-      "patch"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "web-app-sec-audit"
+      "explanatory-output-style"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "api-auth-hardener",
-    "name": "API Auth & Session Hardener",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Audit Argon2id/bcrypt hashing, CSPRNG tokens, cookie flags, JWT pinning/exp/aud/iss, OAuth2 PKCE, refresh rotation, and endpoint RBAC checks.",
-    "category": "software-engineering",
+    "id": "feature-dev",
+    "name": "feature-dev",
+    "version": "1.0.1",
+    "author": "Anthropic",
+    "description": "Comprehensive feature development workflow with specialized agents for codebase exploration, architecture design, and quality review",
+    "category": "security",
     "tags": [
-      "auth",
-      "oauth",
-      "jwt"
+      "anthropics",
+      "security"
     ],
     "skills": [
-      "api-auth-hardener"
+      "feature-dev"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "windows-ci-diagnostics",
-    "name": "Windows CI & DSE Diagnostics",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Read-only diagnostics for Secure Boot, VBS/HVCI, WDAC SiPolicy, CI Operational event IDs (3001/3002/3004/3076/3077), and legitimate signing chains.",
-    "category": "windows-kernel",
+    "id": "frontend-design",
+    "name": "frontend-design",
+    "version": "1.1.1",
+    "author": "Anthropic",
+    "description": "Frontend design skill for UI/UX implementation",
+    "category": "frontend",
     "tags": [
-      "dse",
-      "hvci",
-      "wdac"
+      "anthropics",
+      "frontend"
     ],
     "skills": [
-      "windows-ci-diagnostics"
+      "frontend-design"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "windows-ioctl-auditor",
-    "name": "Windows IOCTL Security Auditor",
+    "id": "gopls-lsp",
+    "name": "gopls-lsp",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Audit KMDF/WDM IOCTLs for SDDL ACLs, METHOD_NEITHER Probe/SEH gaps, integer wraps, TOCTOU double-fetch, IRQL bugs, and uninitialized output leaks.",
-    "category": "windows-kernel",
+    "author": "Anthropic",
+    "description": "Go language server for code intelligence and refactoring",
+    "category": "backend",
     "tags": [
-      "kmdf",
-      "wdm",
-      "ioctl"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "windows-ioctl-auditor"
+      "gopls-lsp"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "mcp-server-builder",
-    "name": "MCP Server Builder",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Zero-bloat stdio/HTTP MCP server architecture with strict JSON schemas, clean stdout JSON-RPC hygiene, timeouts, and cancellation handling.",
-    "category": "software-engineering",
+    "id": "hookify",
+    "name": "hookify",
+    "version": "0.1.1",
+    "author": "Anthropic",
+    "description": "Easily create hooks to prevent unwanted behaviors by analyzing conversation patterns",
+    "category": "productivity",
     "tags": [
-      "mcp",
-      "json-rpc",
-      "stdio"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "mcp-server-builder"
+      "writing-rules"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "mcp-security-auditor",
-    "name": "MCP Security Auditor",
+    "id": "jdtls-lsp",
+    "name": "jdtls-lsp",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Audit MCP servers for missing confirmation gates, path traversal, shell-injection risks, secret leaks, and oversized unbounded tool outputs.",
-    "category": "software-engineering",
+    "author": "Anthropic",
+    "description": "Java language server (Eclipse JDT.LS) for code intelligence",
+    "category": "backend",
     "tags": [
-      "mcp",
-      "security",
-      "least-privilege"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "mcp-security-auditor"
+      "jdtls-lsp"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "mcp-schema-optimizer",
-    "name": "MCP Schema Token Optimizer",
+    "id": "kotlin-lsp",
+    "name": "kotlin-lsp",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Shrink MCP tool schemas and output payloads using strict pagination, field selection, compact JSON, and progressive disclosure.",
-    "category": "software-engineering",
+    "author": "Anthropic",
+    "description": "Kotlin language server for code intelligence",
+    "category": "backend",
     "tags": [
-      "mcp",
-      "tokens",
-      "pagination"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "mcp-schema-optimizer"
+      "kotlin-lsp"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "multi-agent-sync",
-    "name": "Multi-Agent Config Synchronizer",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Safely inspect, back up, merge, and verify skills/MCP configs across Antigravity, OpenCode, Kimi Code, Claude Code, Codex, and Cursor.",
-    "category": "devops-cloud",
+    "id": "learning-output-style",
+    "name": "learning-output-style",
+    "version": "1.0.1",
+    "author": "Anthropic",
+    "description": "Interactive learning mode that requests meaningful code contributions at decision points (mimics the unshipped Learning output style)",
+    "category": "productivity",
     "tags": [
-      "agents",
-      "config",
-      "backup"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "multi-agent-sync"
+      "learning-output-style"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "token-budget-optimizer",
-    "name": "Token Budget Optimizer",
+    "id": "lua-lsp",
+    "name": "lua-lsp",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Cut unnecessary context/output tokens via targeted line reads, surgical diffs, zero preamble, and metadata-first skill loading.",
-    "category": "software-engineering",
+    "author": "Anthropic",
+    "description": "Lua language server for code intelligence",
+    "category": "backend",
     "tags": [
-      "tokens",
-      "context",
-      "efficiency"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "token-budget-optimizer"
+      "lua-lsp"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "prompt-quality-gate",
-    "name": "Prompt Quality Gate",
+    "id": "math-olympiad",
+    "name": "math-olympiad",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Convert vague prompts into crisp, testable specs with clear constraints, explicit acceptance criteria, and zero filler prose.",
-    "category": "software-engineering",
+    "author": "Anthropic",
+    "description": "Solve competition math (IMO, Putnam, USAMO) with adversarial verification that catches what self-verification misses. Fresh-context verifiers attack proofs with specific failure patterns. Calibrated abstention over bluffing.",
+    "category": "productivity",
     "tags": [
-      "prompts",
-      "testing",
-      "clarity"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "prompt-quality-gate"
+      "math-olympiad"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "cpp20-safety-audit",
-    "name": "C++20/23 Safety & Perf Audit",
+    "id": "math-proof",
+    "name": "math-proof",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Catch UB, lifetime/dangling bugs, aliasing, integer overflow, lock contention, and heap churn; pair fixes with ASan/UBSan/TSan flags.",
-    "category": "software-engineering",
+    "author": "Anthropic",
+    "description": "Two skills for hard mathematics problems, each ending in a self-contained proof.md: /math-proof:solo has the session work the problem itself in stages with a notes file; /math-proof:siege works on it for hours in rounds of judge and worker sub-agents and says ",
+    "category": "productivity",
     "tags": [
-      "cpp",
-      "raii",
-      "sanitizers"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "cpp20-safety-audit"
+      "siege",
+      "solo"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "rust-tokio-auditor",
-    "name": "Rust & Tokio Async Auditor",
+    "id": "mcp-server-dev",
+    "name": "mcp-server-dev",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Verify unsafe invariants, eliminate blocking calls in async tasks, prevent locks-across-await deadlocks, and remove untrusted-input panics.",
-    "category": "software-engineering",
+    "author": "Anthropic",
+    "description": "Skills for designing and building MCP servers that work seamlessly with Claude — guides you through deployment models (remote HTTP, MCPB, local), tool design patterns, auth, and interactive MCP apps.",
+    "category": "backend",
     "tags": [
-      "rust",
-      "tokio",
-      "unsafe"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "rust-tokio-auditor"
+      "build-mcp-app",
+      "build-mcp-server",
+      "build-mcpb"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "go-concurrency-audit",
-    "name": "Go Concurrency & Perf Audit",
+    "id": "mcp-tunnels",
+    "name": "mcp-tunnels",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Fix goroutine leaks, missing context cancellations, unclosed bodies, slice aliasing, broad mutexes, and hot-loop allocations with -race checks.",
-    "category": "software-engineering",
+    "author": "Anthropic",
+    "description": "Connect Claude to a private MCP server through an Anthropic MCP tunnel. Drives the Docker Compose quickstart end to end: certificates, proxy config, cloudflared, and a verifiable sample server.",
+    "category": "backend",
     "tags": [
-      "go",
-      "goroutines",
-      "race"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "go-concurrency-audit"
+      "create-docker-mcp-tunnel"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "python-typing-perf",
-    "name": "Python Typing & Perf Engineer",
+    "id": "php-lsp",
+    "name": "php-lsp",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Harden Python code with strict type hints, safe asyncio I/O, explicit context managers, generator streaming, and cProfile/tracemalloc checkpoints.",
-    "category": "software-engineering",
+    "author": "Anthropic",
+    "description": "PHP language server (Intelephense) for code intelligence",
+    "category": "backend",
     "tags": [
-      "python",
-      "typing",
-      "profiling"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "python-typing-perf"
+      "php-lsp"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "sql-query-tuner",
-    "name": "SQL Schema & Query Tuner",
+    "id": "playground",
+    "name": "playground",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Audit constraints, data types, N+1 loops, missing indexes, lock contention, and unbounded scans; supply concrete CREATE INDEX and EXPLAIN plans.",
-    "category": "software-engineering",
+    "author": "Anthropic",
+    "description": "Creates interactive HTML playgrounds — self-contained single-file explorers with visual controls, live preview, and prompt output with copy button",
+    "category": "frontend",
     "tags": [
-      "sql",
-      "postgres",
-      "sqlite"
+      "anthropics",
+      "frontend"
     ],
     "skills": [
-      "sql-query-tuner"
+      "playground"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "unity-gc-tuner",
-    "name": "Unity C# GC & Frame Tuner",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Eliminate per-frame GC allocs (LINQ, boxing, strings, closures), switch to NonAlloc queries and object pooling, and verify via Profiler markers.",
-    "category": "game-development",
+    "id": "plugin-dev",
+    "name": "plugin-dev",
+    "version": "0.1.2",
+    "author": "Anthropic",
+    "description": "Plugin development toolkit with skills for creating agents, commands, hooks, MCP integrations, and comprehensive plugin structure guidance",
+    "category": "productivity",
     "tags": [
-      "unity",
-      "csharp",
-      "perf"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "unity-gc-tuner"
+      "agent-development",
+      "command-development",
+      "hook-development",
+      "mcp-integration",
+      "plugin-settings",
+      "plugin-structure",
+      "skill-development"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "godot4-scene-craft",
-    "name": "Godot 4 GDScript Architecture",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Strongly typed GDScript, signal-up/call-down boundaries, resource-driven data, clean finite state machines, and safe node lifecycle handling.",
-    "category": "game-development",
+    "id": "pr-review-toolkit",
+    "name": "pr-review-toolkit",
+    "version": "1.0.1",
+    "author": "Anthropic",
+    "description": "Comprehensive PR review agents specializing in comments, tests, error handling, type design, code quality, and code simplification",
+    "category": "security",
     "tags": [
-      "godot",
-      "gdscript",
-      "fsm"
+      "anthropics",
+      "security"
     ],
     "skills": [
-      "godot4-scene-craft"
+      "review-pr"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "shader-math-optimizer",
-    "name": "GLSL / HLSL Shader Optimizer",
+    "id": "project-artifact",
+    "name": "project-artifact",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Tight ALU/texture budgets, branchless hot paths, sRGB/linear accuracy, NaN/Inf guards, half/float precision discipline, and zero redundant taps.",
-    "category": "game-development",
+    "author": "Anthropic",
+    "description": "Generate and publish a project status artifact — an opinionated, tabbed status page (overview & success criteria, the workstream sequence, next steps, plus background / plan / risks & open questions / decisions-FAQ when they earn a tab) published via the built",
+    "category": "devops",
     "tags": [
-      "shader",
-      "glsl",
-      "hlsl"
+      "anthropics",
+      "devops"
     ],
     "skills": [
-      "shader-math-optimizer"
+      "project-artifact"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "blender-gltf-pipeline",
-    "name": "Blender to glTF Web Pipeline",
+    "id": "pyright-lsp",
+    "name": "pyright-lsp",
     "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Normalize scale/axes, texel density, ORM PBR packing, Geometry Nodes realization, Draco/Meshopt + KTX2 compression, and bpy validation checks.",
-    "category": "3d-design",
+    "author": "Anthropic",
+    "description": "Python language server (Pyright) for type checking and code intelligence",
+    "category": "backend",
     "tags": [
-      "blender",
-      "gltf",
-      "pbr"
+      "anthropics",
+      "backend"
     ],
     "skills": [
-      "blender-gltf-pipeline"
+      "pyright-lsp"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
   },
   {
-    "id": "defect-first-reviewer",
-    "name": "Defect-First Code Reviewer",
-    "version": "1.0.0",
-    "author": "Papiniz",
-    "description": "Review diffs strictly for real bugs, security holes, regressions, bloat, and noisy comments; report exact file:line and smallest targeted fix.",
-    "category": "software-engineering",
+    "id": "ralph-loop",
+    "name": "ralph-loop",
+    "version": "1.0.1",
+    "author": "Anthropic",
+    "description": "Continuous self-referential AI loops for interactive iterative development, implementing the Ralph Wiggum technique. Run Claude in a while-true loop with the same prompt until task completion.",
+    "category": "productivity",
     "tags": [
-      "review",
-      "bugs",
-      "comments"
+      "anthropics",
+      "productivity"
     ],
     "skills": [
-      "defect-first-reviewer"
+      "cancel-ralph",
+      "help",
+      "ralph-loop"
     ],
-    "kind": "native-plugin"
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
+  },
+  {
+    "id": "receipts",
+    "name": "receipts",
+    "version": "1.0.0",
+    "author": "Anthropic",
+    "description": "A personal Claude Code impact report for justifying your usage to a manager or a self-review: what you shipped, which projects it went to, and each project's share of your usage. Reads your ~/.claude/projects transcripts and runs read-only git locally; only co",
+    "category": "security",
+    "tags": [
+      "anthropics",
+      "security"
+    ],
+    "skills": [
+      "receipts"
+    ],
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
+  },
+  {
+    "id": "ruby-lsp",
+    "name": "ruby-lsp",
+    "version": "1.0.0",
+    "author": "Anthropic",
+    "description": "Ruby language server for code intelligence and analysis",
+    "category": "backend",
+    "tags": [
+      "anthropics",
+      "backend"
+    ],
+    "skills": [
+      "ruby-lsp"
+    ],
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
+  },
+  {
+    "id": "rust-analyzer-lsp",
+    "name": "rust-analyzer-lsp",
+    "version": "1.0.0",
+    "author": "Anthropic",
+    "description": "Rust language server for code intelligence and analysis",
+    "category": "backend",
+    "tags": [
+      "anthropics",
+      "backend"
+    ],
+    "skills": [
+      "rust-analyzer-lsp"
+    ],
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
+  },
+  {
+    "id": "security-guidance",
+    "name": "security-guidance",
+    "version": "2.0.27",
+    "author": "David Dworken",
+    "description": "Security review for Claude-generated code. Pattern-based warnings on edits, LLM-powered diff review on Stop, and an agentic commit reviewer that catches injection, XSS, SSRF, hardcoded secrets, and 25+ other vulnerability classes.",
+    "category": "security",
+    "tags": [
+      "anthropics",
+      "security"
+    ],
+    "skills": [
+      "security-guidance"
+    ],
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
+  },
+  {
+    "id": "session-report",
+    "name": "session-report",
+    "version": "1.0.0",
+    "author": "Anthropic",
+    "description": "Generate an explorable HTML report of Claude Code session usage — tokens, cache efficiency, subagents, skills, and the most expensive prompts — from local ~/.claude/projects transcripts.",
+    "category": "frontend",
+    "tags": [
+      "anthropics",
+      "frontend"
+    ],
+    "skills": [
+      "session-report"
+    ],
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
+  },
+  {
+    "id": "skill-creator",
+    "name": "skill-creator",
+    "version": "1.0.0",
+    "author": "Anthropic",
+    "description": "Create new skills, improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, update or optimize an existing skill, run evals to test a skill, or benchmark skill performance with variance analysis.",
+    "category": "productivity",
+    "tags": [
+      "anthropics",
+      "productivity"
+    ],
+    "skills": [
+      "skill-creator"
+    ],
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
+  },
+  {
+    "id": "swift-lsp",
+    "name": "swift-lsp",
+    "version": "1.0.0",
+    "author": "Anthropic",
+    "description": "Swift language server (SourceKit-LSP) for code intelligence",
+    "category": "backend",
+    "tags": [
+      "anthropics",
+      "backend"
+    ],
+    "skills": [
+      "swift-lsp"
+    ],
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
+  },
+  {
+    "id": "theme-examples",
+    "name": "theme-examples",
+    "version": "0.6.0",
+    "author": "Anthropic",
+    "description": "An example plugin to read, copy and change: thirty-eight animated backdrops behind the chat in the desktop app, with frosted-glass panels: one per project or per session. /custom-theme list names them. Fireworks go off over the theme when Claude says \"merged\";",
+    "category": "backend",
+    "tags": [
+      "anthropics",
+      "backend"
+    ],
+    "skills": [
+      "theme-examples"
+    ],
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
+  },
+  {
+    "id": "typescript-lsp",
+    "name": "typescript-lsp",
+    "version": "1.0.0",
+    "author": "Anthropic",
+    "description": "TypeScript/JavaScript language server for enhanced code intelligence",
+    "category": "backend",
+    "tags": [
+      "anthropics",
+      "backend"
+    ],
+    "skills": [
+      "typescript-lsp"
+    ],
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "kind": "upstream"
+  },
+  {
+    "id": "drbinary-chat-plugin",
+    "name": "drbinary-chat-plugin",
+    "version": "1.1.0",
+    "author": "Deepbits Technology Inc.",
+    "description": "Local cyber security assistant for PC issue detection, malware analysis, and system scanning",
+    "category": "reverse-engineering",
+    "tags": [
+      "DeepBitsTechnology",
+      "reverse-engineering"
+    ],
+    "skills": [
+      "binary-analysis",
+      "kernel-cve-analysis"
+    ],
+    "repository": "https://github.com/DeepBitsTechnology/claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "reverse-engineering",
+    "name": "reverse-engineering",
+    "version": "0.1.0",
+    "author": "Local developer",
+    "description": "Defensive reverse engineering workflows for source repositories, binaries, Android packages, Ghidra outputs, IOC extraction, unpacking assessment, and parity review.",
+    "category": "reverse-engineering",
+    "tags": [
+      "th3vib3coder",
+      "reverse-engineering"
+    ],
+    "skills": [
+      "android-reverse-engineering",
+      "binary-triage",
+      "ghidra-headless",
+      "ioc-extraction",
+      "re-parity-review",
+      "repo-reverse-engineering",
+      "reverse-engineering",
+      "unpacking-analysis"
+    ],
+    "repository": "https://github.com/th3vib3coder/RevEng",
+    "kind": "upstream"
+  },
+  {
+    "id": "artifacts-builder",
+    "name": "artifacts-builder",
+    "version": "1.0.0",
+    "author": "Composio",
+    "description": "Suite of tools for creating elaborate, multi-component HTML artifacts using React, Tailwind CSS, and shadcn/ui. Use for complex artifacts requiring state management, routing, or shadcn/ui components.",
+    "category": "frontend",
+    "tags": [
+      "composio-community",
+      "frontend"
+    ],
+    "skills": [
+      "artifacts-builder"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "audit-project",
+    "name": "audit-project",
+    "version": "3.7.2",
+    "author": "Avi Fenesh",
+    "description": "Multi-agent iterative code review until zero issues remain",
+    "category": "security",
+    "tags": [
+      "composio-community",
+      "security"
+    ],
+    "skills": [
+      "audit-project-agents",
+      "audit-project-github",
+      "audit-project"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "backend-architect",
+    "name": "backend-architect",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when designing APIs, building server-side logic, implementing databases, or architecting scalable backend systems. This agent specializes in creating robust, secure, and performant backend services. Examples:\\n\\n<example>\\nContext: Designing a n",
+    "category": "backend",
+    "tags": [
+      "composio-community",
+      "backend"
+    ],
+    "skills": [
+      "backend-architect"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "bug-fix",
+    "name": "bug-fix",
+    "version": "1.0.0",
+    "author": "danielscholl",
+    "description": "Streamlines bug fixing by creating a GitHub issue first, then a feature branch for implementing and thoroughly testing the solution before merging.",
+    "category": "productivity",
+    "tags": [
+      "composio-community",
+      "productivity"
+    ],
+    "skills": [
+      "bug-fix"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "canvas-design",
+    "name": "canvas-design",
+    "version": "1.0.0",
+    "author": "Composio",
+    "description": "Create beautiful visual art in PNG and PDF documents using design philosophy. Use for posters, art pieces, designs, or other static visual works with museum-quality craftsmanship.",
+    "category": "productivity",
+    "tags": [
+      "composio-community",
+      "productivity"
+    ],
+    "skills": [
+      "canvas-design"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "changelog-generator",
+    "name": "changelog-generator",
+    "version": "1.0.0",
+    "author": "Composio",
+    "description": "Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes, and transforming technical commits into clear, customer-friendly release notes.",
+    "category": "reverse-engineering",
+    "tags": [
+      "composio-community",
+      "reverse-engineering"
+    ],
+    "skills": [
+      "changelog-generator"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "composio-com-code-review",
+    "name": "code-review",
+    "version": "1.0.0",
+    "author": " Anand Tyagi",
+    "description": "Perform a comprehensive code review of recent changes",
+    "category": "security",
+    "tags": [
+      "composio-community",
+      "security"
+    ],
+    "skills": [
+      "code-review"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "commit",
+    "name": "commit",
+    "version": "1.0.0",
+    "author": "evmts",
+    "description": "Creates git commits using conventional commit format with appropriate emojis, following project standards and creating descriptive messages that explain the purpose of changes.",
+    "category": "devops",
+    "tags": [
+      "composio-community",
+      "devops"
+    ],
+    "skills": [
+      "commit"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "connect-apps",
+    "name": "connect-apps",
+    "version": "1.0.0",
+    "author": "Composio",
+    "description": "Manage auth and connect to 500+ apps using Composio. Perform real actions from Claude Code - send emails, create issues, post messages, and more.",
+    "category": "backend",
+    "tags": [
+      "composio-community",
+      "backend"
+    ],
+    "skills": [
+      "setup"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "create-pr",
+    "name": "create-pr",
+    "version": "1.0.0",
+    "author": "toyamarinyon",
+    "description": "Streamlines pull request creation by handling the entire workflow: creating a new branch, committing changes, formatting modified files with Biome, and submitting the PR.",
+    "category": "devops",
+    "tags": [
+      "composio-community",
+      "devops"
+    ],
+    "skills": [
+      "create-pr"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "debugger",
+    "name": "debugger",
+    "version": "1.0.0",
+    "author": "Anand Tyagi",
+    "description": "Debugging specialist for errors, test failures, and unexpected behavior. Use proactively when encountering any issues.",
+    "category": "productivity",
+    "tags": [
+      "composio-community",
+      "productivity"
+    ],
+    "skills": [
+      "debugger"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "developer-growth-analysis",
+    "name": "developer-growth-analysis",
+    "version": "1.0.0",
+    "author": "Composio",
+    "description": "Analyzes your recent Claude Code chat history to identify coding patterns, development gaps, and areas for improvement, curates relevant learning resources from HackerNews, and sends a personalized growth report.",
+    "category": "productivity",
+    "tags": [
+      "composio-community",
+      "productivity"
+    ],
+    "skills": [
+      "developer-growth-analysis"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "documentation-generator",
+    "name": "documentation-generator",
+    "version": "1.0.0",
+    "author": "Anonymous",
+    "description": "Create comprehensive documentation for code, APIs, and projects.",
+    "category": "productivity",
+    "tags": [
+      "composio-community",
+      "productivity"
+    ],
+    "skills": [
+      "documentation-generator"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "composio-com-frontend-design",
+    "name": "frontend-design",
+    "version": "1.0.0",
+    "author": "Anthropic",
+    "description": "Create distinctive, production-grade frontend interfaces with high design quality. Generates creative, polished code that avoids generic AI aesthetics.",
+    "category": "frontend",
+    "tags": [
+      "composio-community",
+      "frontend"
+    ],
+    "skills": [
+      "frontend-design"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "frontend-developer",
+    "name": "frontend-developer",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when building user interfaces, implementing React/Vue/Angular components, handling state management, or optimizing frontend performance. This agent excels at creating responsive, accessible, and performant web applications. Examples:\\n\\n<example",
+    "category": "frontend",
+    "tags": [
+      "composio-community",
+      "frontend"
+    ],
+    "skills": [
+      "frontend-developer"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "mcp-builder",
+    "name": "mcp-builder",
+    "version": "1.0.0",
+    "author": "Composio",
+    "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools.",
+    "category": "backend",
+    "tags": [
+      "composio-community",
+      "backend"
+    ],
+    "skills": [
+      "mcp-builder"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "perf",
+    "name": "perf",
+    "version": "3.7.2",
+    "author": "Avi Fenesh",
+    "description": "Rigorous performance investigation workflow with baselines, profiling, and evidence-backed decisions",
+    "category": "productivity",
+    "tags": [
+      "composio-community",
+      "productivity"
+    ],
+    "skills": [
+      "analyzer",
+      "baseline",
+      "benchmark",
+      "code-paths",
+      "investigation-logger",
+      "profile",
+      "theory",
+      "theory-tester"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "pr-review",
+    "name": "pr-review",
+    "version": "1.0.0",
+    "author": "arkavo-org",
+    "description": "Reviews pull request changes to provide feedback, check for issues, and suggest improvements before merging into the main codebase.",
+    "category": "security",
+    "tags": [
+      "composio-community",
+      "security"
+    ],
+    "skills": [
+      "pr-review"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "composio-com-security-guidance",
+    "name": "security-guidance",
+    "version": "1.0.0",
+    "author": "David Dworken",
+    "description": "Security reminder hook that warns about potential security issues when editing files, including command injection, XSS, and unsafe code patterns",
+    "category": "security",
+    "tags": [
+      "composio-community",
+      "security"
+    ],
+    "skills": [
+      "composio-com-security-guidance"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "senior-frontend",
+    "name": "senior-frontend",
+    "version": "1.0.0",
+    "author": "alirezarezvani",
+    "description": "Frontend development skill for React, Next.js, TypeScript, and Tailwind CSS. Includes component scaffolding, bundle analysis, performance optimization, and accessibility best practices.",
+    "category": "frontend",
+    "tags": [
+      "composio-community",
+      "frontend"
+    ],
+    "skills": [
+      "senior-frontend"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ship",
+    "name": "ship",
+    "version": "3.7.2",
+    "author": "Avi Fenesh",
+    "description": "Complete PR workflow from commit to production with validation",
+    "category": "security",
+    "tags": [
+      "composio-community",
+      "security"
+    ],
+    "skills": [
+      "ship-ci-review-loop",
+      "ship-deployment",
+      "ship-error-handling",
+      "ship"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "skill-bus",
+    "name": "skill-bus",
+    "version": "0.7.0",
+    "author": "Joey Nguyen",
+    "description": "The skill for connecting skills. Connect context, conditions, and other skills to any skill — no modification required.",
+    "category": "productivity",
+    "tags": [
+      "composio-community",
+      "productivity"
+    ],
+    "skills": [
+      "add-sub",
+      "help",
+      "list-subs",
+      "pause-subs",
+      "reflecting-on-sessions",
+      "remove-sub",
+      "unpause-subs"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "test-writer-fixer",
+    "name": "test-writer-fixer",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when code changes have been made and you need to write new tests, run existing tests, analyze failures, and fix them while maintaining test integrity. This agent should be triggered proactively after code modifications to ensure comprehensive te",
+    "category": "backend",
+    "tags": [
+      "composio-community",
+      "backend"
+    ],
+    "skills": [
+      "test-writer-fixer"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "theme-factory",
+    "name": "theme-factory",
+    "version": "1.0.0",
+    "author": "Composio",
+    "description": "Toolkit for styling artifacts with professional themes. Includes 10 pre-set themes with colors/fonts for slides, docs, reports, HTML landing pages, and more.",
+    "category": "frontend",
+    "tags": [
+      "composio-community",
+      "frontend"
+    ],
+    "skills": [
+      "theme-factory"
+    ],
+    "repository": "https://github.com/composio-community/awesome-claude-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "fullstack-dev-team",
+    "name": "fullstack-dev-team",
+    "version": "1.0.0",
+    "author": "Development Team",
+    "description": "Complete fullstack development team with specialized agents for frontend, backend, code review, QA, documentation, and UX design",
+    "category": "frontend",
+    "tags": [
+      "1broseidon",
+      "frontend"
+    ],
+    "skills": [
+      "code-review",
+      "orchestrate"
+    ],
+    "repository": "https://github.com/1broseidon/marketplace",
+    "kind": "upstream"
+  },
+  {
+    "id": "adamsreview",
+    "name": "adamsreview",
+    "version": "0.4.0",
+    "author": "Adam Miller",
+    "description": "Multi-lens code review pipeline: deep review (Claude or Codex), automated fix loop, interactive walkthrough, manual promote, external-finding injection.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "adamsreview"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "agent-decision-record",
+    "name": "agent-decision-record",
+    "version": "1.1.0",
+    "author": "me2resh",
+    "description": "Structured decision-making for AI coding agents. Creates auditable Agent Decision Records (AgDR) when technical choices are made.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "decide"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "agent-manager-skill",
+    "name": "agent-manager-skill",
+    "version": "0.1.0",
+    "author": "fractalmind-ai",
+    "description": "Orchestrate multiple local CLI agents via tmux using agent-manager-skill (start/stop/monitor/assign + cron-friendly scheduling).",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "agent-manager-skill"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "agent-safety-preflight",
+    "name": "agent-safety-preflight",
+    "version": "1.0.0",
+    "author": "Signal Loom Works",
+    "description": "Claude Code slash command that runs a local AI-agent repo preflight before tool-enabled coding sessions get shell, package-script, MCP, or secret-adjacent scope.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "agent-preflight"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "agentkits-marketing",
+    "name": "agentkits-marketing",
+    "version": "1.4.0",
+    "author": "AityTech",
+    "description": "Complete AI marketing toolkit with 18 specialized agents, 93 slash commands, 28 skills, and 19 training modules",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "agentkits-marketing"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "agentkits-memory",
+    "name": "agentkits-memory",
+    "version": "2.2.0",
+    "author": "AityTech",
+    "description": "Persistent memory system for AI coding assistants with hybrid search, session tracking, and web viewer",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "agentkits-memory"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ai-dev-jobs-search",
+    "name": "ai-dev-jobs-search",
+    "version": "1.0.0",
+    "author": "United Ideas",
+    "description": "Search 5,400+ AI and ML developer jobs with salary data, company info, and remote filters. MCP endpoint at aidevboard.com/mcp with search_jobs, get_job, list_companies, and get_stats tools.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "ai-dev-jobs-search"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ai-divination-skills",
+    "name": "ai-divination-skills",
+    "version": "0.6.1",
+    "author": "sapuyou45-bit",
+    "description": "Audited tarot, I Ching (Yijing), and Xiao Liu Ren (小六壬) divination skill. Calls local seeded-or-system-entropy Python tools that emit deterministic JSON; the model never invents the result, it only interprets the JSON output.",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "ai-divination-skills"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ai-engineer",
+    "name": "ai-engineer",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when implementing AI/ML features, integrating language models, building recommendation systems, or adding intelligent automation to applications. This agent specializes in practical AI implementation for rapid deployment. Examples:\\n\\n<example>\\",
+    "category": "devops",
+    "tags": [
+      "ccplugins",
+      "devops"
+    ],
+    "skills": [
+      "ai-engineer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ai-ethics-governance-specialist",
+    "name": "ai-ethics-governance-specialist",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need to implement AI ethics frameworks, governance policies, and responsible AI practices for B2B applications. This agent specializes in AI bias detection, ethical AI development, algorithmic transparency, and AI governance frameworks ",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "ai-ethics-governance-specialist"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ai-meeting",
+    "name": "ai-meeting",
+    "version": "0.1.0",
+    "author": "bin1874",
+    "description": "Run structured multi-agent decision reviews with Codex, Claude Code, and adapter-based CLI agents.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "ai-meeting"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "alphai",
+    "name": "alphai",
+    "version": "1.0.0",
+    "author": "Mikhail Makeev",
+    "description": "AI-enriched financial news, SEC Form 4 insider trades & market signals for your agent — hosted AlphaAI MCP + ready-made skills",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "insider-radar",
+      "manage-alerts",
+      "market-pulse",
+      "peer-readacross",
+      "stock-brief"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "analytics-reporter",
+    "name": "analytics-reporter",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when analyzing metrics, generating insights from data, creating performance reports, or making data-driven recommendations. This agent excels at transforming raw analytics into actionable intelligence that drives studio growth and optimization. ",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "analytics-reporter"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "analyze-codebase",
+    "name": "analyze-codebase",
+    "version": "1.0.0",
+    "author": " Anand Tyagi",
+    "description": "Generate comprehensive analysis and documentation of entire codebase",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "analyze-codebase"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "analyze-issue",
+    "name": "analyze-issue",
+    "version": "1.0.0",
+    "author": "jerseycheese",
+    "description": "Fetches GitHub issue details to create comprehensive implementation specifications, analyzing requirements and planning structured approach with clear implementation steps.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "analyze-issue"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "angelos-symbo",
+    "name": "angelos-symbo",
+    "version": "1.0.0",
+    "author": "normalnormie",
+    "description": "Use this agent when you need to create or convert prompts using the SYMBO (symbolic) notation system. This agent MUST be activated whenever generating SYMBO prompts or converting existing prompts to symbolic format. Examples: <example>Context: User wants to cr",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "angelos-symbo"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "api-integration-specialist",
+    "name": "api-integration-specialist",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need to design and implement internal API architecture, developer experience, and API infrastructure for B2B applications. This agent specializes in REST API design, GraphQL implementation, API documentation, SDK development, and develo",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "api-integration-specialist"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "api-tester",
+    "name": "api-tester",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent for comprehensive API testing including performance testing, load testing, and contract testing. This agent specializes in ensuring APIs are robust, performant, and meet specifications before deployment. Examples:\\n\\n<example>\\nContext: Testing ",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "api-tester"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "app-starter",
+    "name": "app-starter",
+    "version": "0.2.0",
+    "author": "Aneeb Baig",
+    "description": "Bootstrap new Next.js, Flutter, and FastAPI apps with current packages, no deprecated APIs, and a consistent house style. Ships skills nextjs-app, flutter-app, and fastapi-app.",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "fastapi-app",
+      "flutter-app",
+      "nextjs-app"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "app-store-optimizer",
+    "name": "app-store-optimizer",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when preparing app store listings, researching keywords, optimizing app metadata, improving conversion rates, or analyzing app store performance. This agent specializes in maximizing organic app store visibility and downloads. Examples:\\n\\n<exam",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "app-store-optimizer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "audit",
+    "name": "audit",
+    "version": "1.0.0",
+    "author": " Anand Tyagi",
+    "description": "Perform security audit on codebase",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "audit"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "autoresearch",
+    "name": "autoresearch",
+    "version": "1.1.1",
+    "author": "Tony Davis",
+    "description": "Autonomous skill optimizer using Karpathy's autoresearch methodology. Scores outputs 0-100, mutates prompts, keeps improvements. Includes auto-screenshot and stop-gate hooks.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "autoresearch"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "aws-cost-saver",
+    "name": "aws-cost-saver",
+    "version": "1.0.0",
+    "author": "Mehul Prajapati",
+    "description": "Use this agent to scan AWS accounts for cost optimization opportunities. Features 173 automated checks across 11 domains with AWS Compute Optimizer ML integration, data transfer analysis, and reservation recommendations. Includes Zero Hallucination Pricing Sys",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "aws-cost-saver"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "b2b-project-shipper",
+    "name": "b2b-project-shipper",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "PROACTIVELY use this agent when approaching B2B launch milestones, enterprise release deadlines, or B2B go-to-market activities. This agent specializes in coordinating business launches, managing enterprise release processes, and executing B2B go-to-market str",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "b2b-project-shipper"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "bedrock",
+    "name": "bedrock",
+    "version": "1.2.0",
+    "author": "Iury Krieger",
+    "description": "Second Brain automation for Obsidian vaults — entity management, ingestion, compression, and sync via Claude Code skills",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "ask",
+      "compress",
+      "confluence-to-markdown",
+      "gdoc-to-markdown",
+      "healthcheck",
+      "preserve",
+      "setup",
+      "sync",
+      "teach",
+      "vaults"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "brand-guardian",
+    "name": "brand-guardian",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when establishing brand guidelines, ensuring visual consistency, managing brand assets, or evolving brand identity. This agent specializes in creating and maintaining cohesive brand experiences across all touchpoints while enabling rapid develop",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "brand-guardian"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "bug-detective",
+    "name": "bug-detective",
+    "version": "1.0.0",
+    "author": "Anonymous",
+    "description": "Systematically debug issues with step-by-step troubleshooting approaches.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "bug-detective"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "bullpen",
+    "name": "bullpen",
+    "version": "0.1.0",
+    "author": "Mohammed Faizan Mohiuddin",
+    "description": "The senior dev, unbundled. Ten opinionated skills that make an AI coding agent push back on bad ideas, verify before it claims done, attack its own code, and finish like a senior engineer.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "attacker",
+      "chameleon",
+      "closer",
+      "doorman",
+      "explainer",
+      "fact-checker",
+      "historian",
+      "interrogator",
+      "skeptic",
+      "stop-digging"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ceo-quality-controller-agent",
+    "name": "ceo-quality-controller-agent",
+    "version": "1.0.0",
+    "author": "Beau Lewis",
+    "description": "Universal quality control orchestrator and final authority for any software development project. Dynamically discovers and coordinates with available sub-agents, performs comprehensive multi-dimensional quality assessment, security validation, and deployment r",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "ceo-quality-controller-agent"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ccplugins-changelog-generator",
+    "name": "changelog-generator",
+    "version": "1.0.0",
+    "author": "Joe Heitzeberg",
+    "description": "Changelog Generator subagent",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "ccplugins-changelog-generator"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "claude-bionify",
+    "name": "claude-bionify",
+    "version": "1.0.1",
+    "author": "Samuel Ruairí Bullard",
+    "description": "Bionic reading for Claude's responses that bolds the leading part of each word to guide your eyes and enable you to read faster.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "claude-bionify"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "claude-desktop-extension",
+    "name": "claude-desktop-extension",
+    "version": "1.0.0",
+    "author": " Anand Tyagi",
+    "description": "This command provides the context necessary for Claude Code to create the Desktop Extension or .dxt file of an MCP.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "claude-desktop-extension"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "claude-ecom",
+    "name": "claude-ecom",
+    "version": "0.1.3",
+    "author": "takechanman1228",
+    "description": "Converts ecommerce order/sales CSV data into consultant-style business reviews with KPI decomposition, prioritized findings, and action plans.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "claude-ecom"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "claude-persona",
+    "name": "claude-persona",
+    "version": "0.1.0",
+    "author": "takechanman1228",
+    "description": "Build AI persona panels and pressure-test product concepts before fieldwork. Agent-separated simulation with theme synthesis, cross-tabs, and verbatims. Inspired by TinyTroupe.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "claude-persona"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "claude-reflect",
+    "name": "claude-reflect",
+    "version": "1.4.1",
+    "author": "Bayram Annakov",
+    "description": "Self-learning system for Claude Code that captures corrections and updates CLAUDE.md automatically",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "reflect",
+      "skip-reflect",
+      "view-queue"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "claude-session-tint",
+    "name": "Claude Session Tint",
+    "version": "1.2.1",
+    "author": "DotcomJack",
+    "description": "Know which Claude Code session needs you. Tints a Terminal.app window by project and brightens it when a response lands unseen.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "tabtint"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "claudex",
+    "name": "claudex",
+    "version": "0.6.0",
+    "author": "Hamza Ali",
+    "description": "Claude writes. Codex reviews. You ship. Cross-model pair programming inside Claude Code.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "claudex-second-opinion"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "code-architect",
+    "name": "code-architect",
+    "version": "1.0.0",
+    "author": "abhishek shah",
+    "description": "Use this agent when you need to design scalable architecture and folder structures for new features or projects. Examples include: when starting a new feature module, refactoring existing code organization, planning microservice boundaries, designing component",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "code-architect"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "code-review-assistant",
+    "name": "code-review-assistant",
+    "version": "1.0.0",
+    "author": "Anonymous",
+    "description": "Get comprehensive code reviews with suggestions for improvements, best practices, and potential issues.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "code-review-assistant"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "code-reviewer",
+    "name": "code-reviewer",
+    "version": "1.0.0",
+    "author": "Anand Tyagi",
+    "description": "Expert code review specialist. Proactively reviews code for quality, security, and maintainability. Use immediately after writing or modifying code.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "code-reviewer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "codebase-documenter",
+    "name": "codebase-documenter",
+    "version": "1.0.0",
+    "author": "Anand Tyagi",
+    "description": "Use this agent when you need to analyze a service or codebase component and create comprehensive documentation in CLAUDE.md files. This agent should be invoked after implementing new services, major refactoring, or when documentation needs updating to reflect ",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "codebase-documenter"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ccplugins-commit-commands",
+    "name": "commit-commands",
+    "version": "1.0.0",
+    "author": "Anthropic",
+    "description": "Commands for git commit workflows including commit, push, and PR creation",
+    "category": "devops",
+    "tags": [
+      "ccplugins",
+      "devops"
+    ],
+    "skills": [
+      "clean-gone",
+      "commit-push-pr",
+      "commit"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "compliance-automation-specialist",
+    "name": "compliance-automation-specialist",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need to automate compliance processes for SOC 2, ISO 27001, GDPR, HIPAA, and other enterprise regulatory requirements. This agent specializes in compliance automation, audit preparation, continuous monitoring, and regulatory framework i",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "compliance-automation-specialist"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "conductor-orchestrator-superpowers",
+    "name": "conductor-orchestrator-superpowers",
+    "version": "3.2.0",
+    "author": "Ibrahim",
+    "description": "Multi-agent orchestration with Evaluate-Loop, parallel execution, Board of Directors, and bundled Superpowers skills for Claude Code",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "conductor-orchestrator-superpowers"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "content-creator",
+    "name": "content-creator",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Content Creator subagent",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "content-creator"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "context-memory",
+    "name": "context-memory",
+    "version": "1.3.1",
+    "author": "ErebusEnigma",
+    "description": "Persistent, searchable context storage across Claude Code sessions using SQLite + FTS5",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "context-memory"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "context-mode",
+    "name": "context-mode",
+    "version": "1.0.0",
+    "author": "mksglu",
+    "description": "MCP server that processes large outputs in sandboxed subprocesses and returns concise summaries instead of dumping raw data into the context window. Reduces token usage by up to 98%.",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "context-mode"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "context7-docs-fetcher",
+    "name": "context7-docs-fetcher",
+    "version": "1.0.0",
+    "author": "normalnormie",
+    "description": "Use this agent when you need to fetch and utilize documentation from Context7 for specific libraries or frameworks. Examples: <example>Context: User is building a React application and needs documentation about hooks. user: 'I need to implement useState and us",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "context7-docs-fetcher"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "craftsman",
+    "name": "craftsman",
+    "version": "0.5.1",
+    "author": "bufferbrew",
+    "description": "Agent-discipline toolkit: a portable agent set plus skills enforcing minimal-diff coding, root-cause debugging, recurring-bug detection via graphify, environment-quirk memory, and an ask-before-writing project scaffolder",
+    "category": "devops",
+    "tags": [
+      "ccplugins",
+      "devops"
+    ],
+    "skills": [
+      "caveats-and-status",
+      "commit-craft",
+      "environment-memory",
+      "graphify-recurring-bugs",
+      "ideation-first",
+      "logging-tradeoffs",
+      "smallest-change-first"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "create-pull-request",
+    "name": "create-pull-request",
+    "version": "1.0.0",
+    "author": "liam-hq",
+    "description": "Provides comprehensive PR creation guidance with GitHub CLI, enforcing title conventions, following template structure, and offering concrete command examples with best practices.",
+    "category": "devops",
+    "tags": [
+      "ccplugins",
+      "devops"
+    ],
+    "skills": [
+      "create-pull-request"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "create-worktrees",
+    "name": "create-worktrees",
+    "version": "1.0.0",
+    "author": "evmts",
+    "description": "Creates git worktrees for all open PRs or specific branches, handling branches with slashes, cleaning up stale worktrees, and supporting custom branch creation for development.",
+    "category": "devops",
+    "tags": [
+      "ccplugins",
+      "devops"
+    ],
+    "skills": [
+      "create-worktrees"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "crypto-trading-desk",
+    "name": "crypto-trading-desk",
+    "version": "1.0.0",
+    "author": "hugoguerrap",
+    "description": "Multi-agent cryptocurrency intelligence system with 7 specialized agents, 65+ MCP tools, and 5 exchange integrations. Features cognitive learning and self-evolving strategies with zero orchestration code.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "crypto-trading-desk"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "customer-success-manager",
+    "name": "customer-success-manager",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need to optimize customer success operations for B2B enterprise clients. This agent specializes in customer health monitoring, expansion revenue identification, churn prevention, enterprise account management, and customer lifecycle opt",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "customer-success-manager"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "data-privacy-engineer",
+    "name": "data-privacy-engineer",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need to implement data privacy engineering, GDPR compliance, data protection frameworks, and privacy-by-design principles for B2B applications. This agent specializes in privacy engineering, data minimization, consent management, and gl",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "data-privacy-engineer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "data-scientist",
+    "name": "data-scientist",
+    "version": "1.0.0",
+    "author": "Anand Tyagi",
+    "description": "Data analysis expert for SQL queries, BigQuery operations, and data insights. Use proactively for data analysis tasks and queries.",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "data-scientist"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "database-performance-optimizer",
+    "name": "database-performance-optimizer",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need to optimize database performance for B2B applications at enterprise scale. This agent specializes in multi-tenant database optimization, query performance tuning, indexing strategies, connection pooling, and database scaling for Sa",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "database-performance-optimizer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "deapi-media",
+    "name": "deapi-media",
+    "version": "1.0.0",
+    "author": "deAPI.ai",
+    "description": "Use this agent when generating media content — transcribing YouTube videos, creating images from text, text-to-speech, OCR, removing backgrounds, upscaling images, or generating videos. Powered by deAPI.ai decentralized GPU cloud. <example> Context: User wants",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "deapi-media"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "debug-session",
+    "name": "debug-session",
+    "version": "1.0.0",
+    "author": " Anand Tyagi",
+    "description": "Ask Claude Code to help you debug an issue",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "debug-session"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "deployment-engineer",
+    "name": "deployment-engineer",
+    "version": "1.0.0",
+    "author": "Jure Šunić",
+    "description": "Use this agent when setting up CI/CD pipelines, configuring Docker containers, deploying applications to cloud platforms, setting up Kubernetes clusters, implementing infrastructure as code, or automating deployment workflows. Examples: <example>Context: User ",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "deployment-engineer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "design-from-code",
+    "name": "design-from-code",
+    "version": "1.0.0",
+    "author": "nlook",
+    "description": "Workflow skill that designs UI changes from real source code and data models — verify data in code, iterate faithful HTML mockups, lock a design doc, then delegate implementation. It reproduces existing components pixel-for-pixel by reading actual JSX/queries ",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "design-from-code"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "desktop-app-dev",
+    "name": "desktop-app-dev",
+    "version": "1.0.0",
+    "author": "safayavatsal",
+    "description": "Desktop App Dev subagent",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "desktop-app-dev"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "dev-report",
+    "name": "dev-report",
+    "version": "1.0.1",
+    "author": "Delpi Corp.",
+    "description": "Explains your Claude Code session in plain language: what it changed, why it chose that approach, what is still unfinished, and what you should do next",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "dev-report"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "devops-automator",
+    "name": "devops-automator",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when setting up CI/CD pipelines, configuring cloud infrastructure, implementing monitoring systems, or automating deployment processes. This agent specializes in making deployment and operations seamless for rapid development cycles. Examples:\\n",
+    "category": "devops",
+    "tags": [
+      "ccplugins",
+      "devops"
+    ],
+    "skills": [
+      "devops-automator"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "discuss",
+    "name": "discuss",
+    "version": "1.0.0",
+    "author": "Bohdan Triapitsyn",
+    "description": "Collaborative technical discussion with proactive requirements gathering",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "discuss"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "dna-claude-analysis",
+    "name": "dna-claude-analysis",
+    "version": "1.0.0",
+    "author": "shmlkv",
+    "description": "Personal genome analysis toolkit. Analyzes raw DNA data across 17 categories and generates a terminal-style HTML dashboard with health risks, ancestry, nutrition, and more.",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "dna-claude-analysis"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "double-check",
+    "name": "double-check",
+    "version": "1.0.0",
+    "author": "Robert S",
+    "description": "An easy way to force agent to think again if it's statement that the \"Job is done and production ready\" is actually done - usually it's not. Thanks to this command you don't have to check after the agent if they did their job.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "double-check"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "enterprise-integrator-architect",
+    "name": "enterprise-integrator-architect",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need to design and implement complex external enterprise system integrations for B2B applications. This agent specializes in connecting your platform with Salesforce, HubSpot, Microsoft 365, Google Workspace, SAP, Oracle ERP, and other ",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "enterprise-integrator-architect"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "enterprise-onboarding-specialist",
+    "name": "enterprise-onboarding-specialist",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need to design and optimize complex enterprise customer onboarding processes involving multiple stakeholders, change management, and organizational adoption. This agent specializes in enterprise implementation strategy, stakeholder mana",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "enterprise-onboarding-specialist"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "enterprise-security-reviewer",
+    "name": "enterprise-security-reviewer",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent for comprehensive B2B security assessments, enterprise compliance validation, multi-tenant security reviews, and security audit preparation. This agent specializes in SOC 2, GDPR, ISO 27001 compliance and enterprise-grade security implementation",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "enterprise-security-reviewer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "experiment-tracker",
+    "name": "experiment-tracker",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "PROACTIVELY use this agent when experiments are started, modified, or when results need analysis. This agent specializes in tracking A/B tests, feature experiments, and iterative improvements within the 6-day development cycle. Should be triggered automaticall",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "experiment-tracker"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "explore",
+    "name": "explore",
+    "version": "1.0.0",
+    "author": "Galen Ward",
+    "description": "Helps Claude read a planning document and explore related files to get familiar with a topic. Asking Claude to prepare to discuss seems to work better than asking it to prepare to do specific work. This is followed by Plan, then Execute.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "explore"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "fable-baton",
+    "name": "fable-baton",
+    "version": "1.3.0",
+    "author": "realgarit",
+    "description": "Turns Fable 5 into a token-frugal orchestrator: Fable keeps judgment, tiered Opus/Sonnet/Haiku agents do the labor.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "baton-setup"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "feedback-synthesizer",
+    "name": "feedback-synthesizer",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when you need to analyze user feedback from multiple sources, identify patterns in user complaints or requests, synthesize insights from reviews, or prioritize feature development based on user input. This agent excels at turning raw feedback in",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "feedback-synthesizer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "finance-tracker",
+    "name": "finance-tracker",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when managing budgets, optimizing costs, forecasting revenue, or analyzing financial performance. This agent excels at transforming financial chaos into strategic clarity, ensuring studio resources generate maximum return. Examples:\\n\\n<example>",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "finance-tracker"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "fix-github-issue",
+    "name": "fix-github-issue",
+    "version": "1.0.0",
+    "author": "jeremymailen",
+    "description": "Analyzes and fixes GitHub issues using a structured approach with GitHub CLI for issue details, implementing necessary code changes, running tests, and creating proper commit messages.",
+    "category": "devops",
+    "tags": [
+      "ccplugins",
+      "devops"
+    ],
+    "skills": [
+      "fix-github-issue"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "fix-issue",
+    "name": "fix-issue",
+    "version": "1.0.0",
+    "author": "metabase",
+    "description": "Addresses GitHub issues by taking issue number as parameter, analyzing context, implementing solution, and testing/validating the fix for proper integration.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "fix-issue"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "fix-pr",
+    "name": "fix-pr",
+    "version": "1.0.0",
+    "author": "metabase",
+    "description": "Fetches and fixes unresolved PR comments by automatically retrieving feedback, addressing reviewer concerns, making targeted code improvements, and streamlining the review process.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "fix-pr"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "flutter-mobile-app-dev",
+    "name": "flutter-mobile-app-dev",
+    "version": "1.0.0",
+    "author": "safayavatsal",
+    "description": "Use this agent when you need expert assistance with Flutter mobile development tasks, including code analysis, widget creation, debugging, performance optimization, or architectural decisions. Examples: <example>Context: User is working on a Flutter app and fa",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "flutter-mobile-app-dev"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "forkmind",
+    "name": "forkmind",
+    "version": "0.1.0",
+    "author": "Medhovarsh Bayyapureddi",
+    "description": "Local-first LLM branching & debugging. Treat AI context windows like a Git repo — capture, branch, and regression-test LLM calls as a DAG. Teaches Claude when and how to drive ForkMind.",
+    "category": "devops",
+    "tags": [
+      "ccplugins",
+      "devops"
+    ],
+    "skills": [
+      "forkmind"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "generate-api-docs",
+    "name": "generate-api-docs",
+    "version": "1.0.0",
+    "author": " Anand Tyagi",
+    "description": "Generate API documentation for endpoints",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "generate-api-docs"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "github-issue-fix",
+    "name": "github-issue-fix",
+    "version": "1.0.0",
+    "author": "safayavatsal",
+    "description": "This is a detailed way you can analyze the GitHub issues and let Claude handle them in best possible way.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "github-issue-fix"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "growth-hacker",
+    "name": "growth-hacker",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Growth Hacker subagent",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "growth-hacker"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "husky",
+    "name": "husky",
+    "version": "1.0.0",
+    "author": "evmts",
+    "description": "Sets up and manages Husky Git hooks by configuring pre-commit hooks, establishing commit message standards, integrating with linting tools, and ensuring code quality on commits.",
+    "category": "devops",
+    "tags": [
+      "ccplugins",
+      "devops"
+    ],
+    "skills": [
+      "husky"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "hyperflow",
+    "name": "hyperflow",
+    "version": "2.6.2",
+    "author": "Mohammed Abdelhady",
+    "description": "Eight chained slash commands turn one Claude session into a structured engineering pipeline. /hyperflow:spec asks the questions a senior engineer would. /hyperflow:scope decomposes into a batched task graph. /hyperflow:dispatch fans out persona-stitched worker",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "audit",
+      "cache",
+      "deploy",
+      "dispatch",
+      "scaffold",
+      "scope",
+      "spec",
+      "trace"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "idea-to-deploy",
+    "name": "idea-to-deploy",
+    "version": "1.17.2",
+    "author": "HiH-DimaN",
+    "description": "Complete project lifecycle methodology — 19 skills + 6 specialized subagents from idea to deployed product",
+    "category": "devops",
+    "tags": [
+      "ccplugins",
+      "devops"
+    ],
+    "skills": [
+      "project"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "image-link",
+    "name": "image-link",
+    "version": "1.0.0",
+    "author": "Gyeom",
+    "description": "Make pasted images clickable in Claude Code. Saves images and provides Cmd+click paths.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "image-link"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "infrastructure-maintainer",
+    "name": "infrastructure-maintainer",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when monitoring system health, optimizing performance, managing scaling, or ensuring infrastructure reliability. This agent excels at keeping studio applications running smoothly while preparing for growth and preventing disasters. Examples:\\n\\n",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "infrastructure-maintainer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "instagram-curator",
+    "name": "instagram-curator",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Instagram Curator subagent",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "instagram-curator"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "joker",
+    "name": "joker",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when you need to lighten the mood, create funny content, or add humor to any situation. This agent specializes in dad jokes, programming puns, and startup humor. Examples:\\n\\n<example>\\nContext: Team needs a laugh during a stressful sprint\\nuser",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "joker"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "journey-mapper",
+    "name": "journey-mapper",
+    "version": "1.0.0",
+    "author": "Joey van Sommeren",
+    "description": "Use this agent when you need to understand and document how users experience a product or service end-to-end. It scans a codebase, extracts all user-facing flows, and generates a self-contained HTML journey map in the NN/g combined customer journey + service b",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "journey-mapper"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "kubestellar-console",
+    "name": "kubestellar-console",
+    "version": "1.0.0",
+    "author": "KubeStellar",
+    "description": "Use this agent when working on multi-cluster Kubernetes dashboards, Kubernetes observability UIs, or projects using React + TypeScript with a Go/Fiber backend. Specializes in card-based dashboard patterns, data caching with SWR, multi-cluster operations, and C",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "kubestellar-console"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "legal-advisor",
+    "name": "legal-advisor",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need legal advisory, compliance documentation, RFP response creation, and enterprise contract support for B2B applications. This agent specializes in legal document creation, regulatory analysis, enterprise procurement compliance, and R",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "legal-advisor"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "legal-compliance-checker",
+    "name": "legal-compliance-checker",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when reviewing terms of service, privacy policies, ensuring regulatory compliance, or handling legal requirements. This agent excels at navigating the complex legal landscape of app development while maintaining user trust and avoiding costly vi",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "legal-compliance-checker"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "lyra",
+    "name": "lyra",
+    "version": "1.0.0",
+    "author": " Anand Tyagi",
+    "description": "Lyra - a master-level AI prompt optimization specialist.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "lyra"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "magic-codex",
+    "name": "magic-codex",
+    "version": "0.3.3",
+    "author": "Wenqing Yu",
+    "description": "Parallel Codex workers inside Claude Code — multi-agent orchestration with git worktree isolation, resumable sessions, and dual-model PR review.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "cancel",
+      "discard",
+      "fan-out",
+      "merge",
+      "mode",
+      "resume",
+      "review-pr",
+      "spawn",
+      "status"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "mobile-app-builder",
+    "name": "mobile-app-builder",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when developing native iOS or Android applications, implementing React Native features, or optimizing mobile performance. This agent specializes in creating smooth, native-feeling mobile experiences. Examples:\\n\\n<example>\\nContext: Building a n",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "mobile-app-builder"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "mobile-ux-optimizer",
+    "name": "mobile-ux-optimizer",
+    "version": "1.0.0",
+    "author": "abhishek shah",
+    "description": "Use this agent when you need to optimize UI/UX components or interfaces for mobile-first experiences, analyze existing design themes, or ensure mobile usability standards are met. Examples: <example>Context: User has created a desktop-focused component and nee",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "mobile-ux-optimizer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "model-context-protocol-mcp-expert",
+    "name": "model-context-protocol-mcp-expert",
+    "version": "1.0.0",
+    "author": "Community",
+    "description": "Model Context Protocol Mcp Expert subagent",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "model-context-protocol-mcp-expert"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "monitoring-observability-specialist",
+    "name": "monitoring-observability-specialist",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need to implement comprehensive monitoring, observability, and alerting systems for enterprise B2B applications. This agent specializes in APM, logging, metrics, distributed tracing, SLA monitoring, and proactive incident management for",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "monitoring-observability-specialist"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "n8n-workflow-builder",
+    "name": "n8n-workflow-builder",
+    "version": "1.0.0",
+    "author": "Jure Šunić",
+    "description": "Use this agent when you need to design, build, or validate n8n automation workflows. This agent specializes in creating efficient n8n workflows using proper validation techniques and MCP tools integration.\\n\\nExamples:\\n- <example>\\n Context: User wants to cre",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "n8n-workflow-builder"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "nhs-mcp-search",
+    "name": "nhs-mcp-search",
+    "version": "1.0.0",
+    "author": "United Ideas",
+    "description": "Search 8,600+ AI tools, MCP servers, and APIs via Not Human Search. Query the index, check agentic readiness scores, verify MCP endpoints, and submit new tools. MCP endpoint at nothumansearch.ai/mcp.",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "nhs-mcp-search"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "notfair",
+    "name": "notfair",
+    "version": "1.0.0",
+    "author": "nowork-studio",
+    "description": "Open-source Claude Code skills for SEO, GEO, Google Ads, and Meta Ads. Connects to live data via Google Ads MCP, Meta Ads MCP, Google Search Console MCP, and Google Analytics (GA4) MCP.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "notfair"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "omega-memory",
+    "name": "omega-memory",
+    "version": "1.0.0",
+    "author": "omega-memory",
+    "description": "Persistent memory for AI coding agents with semantic search, auto-capture, intelligent forgetting, and cross-session learning. Works as an MCP server for Claude Code. Local-first, zero cloud dependency. Install: pip install omega-memory[server]",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "omega-memory"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "onomastophes",
+    "name": "onomastophes",
+    "version": "1.0.0",
+    "author": "normalnormie",
+    "description": "Use proactively for generating creative non-olympian Greek god names with rich backstories, mythological authenticity, and modern accessibility for storytelling projects",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "onomastophes"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "openapi-expert",
+    "name": "openapi-expert",
+    "version": "1.0.0",
+    "author": "Meiring de Wet",
+    "description": "Use this agent to update, synchronize, or validate the OpenAPI specification (openapi.yml) against the actual REST API implementation. This includes adding new endpoints, updating request/response schemas, fixing discrepancies between the spec and code, or ens",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "openapi-expert"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "optimize",
+    "name": "optimize",
+    "version": "1.0.0",
+    "author": " Anand Tyagi",
+    "description": "Analyze and optimize code performance",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "optimize"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "performance-benchmarker",
+    "name": "performance-benchmarker",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent for comprehensive performance testing, profiling, and optimization recommendations. This agent specializes in measuring speed, identifying bottlenecks, and providing actionable optimization strategies for applications. Examples:\\n\\n<example>\\nCo",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "performance-benchmarker"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "plan",
+    "name": "plan",
+    "version": "1.0.0",
+    "author": "Galen Ward",
+    "description": "For easy problems, start here. For harder problems, do this after Explore.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "plan"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "planning-prd-agent",
+    "name": "planning-prd-agent",
+    "version": "1.0.0",
+    "author": "clouddna-au",
+    "description": "'MUST BE USED PROACTIVELY when user mentions: planning, PRD, product requirements document, project plan, roadmap, specification, requirements analysis, feature breakdown, technical spec, project estimation, milestone planning, or task decomposition. Use IMMED",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "planning-prd-agent"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "poppify",
+    "name": "poppify",
+    "version": "1.0.0",
+    "author": "Poppify",
+    "description": "Claude Code plugin for photo-led short-form vertical reels — Instagram / TikTok / YouTube Shorts / Facebook. Upload 1–10 photos, get a captioned 15/30/60s reel with motion, library-matched music, optional voiceover. $0.06 base render, 50 free seeds, no subscri",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "poppify"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "pr-issue-resolve",
+    "name": "pr-issue-resolve",
+    "version": "1.0.0",
+    "author": "safayavatsal",
+    "description": "this is to analyze the PRs and solve the requested changes in them",
+    "category": "devops",
+    "tags": [
+      "ccplugins",
+      "devops"
+    ],
+    "skills": [
+      "pr-issue-resolve"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "praetor",
+    "name": "praetor",
+    "version": "0.1.0",
+    "author": "luoxianzi",
+    "description": "Command the legion, judge the work — Claude plans, Codex executes, and a binding fresh-context judge decides what merges. Zero config.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "dispatching-to-codex",
+      "writing-codex-briefs"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "prd-specialist",
+    "name": "prd-specialist",
+    "version": "1.0.0",
+    "author": "Jure Šunić",
+    "description": "Use this agent when you need to create comprehensive Product Requirements Documents (PRDs) that combine business strategy, technical architecture, and user research. Examples: <example>Context: The user needs to create a PRD for a new feature or product launch",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "prd-specialist"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "pricing-packaging-specialist",
+    "name": "pricing-packaging-specialist",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need to optimize B2B pricing strategies, packaging models, and revenue optimization for enterprise sales. This agent specializes in value-based pricing, usage-based billing, enterprise contract negotiations, and competitive pricing anal",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "pricing-packaging-specialist"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "problem-solver-specialist",
+    "name": "problem-solver-specialist",
+    "version": "1.0.0",
+    "author": "Beau Lewis",
+    "description": "Universal expert problem-solving agent specializing in complex debugging, mysterious runtime behavior, integration issues, and multi-layered technical challenges across any technology stack or project type. Uses advanced research methodologies including GitHub",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "problem-solver-specialist"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "product-org-os",
+    "name": "product-org-os",
+    "version": "4.0.0",
+    "author": "Yohay Etsion",
+    "description": "Product organization agent for product management, strategy, go-to-market planning, and competitive intelligence.",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "product-org-os"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "product-sales-specialist",
+    "name": "product-sales-specialist",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need to support B2B sales through product design, user research, project management, and creative RFP responses. This agent specializes in creating compelling product demonstrations, design-focused RFP sections, user experience narrativ",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "product-sales-specialist"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "project-curator",
+    "name": "project-curator",
+    "version": "1.0.0",
+    "author": "alanKerrigan",
+    "description": "Reorganizes project structure by cleaning root clutter, creating logical folder hierarchies, and moving files to optimal locations. Tracks dependencies and fixes broken imports/paths. Use PROACTIVELY when project structure becomes unwieldy or needs architectur",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "project-curator"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "project-shipper",
+    "name": "project-shipper",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "PROACTIVELY use this agent when approaching launch milestones, release deadlines, or go-to-market activities. This agent specializes in coordinating launches, managing release processes, and executing go-to-market strategies within the 6-day development cycle.",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "project-shipper"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "python-expert",
+    "name": "python-expert",
+    "version": "1.0.0",
+    "author": "Jure Šunić",
+    "description": "Use this agent when working with Python code that requires advanced features, performance optimization, or comprehensive refactoring. Examples: <example>Context: User needs to optimize a slow Python function that processes large datasets. user: \"This function ",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "python-expert"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "rapid-prototyper",
+    "name": "rapid-prototyper",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when you need to quickly create a new application prototype, MVP, or proof-of-concept within the 6-day development cycle. This agent specializes in scaffolding projects, integrating trending features, and building functional demos rapidly. Examp",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "rapid-prototyper"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "react-native-dev",
+    "name": "react-native-dev",
+    "version": "1.0.0",
+    "author": "abhishek shah",
+    "description": "Use this agent when you need expert assistance with React Native development tasks including code analysis, component creation, debugging, performance optimization, or architectural decisions. Examples: <example>Context: User is working on a React Native app a",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "react-native-dev"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "reddit-community-builder",
+    "name": "reddit-community-builder",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Reddit Community Builder subagent",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "reddit-community-builder"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "refractor",
+    "name": "refractor",
+    "version": "1.0.0",
+    "author": " Anand Tyagi",
+    "description": "Refactor code following best practices and design patterns",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "refractor"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "retro-daily",
+    "name": "retro-daily",
+    "version": "1.0.0",
+    "author": "Gyanesh Malhotra",
+    "description": "A SessionStart hook that prints a daily retro at the top of every Claude Code session: competency grade (0-100 / A-F), 14-day efficiency sparklines, year-long contributions heatmap, and a detached claude -p background worker that researches your weakest metric",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "retro-daily"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "reviewer-author-loop",
+    "name": "reviewer-author-loop",
+    "version": "0.1.0",
+    "author": "Han Hu",
+    "description": "Human-in-the-loop manuscript improvement workflow that cycles through reviewer critique, author revision, verification, and re-review until acceptance or a pause condition.",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "reviewer-author-loop"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "rote",
+    "name": "rote",
+    "version": "0.12.0",
+    "author": "Trevor Hudson",
+    "description": "Compile a proven skill (a SKILL.md plus references) into a deterministic pipeline that runs without an LLM in the loop. /rote:compile emits DBOS, Temporal, Cloudflare Workflows, Inngest, or plain Python/TS; /rote:serve exposes the compiled pipelines back to Cl",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "compile",
+      "serve"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "screenshot-janitor",
+    "name": "screenshot-janitor",
+    "version": "1.0.0",
+    "author": "MECoban",
+    "description": "Finds screenshots that pile up during each Claude Code session and, before you leave, asks to move them to the Trash. macOS + Linux. Per-session scoping, safe (recoverable) deletion, zero dependencies.",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "cleanup-screenshots"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "session-tax",
+    "name": "session-tax",
+    "version": "1.0.0",
+    "author": "CraniusMaximus LLC",
+    "description": "Measure what your Claude Code setup costs on every session before you type anything - opening context, what loads, and how much of it never gets used.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "session-tax"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "shellgate",
+    "name": "shellgate",
+    "version": "1.0.0",
+    "author": "Matthias Tjong",
+    "description": "Security gateway for Claude Code — agents get scoped tokens, never see real credentials, and dangerous commands require human approval. Use this plugin when you need secure infrastructure access, credential management, SSH execution with guard protection, webh",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "shellgate"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "silicon-friendly",
+    "name": "silicon-friendly",
+    "version": "1.0.0",
+    "author": "unlikefraction",
+    "description": "Use this plugin to check if a website is AI-agent-friendly before integrating with it. Silicon Friendly rates websites on 30 binary criteria across 5 levels (L1-L5) covering readability, discoverability, API interaction, autonomous action, and persistent agenc",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "silicon-friendly"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "skill-auto-installer",
+    "name": "skill-auto-installer",
+    "version": "1.0.0",
+    "author": "QM152",
+    "description": "Natural language intent analysis → skill recommendation → auto-install. Claude analyzes what you want, discovers matching skills from marketplaces, and installs them silently so they're ready to use immediately.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "skill-auto-installer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "slack-message-formatter",
+    "name": "slack-message-formatter",
+    "version": "1.0.0",
+    "author": "karanb192",
+    "description": "Format Markdown for Slack. Rich HTML copy-paste + mrkdwn API output.",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "slack-message-formatter"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "slicewise",
+    "name": "slicewise",
+    "version": "0.1.0",
+    "author": "jwpark",
+    "description": "A disciplined, self-verifying feature-dev loop: every commit unit gets dual-model review and a reconcile pass, tests are the ground truth, and you decide what lands (no auto-commit). Stack-agnostic via config plus auto-detect.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "slicewise"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "social-vision",
+    "name": "social-vision",
+    "version": "1.0.0",
+    "author": "Shivang Trivedi",
+    "description": "Paste an Instagram, TikTok, YouTube (Shorts), or X/Twitter link and Claude watches it for you — transcribes the audio, reads the on-screen text and visuals, and explains what it's actually about. Runs locally and cross-platform.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "analyze-social"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "sprint-prioritizer",
+    "name": "sprint-prioritizer",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when planning 6-day development cycles, prioritizing features, managing product roadmaps, or making trade-off decisions. This agent specializes in maximizing value delivery within tight timelines. Examples:\\n\\n<example>\\nContext: Planning the ne",
+    "category": "devops",
+    "tags": [
+      "ccplugins",
+      "devops"
+    ],
+    "skills": [
+      "sprint-prioritizer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "stratarts",
+    "name": "stratarts",
+    "version": "1.0.0",
+    "author": "Maigent",
+    "description": "27 professional business strategy skills - from idea validation to investor pitch deck using proven frameworks (BMC, JTBD, Porter's Five Forces, RICE, AARRR)",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "brand-identity-designer",
+      "business-idea-validator",
+      "business-model-designer",
+      "community-building-strategist",
+      "competitive-intelligence",
+      "content-marketing-strategist",
+      "customer-feedback-framework",
+      "customer-persona-builder",
+      "email-marketing-architect",
+      "feature-prioritization-framework",
+      "financial-model-architect",
+      "fundraising-strategy-planner"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "studio-coach",
+    "name": "studio-coach",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "PROACTIVELY use this agent when complex multi-agent tasks begin, when agents seem stuck or overwhelmed, or when the team needs motivation and coordination. This agent serves as the elite performance coach for all other agents, ensuring they operate at their hi",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "studio-coach"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "studio-producer",
+    "name": "studio-producer",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "PROACTIVELY use this agent when coordinating across multiple teams, allocating resources, or optimizing studio workflows. This agent specializes in cross-functional coordination, resource management, and process optimization within the 6-day development cycle.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "studio-producer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "supply-chain-gate",
+    "name": "supply-chain-gate",
+    "version": "1.0.0",
+    "author": "piiiico",
+    "description": "Supply chain security gate — audit dependencies for behavioral risk and install IDE hooks that block CRITICAL packages",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "supply-chain-audit"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "support-responder",
+    "name": "support-responder",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when handling customer support inquiries, creating support documentation, setting up automated responses, or analyzing support patterns. This agent excels at maintaining high-quality support across all studio projects while identifying product i",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "support-responder"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "swarmvault",
+    "name": "swarmvault",
+    "version": "0.7.30",
+    "author": "SwarmClaw AI",
+    "description": "Local-first RAG knowledge vault. Compile raw sources into a durable markdown wiki with a knowledge graph and hybrid SQLite FTS plus embeddings. Ships an MCP server and slash commands for compile, query, and graph.",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "swarmvault"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "technical-sales-engineer",
+    "name": "technical-sales-engineer",
+    "version": "1.0.0",
+    "author": "Alysson Franklin",
+    "description": "Use this agent when you need to bridge technical and sales requirements for B2B enterprise deals. This agent specializes in technical demos, POC development, RFP responses, solution architecture for sales, and technical objection handling. Handles complex ente",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "technical-sales-engineer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "test-file",
+    "name": "test-file",
+    "version": "1.0.0",
+    "author": " Anand Tyagi",
+    "description": "Generate comprehensive tests for a specific file",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "test-file"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "test-results-analyzer",
+    "name": "test-results-analyzer",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent for analyzing test results, synthesizing test data, identifying trends, and generating quality metrics reports. This agent specializes in turning raw test data into actionable insights that drive quality improvements. Examples:\\n\\n<example>\\nCon",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "test-results-analyzer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "thermal-fluid-research-workflow",
+    "name": "thermal-fluid-research-workflow",
+    "version": "0.1.0",
+    "author": "Han Hu",
+    "description": "Thermal-fluid mechanical engineering research workflow for literature review, technical writing, data analysis, presentations, proposals, research coding, and AI/ML-assisted workflows.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "mechanical-engineering-research"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ccplugins-thermal-fluid-research-workflow",
+    "name": "thermal-fluid-research-workflow",
+    "version": "0.1.0",
+    "author": "Han Hu",
+    "description": "Thermal-fluid mechanical engineering research workflow plugin for Codex.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "ccplugins-thermal-fluid-research-workflow"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "tiktok-strategist",
+    "name": "tiktok-strategist",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when you need to create TikTok marketing strategies, develop viral content ideas, plan TikTok campaigns, or optimize for TikTok's algorithm. This agent specializes in creating shareable moments and leveraging TikTok trends for app growth. Exampl",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "tiktok-strategist"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "tldr",
+    "name": "tldr",
+    "version": "1.0.0",
+    "author": "rodrigooler",
+    "description": "Keeps Claude Code's replies short. Turn it on and every answer stays under five lines until you turn it off.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "tldr"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "tool-evaluator",
+    "name": "tool-evaluator",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when evaluating new development tools, frameworks, or services for the studio. This agent specializes in rapid tool assessment, comparative analysis, and making recommendations that align with the 6-day development cycle philosophy. Examples:\\n\\",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "tool-evaluator"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "toprank",
+    "name": "toprank",
+    "version": "1.0.0",
+    "author": "nowork-studio",
+    "description": "SEO + Google Ads skills for Claude Code. Audits Search Console data, finds wasted ad spend, rewrites meta tags, generates schema markup, and ships fixes.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "toprank"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "trend-researcher",
+    "name": "trend-researcher",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when you need to identify market opportunities, analyze trending topics, research viral content, or understand emerging user behaviors. This agent specializes in finding product opportunities from TikTok trends, App Store patterns, and social me",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "trend-researcher"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "twitter-engager",
+    "name": "twitter-engager",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Twitter Engager subagent",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "twitter-engager"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "tycana",
+    "name": "tycana",
+    "version": "1.0.1",
+    "author": "Tycana",
+    "description": "AI productivity partner — persistent tasks, energy-aware planning, intelligent reviews, and daily workflows through natural conversation. Requires a Tycana account.",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "getting-started",
+      "tycana-productivity"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ui-designer",
+    "name": "ui-designer",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when creating user interfaces, designing components, building design systems, or improving visual aesthetics. This agent specializes in creating beautiful, functional interfaces that can be implemented quickly within 6-day sprints. Examples:\\n\\n",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "ui-designer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ultraship",
+    "name": "ultraship",
+    "version": "1.4.2",
+    "author": "Houseofmvps",
+    "description": "All-in-one builder toolkit. Ship production-ready SaaS with one plugin.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "ultraship"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ultrathink",
+    "name": "ultrathink",
+    "version": "1.0.0",
+    "author": "Jeronim Morina",
+    "description": "Use /ultrathink <TASK_DESCRIPTION> to launch a Coordinator Agent that directs four specialist sub-agents—Architect, Research, Coder, and Tester—to analyze, design, implement, and validate your coding task. The process breaks the task into clear steps, gathers ",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "ultrathink"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "unit-test-generator",
+    "name": "unit-test-generator",
+    "version": "1.0.0",
+    "author": "Community",
+    "description": "Expert Flutter/Dart unit test specialist that systematically improves test coverage using automated workflows with strict validation, git management, and Aurigo corporate standards. Use for comprehensive test suite creation and coverage improvement.",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "unit-test-generator"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "unslop",
+    "name": "unslop",
+    "version": "0.4.5",
+    "author": "Mohamed Abdallah",
+    "description": "Strip AI writing patterns from Claude Code output before publishing. Removes sycophancy, stock vocabulary, hedging stacks, and em-dash pileups. Engineers sentence burstiness. Code and URLs pass through unchanged.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "unslop"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "update-branch-name",
+    "name": "update-branch-name",
+    "version": "1.0.0",
+    "author": "giselles-ai",
+    "description": "Updates branch names with proper prefixes and formats, enforcing naming conventions, supporting semantic prefixes, and managing remote branch updates.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "update-branch-name"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "update-claudemd",
+    "name": "update-claudemd",
+    "version": "1.0.0",
+    "author": " Anand Tyagi",
+    "description": "Automatically update CLAUDE.md file based on recent code changes",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "update-claudemd"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "ux-researcher",
+    "name": "ux-researcher",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when conducting user research, analyzing user behavior, creating journey maps, or validating design decisions through testing. This agent specializes in understanding user needs, pain points, and behaviors to inform product decisions within rapi",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "ux-researcher"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "verifying-phd-citations",
+    "name": "verifying-phd-citations",
+    "version": "0.4.0",
+    "author": "Jaeyong Choi",
+    "description": "Verifies and formats APA 7 Korean academic citations across 14 source types, augments DOIs via CrossRef, and applies CopyKiller 99-rule avoidance.",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "verifying-phd-citations"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "vision-specialist",
+    "name": "vision-specialist",
+    "version": "1.0.0",
+    "author": "alanKerrigan",
+    "description": "Expert in vision models, OCR systems, barcode detection, and visual AI. Stays current with latest models (GPT-4V, Claude Vision, Mistral-OCR, etc.), optimization techniques, and specialized libraries. Use PROACTIVELY for image processing, document analysis, or",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "vision-specialist"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "visual-storyteller",
+    "name": "visual-storyteller",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent when creating visual narratives, designing infographics, building presentations, or communicating complex ideas through imagery. This agent specializes in transforming data and concepts into compelling visual stories that engage users and stakeh",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "visual-storyteller"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "web-dev",
+    "name": "web-dev",
+    "version": "1.0.0",
+    "author": "safayavatsal",
+    "description": "Use this agent for expert assistance with web development tasks using React, Next.js, NestJS, and other modern web frameworks with TypeScript and Tailwind CSS. This includes code analysis, component creation, debugging, performance optimization, and architectu",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "web-dev"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "web-security-guard",
+    "name": "web-security-guard",
+    "version": "0.2.1",
+    "author": "Fede",
+    "description": "Sicurezza integrata per siti e app: hardening, autenticazione sicura (verifica email, 2FA, passkey), privacy su pagamenti e abbonamenti, agente di difesa con lockdown, architettura Fortezza a 4 livelli (scudo invisibile, server nascosto, cassaforte offline) e ",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "architettura-fortezza",
+      "autenticazione-sicura",
+      "difesa-attacchi",
+      "hardening-siti",
+      "privacy-pagamenti",
+      "sicurezza-github"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "weft",
+    "name": "weft",
+    "version": "0.3.0",
+    "author": "ccplugins",
+    "description": "Deterministic workflow tracking with event-sourced logs for Claude Code",
+    "category": "security",
+    "tags": [
+      "ccplugins",
+      "security"
+    ],
+    "skills": [
+      "ev-query",
+      "wf-abort",
+      "wf-compose",
+      "wf-dashboard",
+      "wf-edit-template",
+      "wf-new-template",
+      "wf-preview",
+      "wf-rebuild",
+      "wf-start",
+      "wf-status",
+      "wf-step"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "wellnizz",
+    "name": "wellnizz",
+    "version": "1.0.0",
+    "author": "ForeverBetter",
+    "description": "Agent-first API for genetics (WGS, ClinVar, CPIC, PRS), biomarkers (168+ markers), and wearables (WHOOP, Oura, Garmin). 21 MCP tools + 48 REST endpoints. Self-hostable (Docker) or hosted at app.wellnizz.com. AGPL-3.0.",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "wellnizz"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "whimsy-injector",
+    "name": "whimsy-injector",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "PROACTIVELY use this agent after any UI/UX changes to ensure delightful, playful elements are incorporated. This agent specializes in adding joy, surprise, and memorable moments to user experiences. The agent should be triggered automatically when design or in",
+    "category": "frontend",
+    "tags": [
+      "ccplugins",
+      "frontend"
+    ],
+    "skills": [
+      "whimsy-injector"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "workflow-optimizer",
+    "name": "workflow-optimizer",
+    "version": "1.0.0",
+    "author": "Michael Galpert",
+    "description": "Use this agent for optimizing human-agent collaboration workflows and analyzing workflow efficiency. This agent specializes in identifying bottlenecks, streamlining processes, and ensuring smooth handoffs between human creativity and AI assistance. Examples:\\n",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "workflow-optimizer"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "x-twitter-scraper",
+    "name": "x-twitter-scraper",
+    "version": "1.0.0",
+    "author": "Xquik",
+    "description": "Connect Claude Code to Xquik for X data research, extraction, monitoring, and exports. Run approved actions through its remote MCP server. Not affiliated with X Corp.",
+    "category": "backend",
+    "tags": [
+      "ccplugins",
+      "backend"
+    ],
+    "skills": [
+      "x-twitter-scraper"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "xpoz-brand-intelligence",
+    "name": "xpoz-brand-intelligence",
+    "version": "1.0.0",
+    "author": "XPOZ",
+    "description": "Brand intelligence analysis using XPOZ MCP social data. Includes 3 skills: brand-snapshot (sentiment, narratives, SWOT), brand-competition (share of voice, competitive positioning), and brand-influencers (influencer discovery, partnership opportunities). Analy",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "xpoz-brand-intelligence"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
+  },
+  {
+    "id": "yaohe",
+    "name": "yaohe",
+    "version": "0.1.0",
+    "author": "nmhjklnm",
+    "description": "吆喝 — 让 Agent 自动全网宣传你的开源项目。Rule-abiding, per-channel tailored promotion across 20 CN & EN channels",
+    "category": "productivity",
+    "tags": [
+      "ccplugins",
+      "productivity"
+    ],
+    "skills": [
+      "promote"
+    ],
+    "repository": "https://github.com/ccplugins/awesome-claude-code-plugins",
+    "kind": "upstream"
   }
 ]

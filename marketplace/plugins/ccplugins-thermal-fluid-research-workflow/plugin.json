@@ -1,0 +1,10 @@
+{
+  "name": "ccplugins-thermal-fluid-research-workflow",
+  "displayName": "thermal-fluid-research-workflow",
+  "version": "0.1.0",
+  "description": "Thermal-fluid mechanical engineering research workflow plugin for Codex.",
+  "author": {
+    "name": "Han Hu"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

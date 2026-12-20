@@ -1,0 +1,10 @@
+{
+  "name": "context-mode",
+  "displayName": "context-mode",
+  "version": "1.0.0",
+  "description": "MCP server that processes large outputs in sandboxed subprocesses and returns concise summaries instead of dumping raw data into the context window. Reduces token usage by up to 98%.",
+  "author": {
+    "name": "mksglu"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

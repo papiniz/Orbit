@@ -1,0 +1,10 @@
+{
+  "name": "visual-storyteller",
+  "displayName": "visual-storyteller",
+  "version": "1.0.0",
+  "description": "Use this agent when creating visual narratives, designing infographics, building presentations, or communicating complex ideas through imagery. This agent specializes in transforming data and concepts into compelling visual stories that engage users and stakeholders. Examples:\\n\\n<example>\\nContext: Creating app onboarding illustrations",
+  "author": {
+    "name": "Michael Galpert"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

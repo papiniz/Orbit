@@ -1,0 +1,10 @@
+{
+  "name": "slicewise",
+  "displayName": "slicewise",
+  "version": "0.1.0",
+  "description": "A disciplined, self-verifying feature-dev loop: every commit unit gets dual-model review and a reconcile pass, tests are the ground truth, and you decide what lands (no auto-commit). Stack-agnostic via config plus auto-detect.",
+  "author": {
+    "name": "jwpark"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "claudex",
+  "displayName": "claudex",
+  "version": "0.6.0",
+  "description": "Claude writes. Codex reviews. You ship. Cross-model pair programming inside Claude Code.",
+  "author": {
+    "name": "Hamza Ali"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

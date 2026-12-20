@@ -1,0 +1,10 @@
+{
+  "name": "composio-com-security-guidance",
+  "displayName": "security-guidance",
+  "version": "1.0.0",
+  "description": "Security reminder hook that warns about potential security issues when editing files, including command injection, XSS, and unsafe code patterns",
+  "author": {
+    "name": "David Dworken"
+  },
+  "repository": "https://github.com/composio-community/awesome-claude-plugins"
+}

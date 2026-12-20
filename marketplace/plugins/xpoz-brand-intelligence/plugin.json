@@ -1,0 +1,10 @@
+{
+  "name": "xpoz-brand-intelligence",
+  "displayName": "xpoz-brand-intelligence",
+  "version": "1.0.0",
+  "description": "Brand intelligence analysis using XPOZ MCP social data. Includes 3 skills: brand-snapshot (sentiment, narratives, SWOT), brand-competition (share of voice, competitive positioning), and brand-influencers (influencer discovery, partnership opportunities). Analyzes real-time Twitter/X data for actionable brand insights.",
+  "author": {
+    "name": "XPOZ"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

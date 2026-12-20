@@ -1,0 +1,10 @@
+{
+  "name": "data-scientist",
+  "displayName": "data-scientist",
+  "version": "1.0.0",
+  "description": "Data analysis expert for SQL queries, BigQuery operations, and data insights. Use proactively for data analysis tasks and queries.",
+  "author": {
+    "name": "Anand Tyagi"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

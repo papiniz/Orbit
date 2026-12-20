@@ -1,0 +1,10 @@
+{
+  "name": "claude-ecom",
+  "displayName": "claude-ecom",
+  "version": "0.1.3",
+  "description": "Converts ecommerce order/sales CSV data into consultant-style business reviews with KPI decomposition, prioritized findings, and action plans.",
+  "author": {
+    "name": "takechanman1228"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

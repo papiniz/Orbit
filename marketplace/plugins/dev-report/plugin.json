@@ -1,0 +1,10 @@
+{
+  "name": "dev-report",
+  "displayName": "dev-report",
+  "version": "1.0.1",
+  "description": "Explains your Claude Code session in plain language: what it changed, why it chose that approach, what is still unfinished, and what you should do next",
+  "author": {
+    "name": "Delpi Corp."
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}

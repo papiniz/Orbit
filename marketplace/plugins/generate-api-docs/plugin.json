@@ -1,0 +1,10 @@
+{
+  "name": "generate-api-docs",
+  "displayName": "generate-api-docs",
+  "version": "1.0.0",
+  "description": "Generate API documentation for endpoints",
+  "author": {
+    "name": " Anand Tyagi"
+  },
+  "repository": "https://github.com/ccplugins/awesome-claude-code-plugins"
+}
