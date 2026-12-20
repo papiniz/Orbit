@@ -2005,8 +2005,13 @@ function showUpdatePopup(info) {
     </div>
   `;
   document.body.appendChild(backdrop);
+  requestAnimationFrame(() => requestAnimationFrame(() => backdrop.classList.add('is-open')));
 
-  const close = () => { backdrop.remove(); window.removeEventListener('keydown', onEsc); };
+  const close = () => {
+    window.removeEventListener('keydown', onEsc);
+    backdrop.classList.remove('is-open');
+    setTimeout(() => backdrop.remove(), 380);
+  };
   const onEsc = (e) => { if (e.key === 'Escape') close(); };
   window.addEventListener('keydown', onEsc);
   document.getElementById('upd-later').addEventListener('click', close);

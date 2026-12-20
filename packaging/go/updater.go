@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-const orbitAppVersion = "1.6.1"
+const orbitAppVersion = "1.0.0"
 
 type UpdateStatus struct {
 	AppVersion       string `json:"appVersion"`

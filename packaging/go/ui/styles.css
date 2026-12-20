@@ -1246,9 +1246,21 @@ input[type="checkbox"]:checked + .switch::after {
   align-items: center;
   justify-content: center;
   padding: 20px;
+  background: rgba(6, 9, 12, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  opacity: 0;
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-backdrop-filter 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.upd-modal-backdrop.is-open {
+  opacity: 1;
   background: rgba(6, 9, 12, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .upd-modal {
@@ -1261,6 +1273,25 @@ input[type="checkbox"]:checked + .switch::after {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  filter: blur(10px);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.upd-modal-backdrop.is-open .upd-modal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0px);
+}
+
+.upd-row,
+.upd-row .mono {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
 }
 
 .upd-modal-title {
