@@ -1,0 +1,16 @@
+{
+  "name": "unity-gc-tuner",
+  "displayName": "Unity C# GC & Frame Tuner",
+  "version": "1.0.0",
+  "description": "Eliminate per-frame GC allocs (LINQ, boxing, strings, closures), switch to NonAlloc queries and object pooling, and verify via Profiler markers.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /unity-gc-tuner on the active file or directory",
+    "Audit this task strictly with Unity C# GC & Frame Tuner standards",
+    "Produce a concise verification report using /unity-gc-tuner"
+  ]
+}

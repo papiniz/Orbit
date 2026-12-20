@@ -1,0 +1,848 @@
+[
+  {
+    "id": "orbit-quality-guard",
+    "name": "ORBIT Quality Guard",
+    "version": "1.0.0",
+    "author": "ORBIT",
+    "description": "Reference ORBIT plugin demonstrating the least-privilege Plugin SDK, catalog summary check, and lifecycle health check.",
+    "category": "platform",
+    "tags": [],
+    "skills": [],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "freeslop",
+    "name": "freeslop",
+    "version": "1.4.0",
+    "author": "Papiniz",
+    "description": "Papiniz anti-slop plugin inspired by Apple, Samsung, Netflix, Linear & Stripe craftsmanship: real typography, restrained native cursors, controlled blur/motion, upfront design discovery, RE (packers/VM devirt/anti-mutation), malware triage, and MCP engineering.",
+    "category": "craftsmanship",
+    "tags": [],
+    "skills": [
+      "freeslop",
+      "freeslop-ui",
+      "freeslop-review",
+      "freeslop-setup",
+      "freeslop-re",
+      "freeslop-malware",
+      "freeslop-mcp"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "apple-hig-web",
+    "name": "Apple-Inspired Web Craft",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Single-family optical typography (-0.025em display, 1.5 body), disciplined whitespace, hardware-anchored storytelling, native OS cursor restraint, and tabular numerals.",
+    "category": "web-design",
+    "tags": [
+      "apple",
+      "typography",
+      "optical-sizing"
+    ],
+    "skills": [
+      "apple-hig-web"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "samsung-one-ui-web",
+    "name": "Samsung-Inspired Multi-Script UI",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Multi-script humanist readability, bold calm scale, generous open terminals, crisp touch/desktop ergonomics, and balanced product grids.",
+    "category": "web-design",
+    "tags": [
+      "samsung",
+      "multilingual",
+      "grid"
+    ],
+    "skills": [
+      "samsung-one-ui-web"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "netflix-cinema-ui",
+    "name": "Netflix-Inspired Cinematic Dark UI",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Matte near-black canvas (#141414), zero noisy card borders, compact UI labels, aspect-locked key art, smooth horizontal rails, and high-contrast focus cues.",
+    "category": "web-design",
+    "tags": [
+      "netflix",
+      "dark-ui",
+      "media"
+    ],
+    "skills": [
+      "netflix-cinema-ui"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "stripe-precision-ui",
+    "name": "Stripe-Inspired Docs & Pricing UI",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Crystal-clear pricing tables with no dark patterns, interactive API snippets, tight alignment grid, restrained hairline borders, and effortless scannability.",
+    "category": "web-design",
+    "tags": [
+      "stripe",
+      "docs",
+      "pricing"
+    ],
+    "skills": [
+      "stripe-precision-ui"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "linear-keyboard-ui",
+    "name": "Linear-Inspired Fast SaaS UI",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Keyboard-first command palette workflows, instant state feedback, dense yet calm list rows, monochrome chrome with surgical status color.",
+    "category": "web-design",
+    "tags": [
+      "linear",
+      "keyboard",
+      "saas"
+    ],
+    "skills": [
+      "linear-keyboard-ui"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "vercel-launch-ui",
+    "name": "Vercel-Inspired Developer Launch UI",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Crisp geometric typography, hairline grid dividers, live code/CLI demos over fake screenshots, zero visual bloat, and sub-second perceived load.",
+    "category": "web-design",
+    "tags": [
+      "vercel",
+      "devtools",
+      "editorial"
+    ],
+    "skills": [
+      "vercel-launch-ui"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "editorial-magazine-web",
+    "name": "Editorial Magazine Layout",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "62-72ch reading measure, serif/sans optical pairing, disciplined baseline rhythm, drop/lead contrast, footnotes, and print-ready styles.",
+    "category": "web-design",
+    "tags": [
+      "editorial",
+      "serif",
+      "reading"
+    ],
+    "skills": [
+      "editorial-magazine-web"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "ecommerce-craft-ui",
+    "name": "E-Commerce Craft Storefront",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Photography-led product grids, clean variant matrices, inline shipping/returns facts, accessible cart drawer, and zero fake urgency timers.",
+    "category": "web-design",
+    "tags": [
+      "ecommerce",
+      "checkout",
+      "conversion"
+    ],
+    "skills": [
+      "ecommerce-craft-ui"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "design-token-architect",
+    "name": "Design Token Architect",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Three-tier CSS custom properties (primitive, semantic, component) with clean light/dark polarity and nested border-radius math.",
+    "category": "web-design",
+    "tags": [
+      "tokens",
+      "css",
+      "theming"
+    ],
+    "skills": [
+      "design-token-architect"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "motion-physics-craft",
+    "name": "GPU Motion Physics Craft",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Transform/opacity-only micro-interactions, 120-320ms calibrated curves, click-origin ripples, zero sibling flicker, and prefers-reduced-motion compliance.",
+    "category": "web-design",
+    "tags": [
+      "motion",
+      "animation",
+      "a11y"
+    ],
+    "skills": [
+      "motion-physics-craft"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "wcag22-a11y-auditor",
+    "name": "WCAG 2.2 AA Auditor",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Strict audit of landmarks, labels, ARIA roles, keyboard focus traps, touch targets (>=24px), contrast ratios (>=4.5:1), and error announcements.",
+    "category": "web-design",
+    "tags": [
+      "accessibility",
+      "wcag",
+      "aria"
+    ],
+    "skills": [
+      "wcag22-a11y-auditor"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "webview2-desktop-polish",
+    "name": "WebView2 Native Desktop Polish",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Frameless Win32 WM_NCCALCSIZE=0 titlebar, DWM corners, native drag/resize, chrome user-select:none, thin scrollbars, and suppressed browser context menu.",
+    "category": "web-design",
+    "tags": [
+      "webview2",
+      "frameless",
+      "desktop"
+    ],
+    "skills": [
+      "webview2-desktop-polish"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "ghidra-headless-flow",
+    "name": "Ghidra Headless Analysis Flow",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Structured headless Ghidra script workflow: symbol triage, struct recovery, xref mapping, exact address citations, and JSON report export.",
+    "category": "security-re",
+    "tags": [
+      "ghidra",
+      "decompiler",
+      "static-re"
+    ],
+    "skills": [
+      "ghidra-headless-flow"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "ida9-idapython-craft",
+    "name": "IDA 9 IDAPython Automation",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Clean IDA 8/9 compatible IDAPython scripts using ida_funcs/ida_bytes/ida_xref/ida_hexrays with dry-run previews and zero deprecated shims.",
+    "category": "security-re",
+    "tags": [
+      "ida",
+      "idapython",
+      "automation"
+    ],
+    "skills": [
+      "ida9-idapython-craft"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "binja-il-analysis",
+    "name": "Binary Ninja IL Analysis",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Evidence-backed analysis across LLIL, MLIL, and HLIL for data-flow tracking, SSA variable recovery, and type propagation.",
+    "category": "security-re",
+    "tags": [
+      "binary-ninja",
+      "mlil",
+      "hlil"
+    ],
+    "skills": [
+      "binja-il-analysis"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "radare2-rizin-cli",
+    "name": "Radare2 / Rizin CLI Workflow",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Fast headless CLI binary inspection with Rizin/r2 JSON commands, section/import triage, CFG slicing, and reproducible analysis scripts.",
+    "category": "security-re",
+    "tags": [
+      "rizin",
+      "radare2",
+      "cli"
+    ],
+    "skills": [
+      "radare2-rizin-cli"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "x64dbg-trace-workflow",
+    "name": "x64dbg Dynamic Trace Workflow",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Methodical user-mode debugging using hardware/conditional log breakpoints, x64 ABI register inspection (RCX/RDX/R8/R9), and call-stack snapshots.",
+    "category": "security-re",
+    "tags": [
+      "x64dbg",
+      "debugging",
+      "windows"
+    ],
+    "skills": [
+      "x64dbg-trace-workflow"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "windbg-crash-triage",
+    "name": "WinDbg Crash & Stack Triage",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Read-only WinDbg dump triage (!analyze -v, kP, lmvm, !pool, !irql, !locks) separating faulting frame from root caller with next verification steps.",
+    "category": "security-re",
+    "tags": [
+      "windbg",
+      "dump",
+      "kernel"
+    ],
+    "skills": [
+      "windbg-crash-triage"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "custom-packer-triage",
+    "name": "Custom Packer Triage",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Static identification of custom packers via section entropy, RWX stubs, raw/virtual gaps, sparse/hashed IAT, TLS callbacks, and overlay layout.",
+    "category": "security-re",
+    "tags": [
+      "packer",
+      "entropy",
+      "pe"
+    ],
+    "skills": [
+      "custom-packer-triage"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "vm-devirt-analyst",
+    "name": "VM Devirtualization Analyst",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Analytical workflow for VM-based obfuscation: VIP/VSP entry mapping, semantic handler classification, IR lifting, and dead scratch elimination.",
+    "category": "security-re",
+    "tags": [
+      "vm",
+      "devirt",
+      "ir"
+    ],
+    "skills": [
+      "vm-devirt-analyst"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "anti-mutation-simplify",
+    "name": "Anti-Mutation Simplifier",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Constant folding, junk-instruction stripping, Mixed Boolean-Arithmetic (MBA) algebraic/SMT simplification, and proven opaque-predicate pruning.",
+    "category": "security-re",
+    "tags": [
+      "mba",
+      "deobfuscation",
+      "smt"
+    ],
+    "skills": [
+      "anti-mutation-simplify"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "binary-protocol-spec",
+    "name": "Binary Protocol Reversing",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Deduce framing, length prefixes, endianness, opcodes, checksums, and state machines from packet captures plus Wireshark Lua dissector skeletons.",
+    "category": "security-re",
+    "tags": [
+      "protocol",
+      "wireshark",
+      "pcap"
+    ],
+    "skills": [
+      "binary-protocol-spec"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "lua-js-ast-deobf",
+    "name": "Lua & JS AST Deobfuscator",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Static-only AST simplification for obfuscated JS/Lua: decoder extraction, constant folding, switch-dispatcher unflattening, and safe symbol renaming.",
+    "category": "security-re",
+    "tags": [
+      "lua",
+      "javascript",
+      "ast"
+    ],
+    "skills": [
+      "lua-js-ast-deobf"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "firmware-iot-auditor",
+    "name": "Firmware & IoT Image Auditor",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Defensive entropy, bootloader, partition, SquashFS, default-credential, outdated-library, and update-signature audit for firmware images.",
+    "category": "security-re",
+    "tags": [
+      "firmware",
+      "iot",
+      "embedded"
+    ],
+    "skills": [
+      "firmware-iot-auditor"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "static-malware-triage",
+    "name": "Static Malware Triage",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Host-safe static inspection of suspicious binaries/scripts: magic mismatch, SHA-256, signatures, grouped imports, and defanged IOC tables.",
+    "category": "security-re",
+    "tags": [
+      "malware",
+      "triage",
+      "defensive"
+    ],
+    "skills": [
+      "static-malware-triage"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "yara-rule-engineer",
+    "name": "High-Signal YARA Engineer",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Draft low-false-positive YARA rules from verified unique byte/code artifacts with strict filesize guards, metadata, and FP test notes.",
+    "category": "security-re",
+    "tags": [
+      "yara",
+      "detection",
+      "dfir"
+    ],
+    "skills": [
+      "yara-rule-engineer"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "win-persistence-audit",
+    "name": "Windows Persistence Auditor",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Read-only endpoint persistence inspection across Run/RunOnce keys, Startup folders, Scheduled Tasks, Services, WMI subscriptions, and Defender exclusions.",
+    "category": "security-re",
+    "tags": [
+      "windows",
+      "autoruns",
+      "ir"
+    ],
+    "skills": [
+      "win-persistence-audit"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "pe-elf-macho-audit",
+    "name": "PE/ELF/Mach-O Header Audit",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Comprehensive header, mitigation (NX/CFG/PIE/RELRO/ForceIntegrity), TLS, overlay, and signature verification summary backed by offsets.",
+    "category": "security-re",
+    "tags": [
+      "pe",
+      "elf",
+      "mach-o"
+    ],
+    "skills": [
+      "pe-elf-macho-audit"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "web-app-sec-audit",
+    "name": "Web App Security Auditor",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Trace untrusted web input to SQL/exec/SSRF/filesystem/DOM sinks, audit auth/CSRF/CORS/IDOR, and return minimal patched code with regression tests.",
+    "category": "security-re",
+    "tags": [
+      "owasp",
+      "appsec",
+      "patch"
+    ],
+    "skills": [
+      "web-app-sec-audit"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "api-auth-hardener",
+    "name": "API Auth & Session Hardener",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Audit Argon2id/bcrypt hashing, CSPRNG tokens, cookie flags, JWT pinning/exp/aud/iss, OAuth2 PKCE, refresh rotation, and endpoint RBAC checks.",
+    "category": "software-engineering",
+    "tags": [
+      "auth",
+      "oauth",
+      "jwt"
+    ],
+    "skills": [
+      "api-auth-hardener"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "windows-ci-diagnostics",
+    "name": "Windows CI & DSE Diagnostics",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Read-only diagnostics for Secure Boot, VBS/HVCI, WDAC SiPolicy, CI Operational event IDs (3001/3002/3004/3076/3077), and legitimate signing chains.",
+    "category": "windows-kernel",
+    "tags": [
+      "dse",
+      "hvci",
+      "wdac"
+    ],
+    "skills": [
+      "windows-ci-diagnostics"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "windows-ioctl-auditor",
+    "name": "Windows IOCTL Security Auditor",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Audit KMDF/WDM IOCTLs for SDDL ACLs, METHOD_NEITHER Probe/SEH gaps, integer wraps, TOCTOU double-fetch, IRQL bugs, and uninitialized output leaks.",
+    "category": "windows-kernel",
+    "tags": [
+      "kmdf",
+      "wdm",
+      "ioctl"
+    ],
+    "skills": [
+      "windows-ioctl-auditor"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "mcp-server-builder",
+    "name": "MCP Server Builder",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Zero-bloat stdio/HTTP MCP server architecture with strict JSON schemas, clean stdout JSON-RPC hygiene, timeouts, and cancellation handling.",
+    "category": "software-engineering",
+    "tags": [
+      "mcp",
+      "json-rpc",
+      "stdio"
+    ],
+    "skills": [
+      "mcp-server-builder"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "mcp-security-auditor",
+    "name": "MCP Security Auditor",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Audit MCP servers for missing confirmation gates, path traversal, shell-injection risks, secret leaks, and oversized unbounded tool outputs.",
+    "category": "software-engineering",
+    "tags": [
+      "mcp",
+      "security",
+      "least-privilege"
+    ],
+    "skills": [
+      "mcp-security-auditor"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "mcp-schema-optimizer",
+    "name": "MCP Schema Token Optimizer",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Shrink MCP tool schemas and output payloads using strict pagination, field selection, compact JSON, and progressive disclosure.",
+    "category": "software-engineering",
+    "tags": [
+      "mcp",
+      "tokens",
+      "pagination"
+    ],
+    "skills": [
+      "mcp-schema-optimizer"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "multi-agent-sync",
+    "name": "Multi-Agent Config Synchronizer",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Safely inspect, back up, merge, and verify skills/MCP configs across Antigravity, OpenCode, Kimi Code, Claude Code, Codex, and Cursor.",
+    "category": "devops-cloud",
+    "tags": [
+      "agents",
+      "config",
+      "backup"
+    ],
+    "skills": [
+      "multi-agent-sync"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "token-budget-optimizer",
+    "name": "Token Budget Optimizer",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Cut unnecessary context/output tokens via targeted line reads, surgical diffs, zero preamble, and metadata-first skill loading.",
+    "category": "software-engineering",
+    "tags": [
+      "tokens",
+      "context",
+      "efficiency"
+    ],
+    "skills": [
+      "token-budget-optimizer"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "prompt-quality-gate",
+    "name": "Prompt Quality Gate",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Convert vague prompts into crisp, testable specs with clear constraints, explicit acceptance criteria, and zero filler prose.",
+    "category": "software-engineering",
+    "tags": [
+      "prompts",
+      "testing",
+      "clarity"
+    ],
+    "skills": [
+      "prompt-quality-gate"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "cpp20-safety-audit",
+    "name": "C++20/23 Safety & Perf Audit",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Catch UB, lifetime/dangling bugs, aliasing, integer overflow, lock contention, and heap churn; pair fixes with ASan/UBSan/TSan flags.",
+    "category": "software-engineering",
+    "tags": [
+      "cpp",
+      "raii",
+      "sanitizers"
+    ],
+    "skills": [
+      "cpp20-safety-audit"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "rust-tokio-auditor",
+    "name": "Rust & Tokio Async Auditor",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Verify unsafe invariants, eliminate blocking calls in async tasks, prevent locks-across-await deadlocks, and remove untrusted-input panics.",
+    "category": "software-engineering",
+    "tags": [
+      "rust",
+      "tokio",
+      "unsafe"
+    ],
+    "skills": [
+      "rust-tokio-auditor"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "go-concurrency-audit",
+    "name": "Go Concurrency & Perf Audit",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Fix goroutine leaks, missing context cancellations, unclosed bodies, slice aliasing, broad mutexes, and hot-loop allocations with -race checks.",
+    "category": "software-engineering",
+    "tags": [
+      "go",
+      "goroutines",
+      "race"
+    ],
+    "skills": [
+      "go-concurrency-audit"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "python-typing-perf",
+    "name": "Python Typing & Perf Engineer",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Harden Python code with strict type hints, safe asyncio I/O, explicit context managers, generator streaming, and cProfile/tracemalloc checkpoints.",
+    "category": "software-engineering",
+    "tags": [
+      "python",
+      "typing",
+      "profiling"
+    ],
+    "skills": [
+      "python-typing-perf"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "sql-query-tuner",
+    "name": "SQL Schema & Query Tuner",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Audit constraints, data types, N+1 loops, missing indexes, lock contention, and unbounded scans; supply concrete CREATE INDEX and EXPLAIN plans.",
+    "category": "software-engineering",
+    "tags": [
+      "sql",
+      "postgres",
+      "sqlite"
+    ],
+    "skills": [
+      "sql-query-tuner"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "unity-gc-tuner",
+    "name": "Unity C# GC & Frame Tuner",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Eliminate per-frame GC allocs (LINQ, boxing, strings, closures), switch to NonAlloc queries and object pooling, and verify via Profiler markers.",
+    "category": "game-development",
+    "tags": [
+      "unity",
+      "csharp",
+      "perf"
+    ],
+    "skills": [
+      "unity-gc-tuner"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "godot4-scene-craft",
+    "name": "Godot 4 GDScript Architecture",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Strongly typed GDScript, signal-up/call-down boundaries, resource-driven data, clean finite state machines, and safe node lifecycle handling.",
+    "category": "game-development",
+    "tags": [
+      "godot",
+      "gdscript",
+      "fsm"
+    ],
+    "skills": [
+      "godot4-scene-craft"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "shader-math-optimizer",
+    "name": "GLSL / HLSL Shader Optimizer",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Tight ALU/texture budgets, branchless hot paths, sRGB/linear accuracy, NaN/Inf guards, half/float precision discipline, and zero redundant taps.",
+    "category": "game-development",
+    "tags": [
+      "shader",
+      "glsl",
+      "hlsl"
+    ],
+    "skills": [
+      "shader-math-optimizer"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "blender-gltf-pipeline",
+    "name": "Blender to glTF Web Pipeline",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Normalize scale/axes, texel density, ORM PBR packing, Geometry Nodes realization, Draco/Meshopt + KTX2 compression, and bpy validation checks.",
+    "category": "3d-design",
+    "tags": [
+      "blender",
+      "gltf",
+      "pbr"
+    ],
+    "skills": [
+      "blender-gltf-pipeline"
+    ],
+    "kind": "native-plugin"
+  },
+  {
+    "id": "defect-first-reviewer",
+    "name": "Defect-First Code Reviewer",
+    "version": "1.0.0",
+    "author": "Papiniz",
+    "description": "Review diffs strictly for real bugs, security holes, regressions, bloat, and noisy comments; report exact file:line and smallest targeted fix.",
+    "category": "software-engineering",
+    "tags": [
+      "review",
+      "bugs",
+      "comments"
+    ],
+    "skills": [
+      "defect-first-reviewer"
+    ],
+    "kind": "native-plugin"
+  }
+]

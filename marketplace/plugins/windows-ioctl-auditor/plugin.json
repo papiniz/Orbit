@@ -1,0 +1,16 @@
+{
+  "name": "windows-ioctl-auditor",
+  "displayName": "Windows IOCTL Security Auditor",
+  "version": "1.0.0",
+  "description": "Audit KMDF/WDM IOCTLs for SDDL ACLs, METHOD_NEITHER Probe/SEH gaps, integer wraps, TOCTOU double-fetch, IRQL bugs, and uninitialized output leaks.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /windows-ioctl-auditor on the active file or directory",
+    "Audit this task strictly with Windows IOCTL Security Auditor standards",
+    "Produce a concise verification report using /windows-ioctl-auditor"
+  ]
+}

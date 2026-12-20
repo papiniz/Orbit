@@ -1,56 +1,6248 @@
 [
-  { "id": "orbit-core", "name": "ORBIT Core MCP Server", "description": "Local ORBIT control-plane MCP server exposing agent discovery, skill catalog, compatibility, context optimization, and health checks.", "category": "development", "repository": "local://orbit", "publisher": "ORBIT", "version": "1.0.0", "license": "MIT", "installMethod": "node", "transport": "stdio", "command": "node", "args": ["./adapters/mcp/server.mjs"], "dependencies": ["node"], "permissions": ["read-orbit-db", "read-agent-paths", "write-with-confirmation"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "gemini-cli", "cursor", "windsurf", "roo-code"], "verificationStatus": "verified" },
-  { "id": "filesystem", "name": "Filesystem MCP", "description": "Official MCP reference server for scoped local filesystem reads and writes.", "category": "filesystem", "repository": "https://github.com/modelcontextprotocol/servers", "publisher": "Model Context Protocol", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "."], "dependencies": ["node", "npm"], "permissions": ["filesystem-scoped"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "gemini-cli", "cursor", "windsurf", "roo-code"], "verificationStatus": "reviewed" },
-  { "id": "git", "name": "Git MCP", "description": "Official MCP server to inspect, search, diff, and manage Git repositories.", "category": "git", "repository": "https://github.com/modelcontextprotocol/servers", "publisher": "Model Context Protocol", "version": "latest", "license": "MIT", "installMethod": "uvx", "transport": "stdio", "command": "uvx", "args": ["mcp-server-git"], "dependencies": ["python", "uv", "git"], "permissions": ["filesystem-read", "git-read-write"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "gemini-cli", "cursor", "windsurf", "roo-code"], "verificationStatus": "reviewed" },
-  { "id": "fetch", "name": "Fetch MCP", "description": "Official MCP server for fetching web content and converting HTML to Markdown for LLM context.", "category": "research", "repository": "https://github.com/modelcontextprotocol/servers", "publisher": "Model Context Protocol", "version": "latest", "license": "MIT", "installMethod": "uvx", "transport": "stdio", "command": "uvx", "args": ["mcp-server-fetch"], "dependencies": ["python", "uv"], "permissions": ["network-http"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "gemini-cli", "cursor", "windsurf", "roo-code"], "verificationStatus": "reviewed" },
-  { "id": "memory", "name": "Memory Knowledge Graph MCP", "description": "Official persistent knowledge-graph memory server across agent sessions.", "category": "ai-ml", "repository": "https://github.com/modelcontextprotocol/servers", "publisher": "Model Context Protocol", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@modelcontextprotocol/server-memory"], "dependencies": ["node", "npm"], "permissions": ["filesystem-local-state"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "gemini-cli", "cursor", "windsurf", "roo-code"], "verificationStatus": "reviewed" },
-  { "id": "sequential-thinking", "name": "Sequential Thinking MCP", "description": "Structured step-by-step reasoning and hypothesis revision tool.", "category": "ai-ml", "repository": "https://github.com/modelcontextprotocol/servers", "publisher": "Model Context Protocol", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"], "dependencies": ["node", "npm"], "permissions": ["none"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "gemini-cli", "cursor", "windsurf", "roo-code"], "verificationStatus": "reviewed" },
-  { "id": "github", "name": "GitHub MCP Server", "description": "Official GitHub MCP server for repos, issues, pull requests, actions, and code search.", "category": "git", "repository": "https://github.com/github/github-mcp-server", "publisher": "GitHub", "version": "latest", "license": "MIT", "installMethod": "docker", "transport": "stdio", "command": "docker", "args": ["run", "-i", "--rm", "-e", "GITHUB_PERSONAL_ACCESS_TOKEN", "ghcr.io/github/github-mcp-server"], "envKeys": ["GITHUB_PERSONAL_ACCESS_TOKEN"], "dependencies": ["docker"], "permissions": ["network-github", "token-secret"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "gemini-cli", "cursor", "windsurf"], "verificationStatus": "reviewed" },
-  { "id": "context7", "name": "Context7 Docs MCP", "description": "Up-to-date library and framework documentation retrieval directly inside agent context.", "category": "documentation", "repository": "https://github.com/upstash/context7", "publisher": "Upstash", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@upstash/context7-mcp"], "dependencies": ["node", "npm"], "permissions": ["network-http"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "gemini-cli", "cursor", "windsurf", "roo-code"], "verificationStatus": "reviewed" },
-  { "id": "playwright", "name": "Playwright Browser MCP", "description": "Microsoft Playwright MCP server for accessibility-tree browser automation, UI testing, and screenshot QA.", "category": "web-browser", "repository": "https://github.com/microsoft/playwright-mcp", "publisher": "Microsoft", "version": "latest", "license": "Apache-2.0", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@playwright/mcp@latest"], "dependencies": ["node", "npm"], "permissions": ["browser-control", "network-http"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "gemini-cli", "cursor", "windsurf", "roo-code"], "verificationStatus": "reviewed" },
-  { "id": "chrome-devtools", "name": "Chrome DevTools MCP", "description": "Inspect DOM, network, console logs, and Core Web Vitals performance via Chrome DevTools.", "category": "web-browser", "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp", "publisher": "Google Chrome Team", "version": "latest", "license": "Apache-2.0", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "chrome-devtools-mcp@latest"], "dependencies": ["node", "npm"], "permissions": ["browser-control"], "compatibleAgents": ["antigravity", "opencode", "claude", "gemini-cli", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "postgres", "name": "PostgreSQL MCP (Community)", "description": "Read-only schema inspection and SQL querying against PostgreSQL databases.", "category": "database", "repository": "https://github.com/modelcontextprotocol/servers-archived", "publisher": "Community", "version": "archived-ref", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@modelcontextprotocol/server-postgres"], "dependencies": ["node", "npm"], "permissions": ["database-connect"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "sqlite", "name": "SQLite MCP", "description": "Local SQLite database inspection, query execution, and schema documentation.", "category": "database", "repository": "https://github.com/modelcontextprotocol/servers-archived", "publisher": "Community", "version": "latest", "license": "MIT", "installMethod": "uvx", "transport": "stdio", "command": "uvx", "args": ["mcp-server-sqlite", "--db-path", "./data.db"], "dependencies": ["python", "uv"], "permissions": ["filesystem-db"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "supabase", "name": "Supabase MCP", "description": "Official Supabase MCP server for Postgres schema, migrations, Edge Functions, and project management.", "category": "database", "repository": "https://github.com/supabase-community/supabase-mcp", "publisher": "Supabase", "version": "latest", "license": "Apache-2.0", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@supabase/mcp-server-supabase@latest"], "envKeys": ["SUPABASE_ACCESS_TOKEN"], "dependencies": ["node", "npm"], "permissions": ["network-supabase", "token-secret"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor", "windsurf"], "verificationStatus": "reviewed" },
-  { "id": "brave-search", "name": "Brave Search MCP", "description": "Web and local search using the Brave Search API.", "category": "research", "repository": "https://github.com/brave/brave-search-mcp-server", "publisher": "Brave", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@brave/brave-search-mcp-server"], "envKeys": ["BRAVE_API_KEY"], "dependencies": ["node", "npm"], "permissions": ["network-http", "token-secret"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "firecrawl", "name": "Firecrawl MCP", "description": "Web crawling, scraping, and structured Markdown extraction for deep research.", "category": "research", "repository": "https://github.com/mendableai/firecrawl-mcp-server", "publisher": "Firecrawl", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "firecrawl-mcp"], "envKeys": ["FIRECRAWL_API_KEY"], "dependencies": ["node", "npm"], "permissions": ["network-http", "token-secret"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "exa", "name": "Exa Search MCP", "description": "Semantic web search and research retrieval powered by Exa.", "category": "research", "repository": "https://github.com/exa-labs/exa-mcp-server", "publisher": "Exa Labs", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "exa-mcp-server"], "envKeys": ["EXA_API_KEY"], "dependencies": ["node", "npm"], "permissions": ["network-http", "token-secret"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "figma", "name": "Figma Remote MCP", "description": "Inspect Figma files, design tokens, variables, and component layouts.", "category": "design", "repository": "https://github.com/figma/dev-mode-mcp-server-guide", "publisher": "Figma", "version": "remote", "license": "Proprietary", "installMethod": "remote-http", "transport": "http", "url": "https://mcp.figma.com/mcp", "dependencies": [], "permissions": ["network-http", "oauth"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor", "windsurf"], "verificationStatus": "reviewed" },
-  { "id": "linear", "name": "Linear MCP", "description": "Issue tracking, sprint planning, and roadmap workflows via Linear.", "category": "project-management", "repository": "https://linear.app/docs/mcp", "publisher": "Linear", "version": "remote", "license": "Proprietary", "installMethod": "remote-http", "transport": "http", "url": "https://mcp.linear.app/mcp", "dependencies": [], "permissions": ["network-http", "oauth"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "notion", "name": "Notion MCP", "description": "Search, read, and update Notion pages and databases.", "category": "productivity", "repository": "https://github.com/makenotion/notion-mcp-server", "publisher": "Notion", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@notionhq/notion-mcp-server"], "envKeys": ["NOTION_TOKEN"], "dependencies": ["node", "npm"], "permissions": ["network-http", "token-secret"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "cloudflare-docs", "name": "Cloudflare Docs MCP", "description": "Search Cloudflare Workers, Pages, R2, and platform documentation.", "category": "cloud", "repository": "https://github.com/cloudflare/mcp-server-cloudflare", "publisher": "Cloudflare", "version": "remote", "license": "Apache-2.0", "installMethod": "remote-http", "transport": "http", "url": "https://docs.mcp.cloudflare.com/mcp", "dependencies": [], "permissions": ["network-http"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor", "windsurf"], "verificationStatus": "reviewed" },
-  { "id": "aws-docs", "name": "AWS Documentation MCP", "description": "Search and read official AWS documentation and architecture guidance.", "category": "cloud", "repository": "https://github.com/awslabs/mcp", "publisher": "AWS Labs", "version": "latest", "license": "Apache-2.0", "installMethod": "uvx", "transport": "stdio", "command": "uvx", "args": ["awslabs.aws-documentation-mcp-server@latest"], "dependencies": ["python", "uv"], "permissions": ["network-http"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "terraform", "name": "HashiCorp Terraform MCP", "description": "Query Terraform Registry providers, modules, and documentation.", "category": "devops", "repository": "https://github.com/hashicorp/terraform-mcp-server", "publisher": "HashiCorp", "version": "latest", "license": "MPL-2.0", "installMethod": "docker", "transport": "stdio", "command": "docker", "args": ["run", "-i", "--rm", "hashicorp/terraform-mcp-server"], "dependencies": ["docker"], "permissions": ["network-http"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "sentry", "name": "Sentry MCP", "description": "Inspect production errors, stack traces, and performance issues in Sentry.", "category": "monitoring", "repository": "https://github.com/getsentry/sentry-mcp", "publisher": "Sentry", "version": "latest", "license": "Apache-2.0", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@sentry/mcp-server"], "envKeys": ["SENTRY_ACCESS_TOKEN"], "dependencies": ["node", "npm"], "permissions": ["network-http", "token-secret"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "grafana", "name": "Grafana MCP", "description": "Query dashboards, Prometheus/Loki datasources, and incidents in Grafana.", "category": "monitoring", "repository": "https://github.com/grafana/mcp-grafana", "publisher": "Grafana Labs", "version": "latest", "license": "Apache-2.0", "installMethod": "docker", "transport": "stdio", "command": "docker", "args": ["run", "--rm", "-i", "-e", "GRAFANA_URL", "-e", "GRAFANA_API_KEY", "mcp/grafana", "-t", "stdio"], "envKeys": ["GRAFANA_URL", "GRAFANA_API_KEY"], "dependencies": ["docker"], "permissions": ["network-http", "token-secret"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "stripe", "name": "Stripe MCP", "description": "Interact with Stripe APIs for customers, products, invoices, and documentation.", "category": "automation", "repository": "https://github.com/stripe/agent-toolkit", "publisher": "Stripe", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@stripe/mcp", "--tools=all"], "envKeys": ["STRIPE_SECRET_KEY"], "dependencies": ["node", "npm"], "permissions": ["network-stripe", "token-secret"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "vercel", "name": "Vercel MCP", "description": "Manage deployments, projects, build logs, and docs on Vercel.", "category": "cloud", "repository": "https://vercel.com/docs/mcp/vercel-mcp", "publisher": "Vercel", "version": "remote", "license": "Proprietary", "installMethod": "remote-http", "transport": "http", "url": "https://mcp.vercel.com", "dependencies": [], "permissions": ["network-http", "oauth"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "blender-mcp", "name": "Blender MCP", "description": "Connect AI agents to Blender 3D for scene inspection, object creation, materials, and script execution.", "category": "engineering", "repository": "https://github.com/ahujasid/blender-mcp", "publisher": "ahujasid", "version": "latest", "license": "MIT", "installMethod": "uvx", "transport": "stdio", "command": "uvx", "args": ["blender-mcp"], "dependencies": ["python", "uv"], "permissions": ["local-socket", "blender-addon"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "unity-mcp", "name": "Unity MCP (CoplayDev)", "description": "Bridge AI agents to Unity Editor scenes, scripts, assets, and play-mode controls.", "category": "development", "repository": "https://github.com/CoplayDev/unity-mcp", "publisher": "CoplayDev", "version": "latest", "license": "MIT", "installMethod": "uvx", "transport": "stdio", "command": "uvx", "args": ["--from", "mcpforunityserver", "mcp-for-unity"], "dependencies": ["python", "uv"], "permissions": ["local-socket", "unity-package"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "godot-mcp", "name": "Godot MCP", "description": "Launch Godot editor, inspect scene trees, run projects, and capture debug output.", "category": "development", "repository": "https://github.com/Coding-Solo/godot-mcp", "publisher": "Coding-Solo", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "node", "args": ["godot-mcp/build/index.js"], "dependencies": ["node"], "permissions": ["process-exec", "filesystem-project"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "unreal-mcp", "name": "Unreal Engine MCP", "description": "Control Unreal Engine editor actors, blueprints, and viewport via MCP bridge plugin.", "category": "development", "repository": "https://github.com/chongdashu/unreal-mcp", "publisher": "chongdashu", "version": "latest", "license": "MIT", "installMethod": "manual-plugin", "transport": "stdio", "command": "uv", "args": ["run", "unreal_mcp_server.py"], "dependencies": ["python", "uv"], "permissions": ["local-socket", "unreal-plugin"], "compatibleAgents": ["antigravity", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "codebase-memory-mcp", "name": "Codebase Memory MCP", "description": "Indexed structural codebase graph and memory server for reduced token reads.", "category": "development", "repository": "https://github.com/DeusData/codebase-memory-mcp", "publisher": "DeusData", "version": "latest", "license": "MIT", "installMethod": "manual-binary", "transport": "stdio", "command": "codebase-memory-mcp", "args": [], "dependencies": [], "permissions": ["filesystem-read"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "cursor"], "verificationStatus": "cataloged" },
-  { "id": "rea-mcp", "name": "REA Reverse Engineering MCP", "description": "Static/dynamic binary, Electron, JS, Android, and .NET reverse engineering MCP server (present in workspace rea-main/).", "category": "engineering", "repository": "https://github.com/morluto/rea", "publisher": "morluto", "version": "7.1.0", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "rea-agents@latest", "mcp"], "dependencies": ["node", "npm"], "permissions": ["filesystem-read", "process-analysis"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "gemini-cli", "cursor", "windsurf"], "verificationStatus": "reviewed" },
-  { "id": "redis", "name": "Redis MCP", "description": "Inspect keys, caches, streams, and vector sets in Redis.", "category": "database", "repository": "https://github.com/redis/mcp-redis", "publisher": "Redis", "version": "latest", "license": "MIT", "installMethod": "uvx", "transport": "stdio", "command": "uvx", "args": ["--from", "redis-mcp-server@latest", "redis-mcp-server"], "dependencies": ["python", "uv"], "permissions": ["database-connect"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "mongodb", "name": "MongoDB MCP", "description": "Official MongoDB MCP server for collections, schemas, and Atlas operations.", "category": "database", "repository": "https://github.com/mongodb-js/mongodb-mcp-server", "publisher": "MongoDB", "version": "latest", "license": "Apache-2.0", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "mongodb-mcp-server"], "envKeys": ["MDB_MCP_CONNECTION_STRING"], "dependencies": ["node", "npm"], "permissions": ["database-connect", "token-secret"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "duckdb", "name": "DuckDB / MotherDuck MCP", "description": "Analytical SQL queries over local Parquet, CSV, and DuckDB datasets.", "category": "data-analytics", "repository": "https://github.com/motherduckdb/mcp-server-motherduck", "publisher": "MotherDuck", "version": "latest", "license": "MIT", "installMethod": "uvx", "transport": "stdio", "command": "uvx", "args": ["mcp-server-motherduck", "--db-path", ":memory:"], "dependencies": ["python", "uv"], "permissions": ["filesystem-read"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "kubernetes", "name": "Kubernetes MCP", "description": "Inspect pods, logs, deployments, and manifests across Kubernetes clusters.", "category": "devops", "repository": "https://github.com/manusa/kubernetes-mcp-server", "publisher": "manusa", "version": "latest", "license": "Apache-2.0", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "kubernetes-mcp-server@latest"], "dependencies": ["node", "npm"], "permissions": ["kubeconfig-access"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "docker-hub", "name": "Docker MCP", "description": "Interact with Docker Hub registries, images, and container workflows.", "category": "devops", "repository": "https://github.com/docker/hub-mcp", "publisher": "Docker", "version": "latest", "license": "Apache-2.0", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@docker/hub-mcp"], "dependencies": ["node", "npm"], "permissions": ["network-http"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "atlassian", "name": "Atlassian Jira/Confluence MCP", "description": "Remote MCP server for Jira issues and Confluence documentation.", "category": "project-management", "repository": "https://github.com/atlassian/atlassian-mcp-server", "publisher": "Atlassian", "version": "remote", "license": "Proprietary", "installMethod": "remote-http", "transport": "http", "url": "https://mcp.atlassian.com/v1/sse", "dependencies": [], "permissions": ["network-http", "oauth"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "slack", "name": "Slack MCP", "description": "Read channels, summarize threads, and post approved updates to Slack.", "category": "productivity", "repository": "https://github.com/korotovsky/slack-mcp-server", "publisher": "Community", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "slack-mcp-server"], "envKeys": ["SLACK_MCP_XOXB_TOKEN"], "dependencies": ["node", "npm"], "permissions": ["network-http", "token-secret"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "desktop-commander", "name": "Desktop Commander MCP", "description": "Local file editing and controlled terminal session management.", "category": "automation", "repository": "https://github.com/wonderwhy-er/DesktopCommanderMCP", "publisher": "wonderwhy-er", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@wonderwhy-er/desktop-commander"], "dependencies": ["node", "npm"], "permissions": ["filesystem-full", "shell-exec"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "repomix", "name": "Repomix MCP", "description": "Pack repositories into AI-friendly structured context snapshots with token counts.", "category": "documentation", "repository": "https://github.com/yamadashy/repomix", "publisher": "yamadashy", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "repomix", "--mcp"], "dependencies": ["node", "npm"], "permissions": ["filesystem-read"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "semgrep", "name": "Semgrep Security MCP", "description": "Run static security analysis (SAST) rules against code directly through MCP.", "category": "engineering", "repository": "https://github.com/semgrep/mcp", "publisher": "Semgrep", "version": "latest", "license": "MIT", "installMethod": "uvx", "transport": "stdio", "command": "uvx", "args": ["semgrep-mcp"], "dependencies": ["python", "uv"], "permissions": ["filesystem-read"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "time", "name": "Time MCP", "description": "Official timezone conversion and current-time reference MCP server.", "category": "productivity", "repository": "https://github.com/modelcontextprotocol/servers", "publisher": "Model Context Protocol", "version": "latest", "license": "MIT", "installMethod": "uvx", "transport": "stdio", "command": "uvx", "args": ["mcp-server-time"], "dependencies": ["python", "uv"], "permissions": ["none"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "gemini-cli", "cursor", "windsurf"], "verificationStatus": "reviewed" },
-  { "id": "huggingface", "name": "Hugging Face MCP", "description": "Search models, datasets, Spaces, and papers on Hugging Face Hub.", "category": "ai-ml", "repository": "https://huggingface.co/mcp", "publisher": "Hugging Face", "version": "remote", "license": "Apache-2.0", "installMethod": "remote-http", "transport": "http", "url": "https://huggingface.co/mcp", "dependencies": [], "permissions": ["network-http"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "shadcn-mcp", "name": "shadcn/ui MCP", "description": "Browse, inspect, and install shadcn/ui React components and registry metadata.", "category": "design", "repository": "https://github.com/shadcn-ui/ui", "publisher": "shadcn", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "shadcn@latest", "mcp"], "dependencies": ["node", "npm"], "permissions": ["filesystem-project", "network-http"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "cursor", "windsurf"], "verificationStatus": "reviewed" },
-  { "id": "n8n-mcp", "name": "n8n Workflow MCP", "description": "Inspect n8n automation nodes, docs, and workflow schemas.", "category": "automation", "repository": "https://github.com/czlonkowski/n8n-mcp", "publisher": "czlonkowski", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "n8n-mcp"], "dependencies": ["node", "npm"], "permissions": ["network-http"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "prometheus", "name": "Prometheus MCP", "description": "Query PromQL metrics, targets, and alerting rules.", "category": "monitoring", "repository": "https://github.com/pab1it0/prometheus-mcp-server", "publisher": "pab1it0", "version": "latest", "license": "MIT", "installMethod": "uvx", "transport": "stdio", "command": "uvx", "args": ["prometheus-mcp-server"], "envKeys": ["PROMETHEUS_URL"], "dependencies": ["python", "uv"], "permissions": ["network-http"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "postman", "name": "Postman MCP", "description": "Interact with Postman collections, API specs, and workspaces.", "category": "development", "repository": "https://github.com/postmanlabs/postman-mcp-server", "publisher": "Postman", "version": "latest", "license": "Apache-2.0", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@postman/postman-mcp-server"], "envKeys": ["POSTMAN_API_KEY"], "dependencies": ["node", "npm"], "permissions": ["network-http", "token-secret"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "azure-mcp", "name": "Azure MCP", "description": "Microsoft Azure resource inspection, CLI guidance, and documentation MCP server.", "category": "cloud", "repository": "https://github.com/Azure/azure-mcp", "publisher": "Microsoft", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@azure/mcp@latest", "server", "start"], "dependencies": ["node", "npm"], "permissions": ["cloud-auth"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "gcp-gcloud", "name": "Google Cloud MCP", "description": "Official Google Cloud CLI and resource operations MCP server.", "category": "cloud", "repository": "https://github.com/googleapis/gcloud-mcp", "publisher": "Google", "version": "latest", "license": "Apache-2.0", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@google-cloud/gcloud-mcp"], "dependencies": ["node", "npm"], "permissions": ["cloud-auth"], "compatibleAgents": ["antigravity", "gemini-cli", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "kicad-mcp", "name": "KiCad PCB MCP", "description": "Experimental bridge for inspecting KiCad schematics, BOMs, and PCB design checks.", "category": "engineering", "repository": "https://github.com/mixelpixx/KiCAD-MCP-Server", "publisher": "Community", "version": "latest", "license": "MIT", "installMethod": "manual-python", "transport": "stdio", "command": "python", "args": ["kicad_mcp_server.py"], "dependencies": ["python"], "permissions": ["filesystem-project"], "compatibleAgents": ["antigravity", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "deepwiki", "name": "DeepWiki MCP", "description": "Read structured architecture wikis and Q&A over public GitHub repositories.", "category": "documentation", "repository": "https://mcp.deepwiki.com/mcp", "publisher": "Devin / Cognition", "version": "remote", "license": "Proprietary", "installMethod": "remote-http", "transport": "http", "url": "https://mcp.deepwiki.com/mcp", "dependencies": [], "permissions": ["network-http"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "reviewed" },
-  { "id": "arxiv", "name": "arXiv Research MCP", "description": "Search, download, and read scientific preprints from arXiv.", "category": "research", "repository": "https://github.com/blazickjp/arxiv-mcp-server", "publisher": "blazickjp", "version": "latest", "license": "MIT", "installMethod": "uvx", "transport": "stdio", "command": "uvx", "args": ["arxiv-mcp-server"], "dependencies": ["python", "uv"], "permissions": ["network-http"], "compatibleAgents": ["antigravity", "opencode", "kimi", "claude", "cursor"], "verificationStatus": "experimental" },
-  { "id": "storybook", "name": "Storybook MCP", "description": "Inspect UI component stories, props, and visual documentation in Storybook projects.", "category": "design", "repository": "https://github.com/storybookjs/mcp", "publisher": "Storybook", "version": "latest", "license": "MIT", "installMethod": "npx", "transport": "stdio", "command": "npx", "args": ["-y", "@storybook/mcp"], "dependencies": ["node", "npm"], "permissions": ["local-http"], "compatibleAgents": ["antigravity", "opencode", "claude", "cursor"], "verificationStatus": "experimental" }
+  {
+    "id": "orbit-core",
+    "name": "ORBIT Core MCP Server",
+    "description": "Local ORBIT control-plane MCP server exposing agent discovery, skill catalog, compatibility, context optimization, and health checks.",
+    "category": "development",
+    "repository": "local://orbit",
+    "publisher": "ORBIT",
+    "version": "1.0.0",
+    "license": "MIT",
+    "installMethod": "node",
+    "transport": "stdio",
+    "command": "node",
+    "args": [
+      "./adapters/mcp/server.mjs"
+    ],
+    "dependencies": [
+      "node"
+    ],
+    "permissions": [
+      "read-orbit-db",
+      "read-agent-paths",
+      "write-with-confirmation"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "filesystem",
+    "name": "Filesystem MCP",
+    "description": "Official MCP reference server for scoped local filesystem reads and writes.",
+    "category": "filesystem",
+    "repository": "https://github.com/modelcontextprotocol/servers",
+    "publisher": "Model Context Protocol",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-filesystem",
+      "."
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "filesystem-scoped"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "git",
+    "name": "Git MCP",
+    "description": "Official MCP server to inspect, search, diff, and manage Git repositories.",
+    "category": "git",
+    "repository": "https://github.com/modelcontextprotocol/servers",
+    "publisher": "Model Context Protocol",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "uvx",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "mcp-server-git"
+    ],
+    "dependencies": [
+      "python",
+      "uv",
+      "git"
+    ],
+    "permissions": [
+      "filesystem-read",
+      "git-read-write"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "fetch",
+    "name": "Fetch MCP",
+    "description": "Official MCP server for fetching web content and converting HTML to Markdown for LLM context.",
+    "category": "research",
+    "repository": "https://github.com/modelcontextprotocol/servers",
+    "publisher": "Model Context Protocol",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "uvx",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "mcp-server-fetch"
+    ],
+    "dependencies": [
+      "python",
+      "uv"
+    ],
+    "permissions": [
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "memory",
+    "name": "Memory Knowledge Graph MCP",
+    "description": "Official persistent knowledge-graph memory server across agent sessions.",
+    "category": "ai-ml",
+    "repository": "https://github.com/modelcontextprotocol/servers",
+    "publisher": "Model Context Protocol",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-memory"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "filesystem-local-state"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "sequential-thinking",
+    "name": "Sequential Thinking MCP",
+    "description": "Structured step-by-step reasoning and hypothesis revision tool.",
+    "category": "ai-ml",
+    "repository": "https://github.com/modelcontextprotocol/servers",
+    "publisher": "Model Context Protocol",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-sequential-thinking"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "none"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "github",
+    "name": "GitHub MCP Server",
+    "description": "Official GitHub MCP server for repos, issues, pull requests, actions, and code search.",
+    "category": "git",
+    "repository": "https://github.com/github/github-mcp-server",
+    "publisher": "GitHub",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "docker",
+    "transport": "stdio",
+    "command": "docker",
+    "args": [
+      "run",
+      "-i",
+      "--rm",
+      "-e",
+      "GITHUB_PERSONAL_ACCESS_TOKEN",
+      "ghcr.io/github/github-mcp-server"
+    ],
+    "envKeys": [
+      "GITHUB_PERSONAL_ACCESS_TOKEN"
+    ],
+    "dependencies": [
+      "docker"
+    ],
+    "permissions": [
+      "network-github",
+      "token-secret"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "context7",
+    "name": "Context7 Docs MCP",
+    "description": "Up-to-date library and framework documentation retrieval directly inside agent context.",
+    "category": "documentation",
+    "repository": "https://github.com/upstash/context7",
+    "publisher": "Upstash",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@upstash/context7-mcp"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "playwright",
+    "name": "Playwright Browser MCP",
+    "description": "Microsoft Playwright MCP server for accessibility-tree browser automation, UI testing, and screenshot QA.",
+    "category": "web-browser",
+    "repository": "https://github.com/microsoft/playwright-mcp",
+    "publisher": "Microsoft",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@playwright/mcp@latest"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "browser-control",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "chrome-devtools",
+    "name": "Chrome DevTools MCP",
+    "description": "Inspect DOM, network, console logs, and Core Web Vitals performance via Chrome DevTools.",
+    "category": "web-browser",
+    "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "publisher": "Google Chrome Team",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "chrome-devtools-mcp@latest"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "browser-control"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "gemini-cli",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "postgres",
+    "name": "PostgreSQL MCP (Community)",
+    "description": "Read-only schema inspection and SQL querying against PostgreSQL databases.",
+    "category": "database",
+    "repository": "https://github.com/modelcontextprotocol/servers-archived",
+    "publisher": "Community",
+    "version": "archived-ref",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-postgres"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "database-connect"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "sqlite",
+    "name": "SQLite MCP",
+    "description": "Local SQLite database inspection, query execution, and schema documentation.",
+    "category": "database",
+    "repository": "https://github.com/modelcontextprotocol/servers-archived",
+    "publisher": "Community",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "uvx",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "mcp-server-sqlite",
+      "--db-path",
+      "./data.db"
+    ],
+    "dependencies": [
+      "python",
+      "uv"
+    ],
+    "permissions": [
+      "filesystem-db"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "supabase",
+    "name": "Supabase MCP",
+    "description": "Official Supabase MCP server for Postgres schema, migrations, Edge Functions, and project management.",
+    "category": "database",
+    "repository": "https://github.com/supabase-community/supabase-mcp",
+    "publisher": "Supabase",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@supabase/mcp-server-supabase@latest"
+    ],
+    "envKeys": [
+      "SUPABASE_ACCESS_TOKEN"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "network-supabase",
+      "token-secret"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor",
+      "windsurf"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "brave-search",
+    "name": "Brave Search MCP",
+    "description": "Web and local search using the Brave Search API.",
+    "category": "research",
+    "repository": "https://github.com/brave/brave-search-mcp-server",
+    "publisher": "Brave",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@brave/brave-search-mcp-server"
+    ],
+    "envKeys": [
+      "BRAVE_API_KEY"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "network-http",
+      "token-secret"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "firecrawl",
+    "name": "Firecrawl MCP",
+    "description": "Web crawling, scraping, and structured Markdown extraction for deep research.",
+    "category": "research",
+    "repository": "https://github.com/mendableai/firecrawl-mcp-server",
+    "publisher": "Firecrawl",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "firecrawl-mcp"
+    ],
+    "envKeys": [
+      "FIRECRAWL_API_KEY"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "network-http",
+      "token-secret"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "exa",
+    "name": "Exa Search MCP",
+    "description": "Semantic web search and research retrieval powered by Exa.",
+    "category": "research",
+    "repository": "https://github.com/exa-labs/exa-mcp-server",
+    "publisher": "Exa Labs",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "exa-mcp-server"
+    ],
+    "envKeys": [
+      "EXA_API_KEY"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "network-http",
+      "token-secret"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "figma",
+    "name": "Figma Remote MCP",
+    "description": "Inspect Figma files, design tokens, variables, and component layouts.",
+    "category": "design",
+    "repository": "https://github.com/figma/dev-mode-mcp-server-guide",
+    "publisher": "Figma",
+    "version": "remote",
+    "license": "Proprietary",
+    "installMethod": "remote-http",
+    "transport": "http",
+    "url": "https://mcp.figma.com/mcp",
+    "dependencies": [],
+    "permissions": [
+      "network-http",
+      "oauth"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor",
+      "windsurf"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "linear",
+    "name": "Linear MCP",
+    "description": "Issue tracking, sprint planning, and roadmap workflows via Linear.",
+    "category": "project-management",
+    "repository": "https://linear.app/docs/mcp",
+    "publisher": "Linear",
+    "version": "remote",
+    "license": "Proprietary",
+    "installMethod": "remote-http",
+    "transport": "http",
+    "url": "https://mcp.linear.app/mcp",
+    "dependencies": [],
+    "permissions": [
+      "network-http",
+      "oauth"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "notion",
+    "name": "Notion MCP",
+    "description": "Search, read, and update Notion pages and databases.",
+    "category": "productivity",
+    "repository": "https://github.com/makenotion/notion-mcp-server",
+    "publisher": "Notion",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@notionhq/notion-mcp-server"
+    ],
+    "envKeys": [
+      "NOTION_TOKEN"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "network-http",
+      "token-secret"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "cloudflare-docs",
+    "name": "Cloudflare Docs MCP",
+    "description": "Search Cloudflare Workers, Pages, R2, and platform documentation.",
+    "category": "cloud",
+    "repository": "https://github.com/cloudflare/mcp-server-cloudflare",
+    "publisher": "Cloudflare",
+    "version": "remote",
+    "license": "Apache-2.0",
+    "installMethod": "remote-http",
+    "transport": "http",
+    "url": "https://docs.mcp.cloudflare.com/mcp",
+    "dependencies": [],
+    "permissions": [
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor",
+      "windsurf"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aws-docs",
+    "name": "AWS Documentation MCP",
+    "description": "Search and read official AWS documentation and architecture guidance.",
+    "category": "cloud",
+    "repository": "https://github.com/awslabs/mcp",
+    "publisher": "AWS Labs",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "uvx",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "awslabs.aws-documentation-mcp-server@latest"
+    ],
+    "dependencies": [
+      "python",
+      "uv"
+    ],
+    "permissions": [
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "terraform",
+    "name": "HashiCorp Terraform MCP",
+    "description": "Query Terraform Registry providers, modules, and documentation.",
+    "category": "devops",
+    "repository": "https://github.com/hashicorp/terraform-mcp-server",
+    "publisher": "HashiCorp",
+    "version": "latest",
+    "license": "MPL-2.0",
+    "installMethod": "docker",
+    "transport": "stdio",
+    "command": "docker",
+    "args": [
+      "run",
+      "-i",
+      "--rm",
+      "hashicorp/terraform-mcp-server"
+    ],
+    "dependencies": [
+      "docker"
+    ],
+    "permissions": [
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "sentry",
+    "name": "Sentry MCP",
+    "description": "Inspect production errors, stack traces, and performance issues in Sentry.",
+    "category": "monitoring",
+    "repository": "https://github.com/getsentry/sentry-mcp",
+    "publisher": "Sentry",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@sentry/mcp-server"
+    ],
+    "envKeys": [
+      "SENTRY_ACCESS_TOKEN"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "network-http",
+      "token-secret"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana MCP",
+    "description": "Query dashboards, Prometheus/Loki datasources, and incidents in Grafana.",
+    "category": "monitoring",
+    "repository": "https://github.com/grafana/mcp-grafana",
+    "publisher": "Grafana Labs",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "docker",
+    "transport": "stdio",
+    "command": "docker",
+    "args": [
+      "run",
+      "--rm",
+      "-i",
+      "-e",
+      "GRAFANA_URL",
+      "-e",
+      "GRAFANA_API_KEY",
+      "mcp/grafana",
+      "-t",
+      "stdio"
+    ],
+    "envKeys": [
+      "GRAFANA_URL",
+      "GRAFANA_API_KEY"
+    ],
+    "dependencies": [
+      "docker"
+    ],
+    "permissions": [
+      "network-http",
+      "token-secret"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe MCP",
+    "description": "Interact with Stripe APIs for customers, products, invoices, and documentation.",
+    "category": "automation",
+    "repository": "https://github.com/stripe/agent-toolkit",
+    "publisher": "Stripe",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@stripe/mcp",
+      "--tools=all"
+    ],
+    "envKeys": [
+      "STRIPE_SECRET_KEY"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "network-stripe",
+      "token-secret"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel MCP",
+    "description": "Manage deployments, projects, build logs, and docs on Vercel.",
+    "category": "cloud",
+    "repository": "https://vercel.com/docs/mcp/vercel-mcp",
+    "publisher": "Vercel",
+    "version": "remote",
+    "license": "Proprietary",
+    "installMethod": "remote-http",
+    "transport": "http",
+    "url": "https://mcp.vercel.com",
+    "dependencies": [],
+    "permissions": [
+      "network-http",
+      "oauth"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "blender-mcp",
+    "name": "Blender MCP",
+    "description": "Connect AI agents to Blender 3D for scene inspection, object creation, materials, and script execution.",
+    "category": "engineering",
+    "repository": "https://github.com/ahujasid/blender-mcp",
+    "publisher": "ahujasid",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "uvx",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "blender-mcp"
+    ],
+    "dependencies": [
+      "python",
+      "uv"
+    ],
+    "permissions": [
+      "local-socket",
+      "blender-addon"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "unity-mcp",
+    "name": "Unity MCP (CoplayDev)",
+    "description": "Bridge AI agents to Unity Editor scenes, scripts, assets, and play-mode controls.",
+    "category": "development",
+    "repository": "https://github.com/CoplayDev/unity-mcp",
+    "publisher": "CoplayDev",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "uvx",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "mcpforunityserver",
+      "mcp-for-unity"
+    ],
+    "dependencies": [
+      "python",
+      "uv"
+    ],
+    "permissions": [
+      "local-socket",
+      "unity-package"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "godot-mcp",
+    "name": "Godot MCP",
+    "description": "Launch Godot editor, inspect scene trees, run projects, and capture debug output.",
+    "category": "development",
+    "repository": "https://github.com/Coding-Solo/godot-mcp",
+    "publisher": "Coding-Solo",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "node",
+    "args": [
+      "godot-mcp/build/index.js"
+    ],
+    "dependencies": [
+      "node"
+    ],
+    "permissions": [
+      "process-exec",
+      "filesystem-project"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "unreal-mcp",
+    "name": "Unreal Engine MCP",
+    "description": "Control Unreal Engine editor actors, blueprints, and viewport via MCP bridge plugin.",
+    "category": "development",
+    "repository": "https://github.com/chongdashu/unreal-mcp",
+    "publisher": "chongdashu",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-plugin",
+    "transport": "stdio",
+    "command": "uv",
+    "args": [
+      "run",
+      "unreal_mcp_server.py"
+    ],
+    "dependencies": [
+      "python",
+      "uv"
+    ],
+    "permissions": [
+      "local-socket",
+      "unreal-plugin"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "codebase-memory-mcp",
+    "name": "Codebase Memory MCP",
+    "description": "Indexed structural codebase graph and memory server for reduced token reads.",
+    "category": "development",
+    "repository": "https://github.com/DeusData/codebase-memory-mcp",
+    "publisher": "DeusData",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-binary",
+    "transport": "stdio",
+    "command": "codebase-memory-mcp",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "rea-mcp",
+    "name": "REA Reverse Engineering MCP",
+    "description": "Static/dynamic binary, Electron, JS, Android, and .NET reverse engineering MCP server (present in workspace rea-main/).",
+    "category": "engineering",
+    "repository": "https://github.com/morluto/rea",
+    "publisher": "morluto",
+    "version": "7.1.0",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "rea-agents@latest",
+      "mcp"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "redis",
+    "name": "Redis MCP",
+    "description": "Inspect keys, caches, streams, and vector sets in Redis.",
+    "category": "database",
+    "repository": "https://github.com/redis/mcp-redis",
+    "publisher": "Redis",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "uvx",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "redis-mcp-server@latest",
+      "redis-mcp-server"
+    ],
+    "dependencies": [
+      "python",
+      "uv"
+    ],
+    "permissions": [
+      "database-connect"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB MCP",
+    "description": "Official MongoDB MCP server for collections, schemas, and Atlas operations.",
+    "category": "database",
+    "repository": "https://github.com/mongodb-js/mongodb-mcp-server",
+    "publisher": "MongoDB",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "mongodb-mcp-server"
+    ],
+    "envKeys": [
+      "MDB_MCP_CONNECTION_STRING"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "database-connect",
+      "token-secret"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "duckdb",
+    "name": "DuckDB / MotherDuck MCP",
+    "description": "Analytical SQL queries over local Parquet, CSV, and DuckDB datasets.",
+    "category": "data-analytics",
+    "repository": "https://github.com/motherduckdb/mcp-server-motherduck",
+    "publisher": "MotherDuck",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "uvx",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "mcp-server-motherduck",
+      "--db-path",
+      ":memory:"
+    ],
+    "dependencies": [
+      "python",
+      "uv"
+    ],
+    "permissions": [
+      "filesystem-read"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "kubernetes",
+    "name": "Kubernetes MCP",
+    "description": "Inspect pods, logs, deployments, and manifests across Kubernetes clusters.",
+    "category": "devops",
+    "repository": "https://github.com/manusa/kubernetes-mcp-server",
+    "publisher": "manusa",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "kubernetes-mcp-server@latest"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "kubeconfig-access"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "docker-hub",
+    "name": "Docker MCP",
+    "description": "Interact with Docker Hub registries, images, and container workflows.",
+    "category": "devops",
+    "repository": "https://github.com/docker/hub-mcp",
+    "publisher": "Docker",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@docker/hub-mcp"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "atlassian",
+    "name": "Atlassian Jira/Confluence MCP",
+    "description": "Remote MCP server for Jira issues and Confluence documentation.",
+    "category": "project-management",
+    "repository": "https://github.com/atlassian/atlassian-mcp-server",
+    "publisher": "Atlassian",
+    "version": "remote",
+    "license": "Proprietary",
+    "installMethod": "remote-http",
+    "transport": "http",
+    "url": "https://mcp.atlassian.com/v1/sse",
+    "dependencies": [],
+    "permissions": [
+      "network-http",
+      "oauth"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "slack",
+    "name": "Slack MCP",
+    "description": "Read channels, summarize threads, and post approved updates to Slack.",
+    "category": "productivity",
+    "repository": "https://github.com/korotovsky/slack-mcp-server",
+    "publisher": "Community",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "slack-mcp-server"
+    ],
+    "envKeys": [
+      "SLACK_MCP_XOXB_TOKEN"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "network-http",
+      "token-secret"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "desktop-commander",
+    "name": "Desktop Commander MCP",
+    "description": "Local file editing and controlled terminal session management.",
+    "category": "automation",
+    "repository": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+    "publisher": "wonderwhy-er",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@wonderwhy-er/desktop-commander"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "filesystem-full",
+      "shell-exec"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "repomix",
+    "name": "Repomix MCP",
+    "description": "Pack repositories into AI-friendly structured context snapshots with token counts.",
+    "category": "documentation",
+    "repository": "https://github.com/yamadashy/repomix",
+    "publisher": "yamadashy",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "repomix",
+      "--mcp"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "filesystem-read"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "semgrep",
+    "name": "Semgrep Security MCP",
+    "description": "Run static security analysis (SAST) rules against code directly through MCP.",
+    "category": "engineering",
+    "repository": "https://github.com/semgrep/mcp",
+    "publisher": "Semgrep",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "uvx",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "semgrep-mcp"
+    ],
+    "dependencies": [
+      "python",
+      "uv"
+    ],
+    "permissions": [
+      "filesystem-read"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "time",
+    "name": "Time MCP",
+    "description": "Official timezone conversion and current-time reference MCP server.",
+    "category": "productivity",
+    "repository": "https://github.com/modelcontextprotocol/servers",
+    "publisher": "Model Context Protocol",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "uvx",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "mcp-server-time"
+    ],
+    "dependencies": [
+      "python",
+      "uv"
+    ],
+    "permissions": [
+      "none"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "huggingface",
+    "name": "Hugging Face MCP",
+    "description": "Search models, datasets, Spaces, and papers on Hugging Face Hub.",
+    "category": "ai-ml",
+    "repository": "https://huggingface.co/mcp",
+    "publisher": "Hugging Face",
+    "version": "remote",
+    "license": "Apache-2.0",
+    "installMethod": "remote-http",
+    "transport": "http",
+    "url": "https://huggingface.co/mcp",
+    "dependencies": [],
+    "permissions": [
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "shadcn-mcp",
+    "name": "shadcn/ui MCP",
+    "description": "Browse, inspect, and install shadcn/ui React components and registry metadata.",
+    "category": "design",
+    "repository": "https://github.com/shadcn-ui/ui",
+    "publisher": "shadcn",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "shadcn@latest",
+      "mcp"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "cursor",
+      "windsurf"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "n8n-mcp",
+    "name": "n8n Workflow MCP",
+    "description": "Inspect n8n automation nodes, docs, and workflow schemas.",
+    "category": "automation",
+    "repository": "https://github.com/czlonkowski/n8n-mcp",
+    "publisher": "czlonkowski",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "n8n-mcp"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "prometheus",
+    "name": "Prometheus MCP",
+    "description": "Query PromQL metrics, targets, and alerting rules.",
+    "category": "monitoring",
+    "repository": "https://github.com/pab1it0/prometheus-mcp-server",
+    "publisher": "pab1it0",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "uvx",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "prometheus-mcp-server"
+    ],
+    "envKeys": [
+      "PROMETHEUS_URL"
+    ],
+    "dependencies": [
+      "python",
+      "uv"
+    ],
+    "permissions": [
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "postman",
+    "name": "Postman MCP",
+    "description": "Interact with Postman collections, API specs, and workspaces.",
+    "category": "development",
+    "repository": "https://github.com/postmanlabs/postman-mcp-server",
+    "publisher": "Postman",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@postman/postman-mcp-server"
+    ],
+    "envKeys": [
+      "POSTMAN_API_KEY"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "network-http",
+      "token-secret"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "azure-mcp",
+    "name": "Azure MCP",
+    "description": "Microsoft Azure resource inspection, CLI guidance, and documentation MCP server.",
+    "category": "cloud",
+    "repository": "https://github.com/Azure/azure-mcp",
+    "publisher": "Microsoft",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@azure/mcp@latest",
+      "server",
+      "start"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "cloud-auth"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "gcp-gcloud",
+    "name": "Google Cloud MCP",
+    "description": "Official Google Cloud CLI and resource operations MCP server.",
+    "category": "cloud",
+    "repository": "https://github.com/googleapis/gcloud-mcp",
+    "publisher": "Google",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@google-cloud/gcloud-mcp"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "cloud-auth"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "gemini-cli",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "kicad-mcp",
+    "name": "KiCad PCB MCP",
+    "description": "Experimental bridge for inspecting KiCad schematics, BOMs, and PCB design checks.",
+    "category": "engineering",
+    "repository": "https://github.com/mixelpixx/KiCAD-MCP-Server",
+    "publisher": "Community",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-python",
+    "transport": "stdio",
+    "command": "python",
+    "args": [
+      "kicad_mcp_server.py"
+    ],
+    "dependencies": [
+      "python"
+    ],
+    "permissions": [
+      "filesystem-project"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "deepwiki",
+    "name": "DeepWiki MCP",
+    "description": "Read structured architecture wikis and Q&A over public GitHub repositories.",
+    "category": "documentation",
+    "repository": "https://mcp.deepwiki.com/mcp",
+    "publisher": "Devin / Cognition",
+    "version": "remote",
+    "license": "Proprietary",
+    "installMethod": "remote-http",
+    "transport": "http",
+    "url": "https://mcp.deepwiki.com/mcp",
+    "dependencies": [],
+    "permissions": [
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "arxiv",
+    "name": "arXiv Research MCP",
+    "description": "Search, download, and read scientific preprints from arXiv.",
+    "category": "research",
+    "repository": "https://github.com/blazickjp/arxiv-mcp-server",
+    "publisher": "blazickjp",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "uvx",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "arxiv-mcp-server"
+    ],
+    "dependencies": [
+      "python",
+      "uv"
+    ],
+    "permissions": [
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "storybook",
+    "name": "Storybook MCP",
+    "description": "Inspect UI component stories, props, and visual documentation in Storybook projects.",
+    "category": "design",
+    "repository": "https://github.com/storybookjs/mcp",
+    "publisher": "Storybook",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "npx",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@storybook/mcp"
+    ],
+    "dependencies": [
+      "node",
+      "npm"
+    ],
+    "permissions": [
+      "local-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "claude",
+      "cursor"
+    ],
+    "verificationStatus": "experimental"
+  },
+  {
+    "id": "ida-pro-mcp",
+    "name": "ida pro mcp",
+    "description": "AI-powered reverse engineering assistant that bridges IDA Pro with language models through MCP.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/mrexodia/ida-pro-mcp",
+    "publisher": "mrexodia",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ghidra-mcp",
+    "name": "ghidra mcp",
+    "description": "Ghidra MCP Server — 200+ MCP tools for AI-powered reverse engineering. GUI plugin + headless server, lazy tool loading, convention enforceme",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/bethington/ghidra-mcp",
+    "publisher": "bethington",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "jadx-ai-mcp",
+    "name": "jadx ai mcp",
+    "description": "Plugin for JADX to integrate MCP server",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/zinja-coder/jadx-ai-mcp",
+    "publisher": "zinja-coder",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "x64dbg-mcp-server",
+    "name": "x64dbg mcp server",
+    "description": "x64dbg-MCP Server is a native MCP (Model Context Protocol) plugin for x64dbg that exposes the debugger's full functionality over HTTP. Conne",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/duty1g/x64dbg-mcp-server",
+    "publisher": "duty1g",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ida-no-mcp",
+    "name": "IDA NO MCP",
+    "description": "Say goodbye to the complex, verbose, and laggy interaction mode of IDA Pro MCP",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/P4nda0s/IDA-NO-MCP",
+    "publisher": "P4nda0s",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ida-mcp",
+    "name": "ida mcp",
+    "description": "Official Hex-Rays IDA MCP Server.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/HexRaysSA/ida-mcp",
+    "publisher": "HexRaysSA",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mcp-windbg",
+    "name": "mcp windbg",
+    "description": "Model Context Protocol for WinDbg.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/svnscha/mcp-windbg",
+    "publisher": "svnscha",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "reverse-engineering-assistant",
+    "name": "reverse engineering assistant",
+    "description": "MCP server for reverse engineering tasks in Ghidra ‍",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/cyberkaida/reverse-engineering-assistant",
+    "publisher": "cyberkaida",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ida-mcp-rs",
+    "name": "ida mcp rs",
+    "description": "Headless IDA Pro MCP Server",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/blacktop/ida-mcp-rs",
+    "publisher": "blacktop",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "jadx-mcp-server",
+    "name": "jadx mcp server",
+    "description": "MCP server for JADX-AI Plugin",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/zinja-coder/jadx-mcp-server",
+    "publisher": "zinja-coder",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "x64dbg-mcp",
+    "name": "x64dbg mcp",
+    "description": "MCP server plugin for x64dbg debugger - enables AI agents and external tools to control debugging via JSON-RPC 2.0 over HTTP/SSE",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/SetsunaYukiOvO/x64dbg-mcp",
+    "publisher": "SetsunaYukiOvO",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ida-mcp-server",
+    "name": "ida mcp server",
+    "description": "A Model Context Protocol server for IDA",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/MxIris-Reverse-Engineering/ida-mcp-server",
+    "publisher": "MxIris-Reverse-Engineering",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "frida-mcp",
+    "name": "frida mcp",
+    "description": "MCP stdio server for frida",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/dnakov/frida-mcp",
+    "publisher": "dnakov",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ida-multi-mcp",
+    "name": "ida multi mcp",
+    "description": "Multi-instance IDA Pro MCP server — analyze multiple binaries simultaneously through a single MCP endpoint.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/MeroZemory/ida-multi-mcp",
+    "publisher": "MeroZemory",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "radare2-mcp",
+    "name": "radare2 mcp",
+    "description": "MCP stdio server for radare2",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/radareorg/radare2-mcp",
+    "publisher": "radareorg",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "binary-ninja-headless-mcp",
+    "name": "binary ninja headless mcp",
+    "description": "Headless Binary Ninja MCP server — giving AI agents deep reverse-engineering capabilities via 180 tools.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/mrphrazer/binary-ninja-headless-mcp",
+    "publisher": "mrphrazer",
+    "version": "latest",
+    "license": "GPL-2.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "captain-ai-hub-ida-mcp",
+    "name": "IDA MCP",
+    "description": "Reverse engineering and binary analysis MCP server (Captain-AI-Hub/IDA-MCP).",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/Captain-AI-Hub/IDA-MCP",
+    "publisher": "Captain-AI-Hub",
+    "version": "latest",
+    "license": "GPL-3.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "jadx-headless-mcp",
+    "name": "jadx headless mcp",
+    "description": "Headless MCP server for Android APK static analysis, built directly on jadx-core. No JADX GUI required.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/1013503897/jadx-headless-mcp",
+    "publisher": "1013503897",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ai-mobile-reverse-skills",
+    "name": "ai mobile reverse skills",
+    "description": "面向移动安全分析场景的 6 阶段总控 Skill。用于统一调度 APK 静态侦察、流量与代码对齐、SO/JNI 深度分析、加密与漏洞综合分析、验证设计与报告交付流程。支持 JADX MCP、Burp/Yakit MCP、IDA/Ghidra MCP。",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/Fausto-404/ai-mobile-reverse-skills",
+    "publisher": "Fausto-404",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "claude-reverse-skills",
+    "name": "claude reverse skills",
+    "description": "Claude Code 逆向工程 skill 集合 (apk/ida/radare2/js) + IDA MCP 接入，跨平台 Linux/Mac/Windows",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/haikow/claude-reverse-skills",
+    "publisher": "haikow",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "windbg-ext-mcp",
+    "name": "windbg ext mcp",
+    "description": "WinDbg-ext-MCP bridges your favorite LLM client (like Cursor, Claude, or VS Code) with WinDbg, enabling real-time, AI assisted kernel debugg",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/NadavLor/windbg-ext-mcp",
+    "publisher": "NadavLor",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "jadx-mcp-plugin",
+    "name": "jadx mcp plugin",
+    "description": "Reverse engineering MCP server (mobilehackinglab/jadx-mcp-plugin)",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/mobilehackinglab/jadx-mcp-plugin",
+    "publisher": "mobilehackinglab",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "windbg-mcp",
+    "name": "windbg mcp",
+    "description": "An MCP (Model Context Protocol) server that turns all pybag Windows debugger functions into native MCP tools. It lets MCP-compatible clients",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/gengstah/windbg-mcp",
+    "publisher": "gengstah",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "binja-lattice-mcp",
+    "name": "binja lattice mcp",
+    "description": "Plugin interface for remote communications with Binary Ninja database and MCP server for interfacing with LLMs.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/Invoke-RE/binja-lattice-mcp",
+    "publisher": "Invoke-RE",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "windbg-mcp-rs",
+    "name": "windbg mcp rs",
+    "description": "A WinDbg plugin that turns the current debugging session into an MCP server for command docs, debugger actions, and AI-assisted analysis.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/kanren3/windbg-mcp-rs",
+    "publisher": "kanren3",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "binaryninja-mcp",
+    "name": "binaryninja mcp",
+    "description": "Another™ MCP Server for Binary Ninja with superpower",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/MCPPhalanx/binaryninja-mcp",
+    "publisher": "MCPPhalanx",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "memoryforensics1-windbg-mcp",
+    "name": "windbg mcp",
+    "description": "C MCP server for kernel & user-mode Windows debugging — DbgEng COM, KDNET, Frida, dbgsrv, TTD, and integrated VM control. 29 tools for LLM",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/memoryforensics1/windbg-mcp",
+    "publisher": "memoryforensics1",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "glslang-windbg-mcp",
+    "name": "windbg mcp",
+    "description": "MCP server exposing WinDbg/DbgEng (live user-mode, kernel, crash dumps, Time Travel Debugging) to AI agents over stdio or over HTTP with --l",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/glslang/windbg-mcp",
+    "publisher": "glslang",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "binary-mcp",
+    "name": "binary mcp",
+    "description": "MCP server that gives AI assistants binary analysis capabilities: static analysis via Ghidra, user-mode debugging via x64dbg, kernel debuggi",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/Sarks0/binary-mcp",
+    "publisher": "Sarks0",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "rizin-mcp",
+    "name": "rizin mcp",
+    "description": "a simple rizin-mcp tool that support rizin analysis and capa-rule",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/kd992102/rizin-mcp",
+    "publisher": "kd992102",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "drvcvt-radare2-mcp",
+    "name": "radare2 mcp",
+    "description": "MCP server exposing radare2/Rizin binary analysis (85 tools)",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/drvcvt/radare2-mcp",
+    "publisher": "drvcvt",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "binja-no-mcp",
+    "name": "Binja NO MCP",
+    "description": "Export the analysis results of the current Binary Ninja for the identified functions.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/Jeremiah-gdut/Binja-NO-MCP",
+    "publisher": "Jeremiah-gdut",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "rizinorg-rizin-mcp",
+    "name": "rizin mcp",
+    "description": "Rizin MCP server",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/rizinorg/rizin-mcp",
+    "publisher": "rizinorg",
+    "version": "latest",
+    "license": "LGPL-3.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "gdb-mcp",
+    "name": "gdb mcp",
+    "description": "MCP server for agent-driven C/C++ debugging via GDB or LLDB, unified over the Debug Adapter Protocol. Drives gdb -i dap / lldb-dap; validate",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/birdeclipse/gdb-mcp",
+    "publisher": "birdeclipse",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "lldb-mcp",
+    "name": "lldb mcp",
+    "description": "LLDB integration for binary and core file analysis, debugging and disassembly.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/stass/lldb-mcp",
+    "publisher": "stass",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "stm32-gdb-mcp",
+    "name": "stm32 gdb mcp",
+    "description": "gdb-mcp MCP server](https://glama.ai/mcp/servers/Zeraissh/stm32-gdb-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Zeraissh/stm32-gdb-mcp)      - Debug STM32 firmware on real hardware via GDB + OpenOCD/ST-",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/Zeraissh/stm32-gdb-mcp",
+    "publisher": "Zeraissh",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "volatility-mcp",
+    "name": "volatility mcp",
+    "description": "Memory forensics with Volatility 3, exposing plugins such as pslist and netscan through REST APIs.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/Gaffx/volatility-mcp",
+    "publisher": "Gaffx",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ida-headless-mcp",
+    "name": "ida headless mcp",
+    "description": "Headless IDA Pro binary analysis with concurrent sessions and Il2CppDumper and Blutter metadata import for Unity and Flutter reverse engineering.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/zboralski/ida-headless-mcp",
+    "publisher": "zboralski",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "apktool-mcp-server",
+    "name": "apktool mcp server",
+    "description": "Automate reverse engineering of Android APKs with Apktool.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/zinja-coder/apktool-mcp-server",
+    "publisher": "zinja-coder",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ghidramcp",
+    "name": "GhidraMCP",
+    "description": "MCP Server for Ghidra",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/LaurieWired/GhidraMCP",
+    "publisher": "LaurieWired",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "dsh-infinite-gen-5",
+    "name": "dsh infinite gen 5",
+    "description": "无限五代 IG5 — Full-Auto AI Reverse Engineering Workbench & MCP Server for DeepSeek Harness, Claude Code, Antigravity & Codex (Ghidra + x64dbg +",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/Minglink/dsh-infinite-gen-5",
+    "publisher": "Minglink",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ghidrassistmcp",
+    "name": "GhidrAssistMCP",
+    "description": "An native MCP server extension for Ghidra",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/symgraph/GhidrAssistMCP",
+    "publisher": "symgraph",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "x64dbgmcp",
+    "name": "x64dbgMCP",
+    "description": "Model Context Protocol for x64dbg & x32dbg",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/Wasdubya/x64dbgMCP",
+    "publisher": "Wasdubya",
+    "version": "latest",
+    "license": "GPL-3.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mobilere-skill",
+    "name": "MobileRE Skill",
+    "description": "AI Agent 驱动的移动端逆向技能集：Frida hook、一键脱壳、反检测绕过、内存 DEX dump、Ghidra MCP 符号/结构恢复。AI-agent skill system for mobile reverse engineering.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/index-login/MobileRE-Skill",
+    "publisher": "index-login",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "idapromcp-333",
+    "name": "idapromcp 333",
+    "description": "本项目基于 [mrexodia/ida-pro-mcp](https://github.com/mrexodia/ida-pro-mcp) 二次开发，轻量化了一些功能，在大项目逆向中占用更小，消耗更少token",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/namename333/idapromcp_333",
+    "publisher": "namename333",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "iida-mcp",
+    "name": "iida mcp",
+    "description": "Faster, with excellent architecture, stronger performance, and kernel access support — an ida-mcp tool",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/saileaxh/iida-mcp",
+    "publisher": "saileaxh",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "somcp",
+    "name": "SOMCP",
+    "description": "SOMCP 是一个运行在 Android 手机上的本地 SO 逆向 MCP 服务器。它通过 Streamable HTTP 暴露 MCP 工具，让客户端可以在手机上完成 ELF 结构分析、Rizin 反汇编/分析、LIEF ELF 修复/重写、补丁会话、构建导出、Cloudfla",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/bilieebiliee1-design/SOMCP",
+    "publisher": "bilieebiliee1-design",
+    "version": "latest",
+    "license": "AGPL-3.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ceasta",
+    "name": "ceasta",
+    "description": "disassembler, decompiler and debugger in one, with a built-in mcp server: point an ai at a binary and it can debug it, not just read it. ida",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/ngwg/ceasta",
+    "publisher": "ngwg",
+    "version": "latest",
+    "license": "GPL-3.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "bromoket-x64dbg-mcp",
+    "name": "x64dbg mcp",
+    "description": "Drive x64dbg with your AI. MCP server: 23 mega-tools / 153 endpoints for breakpoints, memory, disasm, tracing, anti-debug & PE dumping. Clau",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/bromoket/x64dbg_mcp",
+    "publisher": "bromoket",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "agent-docker-tools",
+    "name": "agent docker tools",
+    "description": "面向 CTF 的 Docker 静态分析工具箱，集成 Ghidra，并通过 MCP 让 AI Agent 检查本地文件、ELF 和归档。",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/doudou0308/agent-docker-tools",
+    "publisher": "doudou0308",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mdb-mcp",
+    "name": "MDB MCP",
+    "description": "Multi Debugger MCP server that enables LLMs to interact with GDB and LLDB for binary debugging and analysis.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/smadi0x86/MDB-MCP",
+    "publisher": "smadi0x86",
+    "version": "latest",
+    "license": "GPL-3.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mcp-termux",
+    "name": "mcp termux",
+    "description": "MCP RE v7.0 — Android逆向工程一体化MCP服务器 | 73个工具 | stackplz eBPF + paradise内存 + radare2静态分析 | ARM64 Root",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/PhoenixHairpin/mcp-termux",
+    "publisher": "PhoenixHairpin",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mobile-app-testing-mcp",
+    "name": "mobile app testing mcp",
+    "description": "移动端App安全测试MCP工具集 - 基于ADB、aapt、JADX的完整移动应用安全分析平台",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/Re13orn/mobile-app-testing-mcp",
+    "publisher": "Re13orn",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "rea-android",
+    "name": "Rea Android",
+    "description": "REA Android Ultimate — Reverse Engineer Anything — All-in-one reverse engineering kit for Android. Ghidra + rizin + JADX + MCP server. Fully",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/augenthere/Rea-Android",
+    "publisher": "augenthere",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ctxdebug",
+    "name": "ctxdebug",
+    "description": "MCP-powered reverse engineering platform connecting WinDbg, IDA Pro & x64dbg with 160+ AI-accessible debugging and analysis tools.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/DdUdle/ctxdebug",
+    "publisher": "DdUdle",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "r2mcp-bot",
+    "name": "r2mcp bot",
+    "description": "Telegram bot that runs static binary analysis with OpenCode + radare2 & r2ghidra via r2mcp. Dockerized for easy deployment, with user-friend",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/dan1t0/r2mcp-bot",
+    "publisher": "dan1t0",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "dbgmcp",
+    "name": "dbgmcp",
+    "description": "MCP servers for connecting debuggers to AI agents. Supports GDB, LLDB and PDB.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/ramenhost/dbgmcp",
+    "publisher": "ramenhost",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "reverse-env",
+    "name": "reverse ENV",
+    "description": "逆向工程环境与技能仓库 — IDA Pro / jadx / apktool / radare2 / frida MCP 工具链",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/wangligong123/reverse_ENV",
+    "publisher": "wangligong123",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "edb-debugger-mcp",
+    "name": "edb debugger mcp",
+    "description": "EDB (Evan's Debugger) → MCP server. 147 debugging tools for AI-assisted reverse engineering. GDB MI + pwntools + Binary Ninja integration.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/oakkaya/edb-debugger-mcp",
+    "publisher": "oakkaya",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "piece-emu",
+    "name": "piece emu",
+    "description": "A diagnostic emulator for the Aquaplus P/ECE (EPSON S1C33209). Built for compiler development — GDB RSP, semihosting, and LLDB MCP included.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/autch/piece-emu",
+    "publisher": "autch",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "cpp-debugger-mcp",
+    "name": "cpp debugger mcp",
+    "description": "一个让 AI Agent 能够通过 GDB/LLDB 调试 C++ 程序的MCP 服务器，支持断点、单步执行、变量查看和条件断点。",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/BombaxCeiba/cpp-debugger-mcp",
+    "publisher": "BombaxCeiba",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "alien-et-somcp",
+    "name": "SOMCP",
+    "description": "SOMCP 是一个运行在 Android 手机上的本地 SO 逆向 MCP 服务器。它通过 Streamable HTTP 暴露 MCP 工具，让客户端可以在手机上完成 ELF 结构分析、Rizin 反汇编/分析、LIEF ELF 修复/重写、补丁会话、构建导出、Cloudfla",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/Alien-Et/SOMCP",
+    "publisher": "Alien-Et",
+    "version": "latest",
+    "license": "AGPL-3.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ufcalendar-mcp",
+    "name": "ufcalendar mcp",
+    "description": "Hosted MMA MCP server + Claude Code / Codex / Gemini CLI plugin: UFC, PFL, OKTAGON, BKFC, RIZIN and KSW results, round stats, rankings histo",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/UFCalendar/ufcalendar-mcp",
+    "publisher": "UFCalendar",
+    "version": "latest",
+    "license": "MIT",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "qwen-dap-mcp",
+    "name": "Qwen dap mcp",
+    "description": "Native C/C++ crash, hang and minidump debugging for Claude Code, OpenAI Codex, Qwen Code and other AI agents via MCP/DAP, GDB, LLDB and Code",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/spk-c/Qwen-dap-mcp",
+    "publisher": "spk-c",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "sct-dbg-mcp",
+    "name": "sct dbg mcp",
+    "description": "GDB and LLDB MCP Server for macOS and Linux",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/0xSCT/sct-dbg-mcp",
+    "publisher": "0xSCT",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "cdb",
+    "name": "cdb",
+    "description": "Claude Debugger: MCP Server for agent-friendly gdb/lldb use",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/slocook/cdb",
+    "publisher": "slocook",
+    "version": "latest",
+    "license": "Apache-2.0",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "rison1337-x64dbgmcp",
+    "name": "x64dbgMCP",
+    "description": "//glama.ai/mcp/servers/rison1337/x64dbgMCP/badges/score.svg)](https://glama.ai/mcp/servers/rison1337/x64dbgMCP)    - Guarded x64dbg/x32dbg debugging on Windows with SHA-256 target identity, breakpoint capture, veri",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/rison1337/x64dbgMCP",
+    "publisher": "rison1337",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "smolmux",
+    "name": "smolmux",
+    "description": "//glama.ai/mcp/servers/magnusmalm/smolmux/badges/score.svg)](https://glama.ai/mcp/servers/magnusmalm/smolmux)     - Serial and GDB/SWD MCP servers backed by a broker that shares one device link between agents, a",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/magnusmalm/smolmux",
+    "publisher": "magnusmalm",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "usb-rea",
+    "name": "usb rea",
+    "description": "rea MCP server](https://glama.ai/mcp/servers/emirmrkaljevic/usb-rea/badges/score.svg)](https://glama.ai/mcp/servers/emirmrkaljevic/usb-rea)       - Reverse engineer USB gadgets: capture vendor-app traffic (us",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/emirmrkaljevic/usb-rea",
+    "publisher": "emirmrkaljevic",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "apexvol-mcp",
+    "name": "apexvol mcp",
+    "description": "mcp MCP server](https://glama.ai/mcp/servers/ryansilk/apexvol-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ryansilk/apexvol-mcp)  ☁️  - ApexVol options analytics: chains, IV rank, volatility risk premium, Gree",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/ryansilk/apexvol-mcp",
+    "publisher": "ryansilk",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "13bm-ghidramcp",
+    "name": "GhidraMCP",
+    "description": "Ghidra plugin for binary analysis: function inspection, decompilation, memory exploration and import/export analysis.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/13bm/GhidraMCP",
+    "publisher": "13bm",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "jtang613-ghidrassistmcp",
+    "name": "GhidrAssistMCP",
+    "description": "Native Ghidra integration with GUI configuration, logging and no external dependencies.",
+    "category": "reverse-engineering",
+    "repository": "https://github.com/jtang613/GhidrAssistMCP",
+    "publisher": "jtang613",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-read",
+      "process-analysis"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "krds-a11y-mcp",
+    "name": "krds a11y mcp",
+    "description": "Korea's government design system (KRDS) components with KWCAG 2.2 (Korean web accessibility standard) built in: refuses markup when labels or alt text are missing, checks rendered pages with axe plus real keyboard and co",
+    "category": "frontend",
+    "repository": "https://github.com/kim-dongho/krds-a11y-mcp",
+    "publisher": "kim-dongho",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "a11y-toolkit",
+    "name": "a11y toolkit",
+    "description": "WCAG 2.2 accessibility tools: color contrast checks including text over images, EU accessibility declaration generation and an aria-live announcement monitor.",
+    "category": "frontend",
+    "repository": "https://github.com/kinti/a11y-toolkit",
+    "publisher": "kinti",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "infyicon-mcp",
+    "name": "infyicon mcp",
+    "description": "Search hand-drawn Infyicon icons in four matching styles and fetch SVG markup or PNG URLs.",
+    "category": "frontend",
+    "repository": "https://github.com/krupalghori44-dev/infyicon-mcp",
+    "publisher": "krupalghori44-dev",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "svgmaker-mcp",
+    "name": "svgmaker mcp",
+    "description": "Generate and edit SVGs via natural language, with real-time updates and secure file handling.",
+    "category": "frontend",
+    "repository": "https://github.com/GenWaveLLC/svgmaker-mcp",
+    "publisher": "GenWaveLLC",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "motionlint",
+    "name": "motionlint",
+    "description": "Lint web animations with deterministic checks on the live page (duration, easing, stagger, exits, reduced motion, hover) plus optional vision-LLM UX review.",
+    "category": "frontend",
+    "repository": "https://github.com/bobaba99/motionlint",
+    "publisher": "bobaba99",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "rnv-color-mcp",
+    "name": "rnv color mcp",
+    "description": "Mix colors (including Kubelka-Munk paint physics), convert formats, generate harmonies and save named palettes, resolving hex, CSS and brand color names.",
+    "category": "frontend",
+    "repository": "https://github.com/RNVizion/rnv-color-mcp",
+    "publisher": "RNVizion",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "ascended-browser",
+    "name": "ascended browser",
+    "description": "Local browser MCP for coding-agent QA with verified actions, screenshots, read-only network and console inspection, and interruption recovery warnings.",
+    "category": "frontend",
+    "repository": "https://github.com/AceAtDev/ascended-browser",
+    "publisher": "AceAtDev",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "veilbrowser",
+    "name": "veilbrowser",
+    "description": "Stealth automation of unmodified Chrome over raw CDP, using accessibility-tree element refs; can attach to a running Chrome to reuse logged-in sessions.",
+    "category": "frontend",
+    "repository": "https://github.com/acunningham-ship-it/veilbrowser",
+    "publisher": "acunningham-ship-it",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "browser-mcp",
+    "name": "browser mcp",
+    "description": "Control your real, logged-in Chrome browser via an extension, with multiple concurrent color-coded sessions.",
+    "category": "frontend",
+    "repository": "https://github.com/Agent360dk/browser-mcp",
+    "publisher": "Agent360dk",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "domshell",
+    "name": "DOMShell",
+    "description": "Browse the web with filesystem commands (ls, cd, grep, click) by mapping Chrome's accessibility tree to a virtual filesystem via an extension.",
+    "category": "frontend",
+    "repository": "https://github.com/apireno/DOMShell",
+    "publisher": "apireno",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mcp-server-playwright",
+    "name": "MCP Server Playwright",
+    "description": "Browser automation using Playwright.",
+    "category": "frontend",
+    "repository": "https://github.com/Automata-Labs-team/MCP-Server-Playwright",
+    "publisher": "Automata-Labs-team",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "browser-use-rs",
+    "name": "browser use rs",
+    "description": "Lightweight browser automation with zero dependencies.",
+    "category": "frontend",
+    "repository": "https://github.com/BB-fat/browser-use-rs",
+    "publisher": "BB-fat",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "beatbrowser",
+    "name": "BeatBrowser",
+    "description": "Connect compatible agents to an existing Chrome profile through an extension and local MCP bridge, with background task windows, pause and human takeover.",
+    "category": "frontend",
+    "repository": "https://github.com/BeatAPI/BeatBrowser",
+    "publisher": "BeatAPI",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "playwright-plus-python-mcp",
+    "name": "playwright plus python mcp",
+    "description": "Browser automation using Playwright, tailored for LLMs.",
+    "category": "frontend",
+    "repository": "https://github.com/blackwhite084/playwright-plus-python-mcp",
+    "publisher": "blackwhite084",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "browserless-mcp",
+    "name": "browserless mcp",
+    "description": "Headless browser automation and web scraping via the Browserless smart scraper API.",
+    "category": "frontend",
+    "repository": "https://github.com/browserless/browserless-mcp",
+    "publisher": "browserless",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "browser-use-mcp-server",
+    "name": "browser use mcp server",
+    "description": "Browser automation with browser-use, including a Dockerfile to run Chromium in Docker with a VNC server.",
+    "category": "frontend",
+    "repository": "https://github.com/co-browser/browser-use-mcp-server",
+    "publisher": "co-browser",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "agentic-browser",
+    "name": "agentic browser",
+    "description": "Drives your installed Chrome with compact text snapshots (element refs plus pixel coordinates) instead of screenshots, with a visible agent cursor, teach-once/replay recipes and table/list extraction to JSON/CSV.",
+    "category": "frontend",
+    "repository": "https://github.com/davarion-tech/agentic-browser",
+    "publisher": "davarion-tech",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "zerodom",
+    "name": "zerodom",
+    "description": "Deterministic attack-surface perception for AI security agents. Attaches over `chrome.debugger` to the Chrome you're already logged into (cookies, MFA and SSO already done) and turns the live page into a short numbered i",
+    "category": "frontend",
+    "repository": "https://github.com/DevHusnainAi/zerodom",
+    "publisher": "DevHusnainAi",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mcp-playwright",
+    "name": "mcp playwright",
+    "description": "Browser automation and web scraping using Playwright.",
+    "category": "frontend",
+    "repository": "https://github.com/executeautomation/mcp-playwright",
+    "publisher": "executeautomation",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "browser-control-mcp",
+    "name": "browser control mcp",
+    "description": "Control the user's Firefox browser via a companion extension.",
+    "category": "frontend",
+    "repository": "https://github.com/eyalzh/browser-control-mcp",
+    "publisher": "eyalzh",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "firefox-devtools-mcp",
+    "name": "firefox devtools mcp",
+    "description": "Firefox automation via WebDriver BiDi: snapshot-based interactions, network monitoring, console capture and screenshots for testing and scraping.",
+    "category": "frontend",
+    "repository": "https://github.com/freema/firefox-devtools-mcp",
+    "publisher": "freema",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "chrome-bridge",
+    "name": "chrome bridge",
+    "description": "Drive your logged-in Chrome via an extension: compact element refs, visual regression, accessibility, SEO and security audits, and network mocking.",
+    "category": "frontend",
+    "repository": "https://github.com/frsorrentino/chrome-bridge",
+    "publisher": "frsorrentino",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "browser-buddy",
+    "name": "browser buddy",
+    "description": "MCP server + Chrome extension (MV3) that lets coding agents read pages through the user's real, logged-in Chrome; stdlib-only, local.",
+    "category": "frontend",
+    "repository": "https://github.com/hahahahahahahahah6/browser-buddy",
+    "publisher": "hahahahahahahahah6",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mcp-browser-agent",
+    "name": "mcp browser agent",
+    "description": "Autonomous browser automation.",
+    "category": "frontend",
+    "repository": "https://github.com/imprvhub/mcp-browser-agent",
+    "publisher": "imprvhub",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "browser",
+    "name": "browser",
+    "description": "Headless browser for AI and web automation with a built-in MCP server.",
+    "category": "frontend",
+    "repository": "https://github.com/lightpanda-io/browser",
+    "publisher": "lightpanda-io",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "auto-browser",
+    "name": "auto browser",
+    "description": "Browser agent with human takeover via noVNC, reusable auth profiles, approval and audit controls, and isolated Docker sessions.",
+    "category": "frontend",
+    "repository": "https://github.com/LvcidPsyche/auto-browser",
+    "publisher": "LvcidPsyche",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "zamery-browser",
+    "name": "zamery browser",
+    "description": "Use the Firefox you already use, including logged-in tabs, while agents can access only tabs or tab groups you explicitly share. ·",
+    "category": "frontend",
+    "repository": "https://github.com/maemreyo/zamery-browser",
+    "publisher": "maemreyo",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mcp-browser-kit",
+    "name": "mcp browser kit",
+    "description": "Interact with your local browsers.",
+    "category": "frontend",
+    "repository": "https://github.com/ndthanhdev/mcp-browser-kit",
+    "publisher": "ndthanhdev",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "real-browser-mcp",
+    "name": "real browser mcp",
+    "description": "Control the user's real Chrome browser via an extension, reusing existing sessions, logins and cookies.",
+    "category": "frontend",
+    "repository": "https://github.com/ofershap/real-browser-mcp",
+    "publisher": "ofershap",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "chrome-mcp-secure",
+    "name": "chrome mcp secure",
+    "description": "Security-hardened Chrome automation and logins with post-quantum encryption, a credential vault, memory scrubbing and audit logging.",
+    "category": "frontend",
+    "repository": "https://github.com/Pantheon-Security/chrome-mcp-secure",
+    "publisher": "Pantheon-Security",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "nexus-browser-mcp",
+    "name": "nexus browser mcp",
+    "description": "Accessibility-tree browser automation with deterministic snapshots, human approval gates, redacted audit logs and console, network and Web Vitals monitoring.",
+    "category": "frontend",
+    "repository": "https://github.com/paipaipai666/nexus-browser-mcp",
+    "publisher": "paipaipai666",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "unbrowser",
+    "name": "unbrowser",
+    "description": "Lightweight native browser that runs JavaScript, follows links, fills forms, manages cookies and returns low-token BlockMaps, without Chrome.",
+    "category": "frontend",
+    "repository": "https://github.com/protostatis/unbrowser",
+    "publisher": "protostatis",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "usable-browser-agent-free",
+    "name": "usable browser agent free",
+    "description": "MCP server plus Firefox add-on that lets your agent work in your real, logged-in Firefox: accessibility snapshots with stable element refs, logins filled by alias from a local vault, hardened mode by default. Free for pe",
+    "category": "frontend",
+    "repository": "https://github.com/Savvy-Tech-Sphere/usable-browser-agent-free",
+    "publisher": "Savvy-Tech-Sphere",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "public-browser",
+    "name": "public browser",
+    "description": "Chrome automation over raw CDP with multiple tabs, cached accessibility-tree refs, server-side multi-step flow execution and a Python scripting API.",
+    "category": "frontend",
+    "repository": "https://github.com/Silbercue/public-browser",
+    "publisher": "Silbercue",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "hai-browser",
+    "name": "hai browser",
+    "description": "Let coding agents drive VS Code's Integrated Browser alongside you: snapshots, mouse and keyboard, forms, tabs, screenshots, console and network logs, a visible agent cursor, and click-to-source for React (Vite, Next.js)",
+    "category": "frontend",
+    "repository": "https://github.com/SnapBlock/hai-browser",
+    "publisher": "SnapBlock",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "cloakbrowser-mcp",
+    "name": "cloakbrowser mcp",
+    "description": "Playwright MCP-compatible browser automation using CloakBrowser Chromium.",
+    "category": "frontend",
+    "repository": "https://github.com/swimmwatch/cloakbrowser-mcp",
+    "publisher": "swimmwatch",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "aginxbrowser",
+    "name": "aginxbrowser",
+    "description": "Chromium-free agent browser with built-in V8: tiered fetching, multi-engine search, screenshots, persistent login sessions and CDP access.",
+    "category": "frontend",
+    "repository": "https://github.com/yinnho/aginxbrowser",
+    "publisher": "yinnho",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "browserdo",
+    "name": "browserdo",
+    "description": "Built for AI agents. Shared with people. MCP server for Embiody, a Windows browser for AI agents: read pages, search, click and type in real tabs, and hand a tab to a person for sign-in or captchas.",
+    "category": "frontend",
+    "repository": "https://github.com/zhaijunlong/browserdo",
+    "publisher": "zhaijunlong",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "browser-ref-mcp",
+    "name": "browser ref mcp",
+    "description": "Browser control for AI agents: semantic snapshots with numbered refs, click-by-ref with fallback resolution, and self-healing reconnects. Drives your installed Chrome/Edge, no download.",
+    "category": "frontend",
+    "repository": "https://github.com/zy2755/browser-ref-mcp",
+    "publisher": "zy2755",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "domain-mcp",
+    "name": "domain mcp",
+    "description": "Manage Dynadot domains, DNS, WHOIS, nameservers, transfers and aftermarket listings.",
+    "category": "frontend",
+    "repository": "https://github.com/joachimBrindeau/domain-mcp",
+    "publisher": "joachimBrindeau",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "astrofabric-mcp",
+    "name": "astrofabric mcp",
+    "description": "Business intelligence: company and contact discovery, verification, enrichment, business signals, lists and governed delivery.",
+    "category": "frontend",
+    "repository": "https://github.com/sam1siam/astrofabric-mcp",
+    "publisher": "sam1siam",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "vscode-tailwindshades",
+    "name": "vscode tailwindshades",
+    "description": "Tailwind CSS palettes (50–950) from any color for Tailwind v4, v3, v2 and v1, computed in OKLCH, plus the closest Tailwind color to any color. Run it with `npx tailwindshades-mcp` or use the hosted endpoint.",
+    "category": "frontend",
+    "repository": "https://github.com/bourhaouta/vscode-tailwindshades",
+    "publisher": "bourhaouta",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "chrome-dev-mcp",
+    "name": "chrome dev mcp",
+    "description": "Page inspection and runtime debugging in Chrome for AI coding agents: breakpoints, stepping, scope variables, source-mapped stacks, plus HTML/CSS, console, network and screenshots. Plain CDP with no DevTools SDK dependen",
+    "category": "frontend",
+    "repository": "https://github.com/congzhou09/chrome-dev-mcp",
+    "publisher": "congzhou09",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "motionspec",
+    "name": "motionspec",
+    "description": "Reduced-motion and WCAG 2.2.2/2.3.3 verification for web animation: validate animation specs and compile them into reduced-motion-safe CSS.",
+    "category": "frontend",
+    "repository": "https://github.com/MasterPlayspots/motionspec",
+    "publisher": "MasterPlayspots",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mcp-devtools",
+    "name": "mcp devtools",
+    "description": "Scoped access to local dev environments (filesystem, databases, processes, OpenAPI) with a command allowlist and read-only database mode.",
+    "category": "frontend",
+    "repository": "https://github.com/marin1321/mcp-devtools",
+    "publisher": "marin1321",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "atlassian-browser-mcp",
+    "name": "atlassian browser mcp",
+    "description": "Wraps mcp-atlassian with Playwright SSO login to reach Atlassian Server/Data Center behind corporate SSO (Okta, SAML, ADFS) where API tokens are unavailable.",
+    "category": "frontend",
+    "repository": "https://github.com/GeiserX/atlassian-browser-mcp",
+    "publisher": "GeiserX",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "icon-composer-mcp",
+    "name": "icon composer mcp",
+    "description": "Apple Icon Composer: create .icon bundles with Liquid Glass effects (iOS 26+), tune glass effects, set dark mode appearances and export for the App Store.",
+    "category": "frontend",
+    "repository": "https://github.com/ethbak/icon-composer-mcp",
+    "publisher": "ethbak",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "react-analyzer-mcp",
+    "name": "react analyzer mcp",
+    "description": "Analyze React code locally and generate docs or llm.txt for a whole project at once.",
+    "category": "frontend",
+    "repository": "https://github.com/azer/react-analyzer-mcp",
+    "publisher": "azer",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "figma-use",
+    "name": "figma use",
+    "description": "Figma control: create shapes, text and components, and set styles, auto-layout, variables and exports.",
+    "category": "frontend",
+    "repository": "https://github.com/dannote/figma-use",
+    "publisher": "dannote",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mcp-design-system-extractor",
+    "name": "mcp design system extractor",
+    "description": "Extract component information from Storybook design systems: HTML, styles, props, dependencies, theme tokens and metadata.",
+    "category": "frontend",
+    "repository": "https://github.com/freema/mcp-design-system-extractor",
+    "publisher": "freema",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "figma-context-mcp",
+    "name": "Figma Context MCP",
+    "description": "Gives coding agents direct access to Figma data to implement designs in one shot.",
+    "category": "frontend",
+    "repository": "https://github.com/GLips/Figma-Context-MCP",
+    "publisher": "GLips",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "shadcn-ui-mcp-server",
+    "name": "shadcn ui mcp server",
+    "description": "Access shadcn/ui v4 components, blocks, demos and metadata.",
+    "category": "frontend",
+    "repository": "https://github.com/Jpisnice/shadcn-ui-mcp-server",
+    "publisher": "Jpisnice",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "figma-flutter-mcp",
+    "name": "Figma Flutter MCP",
+    "description": "Gives coding agents Figma data to write Flutter code, including asset exports, widgets and full-screen implementations.",
+    "category": "frontend",
+    "repository": "https://github.com/mhmzdev/Figma-Flutter-MCP",
+    "publisher": "mhmzdev",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "host-html",
+    "name": "host html",
+    "description": "Publish AI-generated HTML (reports, dashboards, decks) as a shareable link, and update it in place at the same URL.",
+    "category": "frontend",
+    "repository": "https://github.com/phanosh/host-html",
+    "publisher": "phanosh",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "a11ymcp",
+    "name": "a11ymcp",
+    "description": "Test URLs and HTML for WCAG 2.0/2.1/2.2 compliance using axe-core, including color contrast, ARIA validation and orientation lock detection.",
+    "category": "frontend",
+    "repository": "https://github.com/ronantakizawa/a11ymcp",
+    "publisher": "ronantakizawa",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "next-devtools-mcp",
+    "name": "next devtools mcp",
+    "description": "Next.js runtime diagnostics, route inspection, dev server logs, docs search and upgrade guides for coding agents.",
+    "category": "frontend",
+    "repository": "https://github.com/vercel/next-devtools-mcp",
+    "publisher": "vercel",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mcp-domain-deliverability-checker",
+    "name": "mcp domain deliverability checker",
+    "description": "Audit a domain's email deliverability (SPF, DKIM, DMARC, MX, blacklists, catch-all, domain age) and get a health score via an Apify actor.",
+    "category": "frontend",
+    "repository": "https://github.com/mambalabsdev/mcp-domain-deliverability-checker",
+    "publisher": "mambalabsdev",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "wcagc-mcp",
+    "name": "wcagc mcp",
+    "description": "Accessibility scanning with axe-core (WCAG 2.1 AA, EN 301 549, PDF/UA) via wcagc: scan URLs and PDFs, crawl sites, replay journeys and read violation trends.",
+    "category": "frontend",
+    "repository": "https://github.com/WCAG-Compliance/wcagc-mcp",
+    "publisher": "WCAG-Compliance",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "reactuse",
+    "name": "reactuse",
+    "description": "Discover ReactUse React Hooks: signatures, demos and usage patterns from the library docs.",
+    "category": "frontend",
+    "repository": "https://github.com/childrentime/reactuse",
+    "publisher": "childrentime",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "csvglow",
+    "name": "csvglow",
+    "description": "Generate self-contained HTML dashboards from CSV/Excel files with interactive ECharts visualizations and sortable data tables.",
+    "category": "frontend",
+    "repository": "https://github.com/Ratnaditya-J/csvglow",
+    "publisher": "Ratnaditya-J",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "colormeshop-mcp",
+    "name": "colormeshop mcp",
+    "description": "Manage orders, products, inventory, customers, coupons and shop settings on Color Me Shop (GMO Pepabo), a Japanese e-commerce platform.",
+    "category": "frontend",
+    "repository": "https://github.com/pepabo/colormeshop-mcp",
+    "publisher": "pepabo",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "cryptotaxedge-mcp",
+    "name": "cryptotaxedge mcp",
+    "description": "US tax classification for on-chain transactions: submit a transaction hash to get its category, tax treatment, a confidence score and a review flag.",
+    "category": "frontend",
+    "repository": "https://github.com/sturs49/cryptotaxedge-mcp",
+    "publisher": "sturs49",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "lotus-wisdom-mcp",
+    "name": "lotus wisdom mcp",
+    "description": "Contemplative problem-solving using the Lotus Sutra's framework: multi-perspective reasoning, skillful means, non-dual recognition and meditation pauses.",
+    "category": "frontend",
+    "repository": "https://github.com/linxule/lotus-wisdom-mcp",
+    "publisher": "linxule",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "fontes",
+    "name": "fontes",
+    "description": "Live court decisions and legislation from official court and government websites in 120+ jurisdictions, each result linked to its source. No account or key needed for most sources.",
+    "category": "frontend",
+    "repository": "https://github.com/ykarapazar/fontes",
+    "publisher": "ykarapazar",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "catastro-gps-mcp",
+    "name": "catastro gps mcp",
+    "description": "Official cadastral parcels in 29 European countries plus the Basque and Navarre foral cadastres: look up by reference, point or postal address and get location, area, land use and GeoJSON outline.",
+    "category": "frontend",
+    "repository": "https://github.com/TheHiddenPandaDev/catastro_gps_mcp",
+    "publisher": "TheHiddenPandaDev",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "image2svg-mcp",
+    "name": "image2svg mcp",
+    "description": "Convert raster images (PNG, JPG, WebP, TIFF) to SVG from base64 or URL input, locally or via Docker.",
+    "category": "frontend",
+    "repository": "https://github.com/botmonster/image2svg-mcp",
+    "publisher": "botmonster",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "touch-browser",
+    "name": "touch browser",
+    "description": "Evidence-grounded web research: verify claims on pages with citations, confidence bands and policy reports, and synthesize multi-page sessions.",
+    "category": "frontend",
+    "repository": "https://github.com/nangman-infra/touch-browser",
+    "publisher": "nangman-infra",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "domain-search-mcp",
+    "name": "domain search mcp",
+    "description": "Domain availability and prices from Porkbun, Namecheap, GoDaddy, RDAP and WHOIS, with bulk search, registrar comparison, suggestions and social handle checks.",
+    "category": "frontend",
+    "repository": "https://github.com/dorukardahan/domain-search-mcp",
+    "publisher": "dorukardahan",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "domain-suite-mcp",
+    "name": "domain suite mcp",
+    "description": "Domain lifecycle management across Porkbun, Namecheap, GoDaddy and Cloudflare: availability, registration, DNS, SSL, email auth (SPF, DKIM, DMARC) and WHOIS.",
+    "category": "frontend",
+    "repository": "https://github.com/oso95/domain-suite-mcp",
+    "publisher": "oso95",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "muumuu-domain-mcp",
+    "name": "muumuu domain mcp",
+    "description": "Search and register Muumuu Domain (GMO Pepabo) domains, manage owned domains and contracts, and configure DNS records.",
+    "category": "frontend",
+    "repository": "https://github.com/pepabo/muumuu-domain-mcp",
+    "publisher": "pepabo",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "agent-domain-service-mcp",
+    "name": "agent domain service mcp",
+    "description": "Domain brainstorming via AgentDomainService: generate names from descriptions, score brandability and memorability, and check availability and prices.",
+    "category": "frontend",
+    "repository": "https://github.com/gregm711/agent-domain-service-mcp",
+    "publisher": "gregm711",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mcp-domain-availability",
+    "name": "mcp domain availability",
+    "description": "Check domain availability across many TLDs with DNS and WHOIS verification, bulk checking and name suggestions.",
+    "category": "frontend",
+    "repository": "https://github.com/imprvhub/mcp-domain-availability",
+    "publisher": "imprvhub",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "domain-search-king-mcp",
+    "name": "domain search king mcp",
+    "description": "Domain name search that returns only .com domains verified as available via live Verisign RDAP checks.",
+    "category": "frontend",
+    "repository": "https://github.com/johnsmalls22-rgb/domain-search-king-mcp",
+    "publisher": "johnsmalls22-rgb",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "mcp-domain-to-linkedin-url-resolver",
+    "name": "mcp domain to linkedin url resolver",
+    "description": "Resolve a company domain or name to its LinkedIn company URL, with confidence scoring and firmographic metadata.",
+    "category": "frontend",
+    "repository": "https://github.com/mambalabsdev/mcp-domain-to-linkedin-url-resolver",
+    "publisher": "mambalabsdev",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "astroway-mcp",
+    "name": "astroway mcp",
+    "description": "AstroWay Calculation API: natal charts, synastry, transits, Vedic dashas and vargas, tarot, numerology, Human Design and AI horoscopes.",
+    "category": "frontend",
+    "repository": "https://github.com/astroway/astroway-mcp",
+    "publisher": "astroway",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "domain-lookup-mcp",
+    "name": "domain lookup mcp",
+    "description": "Domain name lookup via RDAP, falling back to WHOIS.",
+    "category": "frontend",
+    "repository": "https://github.com/dotemacs/domain-lookup-mcp",
+    "publisher": "dotemacs",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "instadomain-mcp",
+    "name": "instadomain mcp",
+    "description": "Domain registration: check availability, buy domains via Stripe or x402 and auto-configure Cloudflare DNS.",
+    "category": "frontend",
+    "repository": "https://github.com/nach-dakwale/instadomain-mcp",
+    "publisher": "nach-dakwale",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  },
+  {
+    "id": "htmldrop",
+    "name": "htmldrop",
+    "description": "Publish HTML reports, dashboards and demos as shareable links with expiry, social preview cards and optional password protection. Self-hostable.",
+    "category": "frontend",
+    "repository": "https://github.com/vin-spiegel/htmldrop",
+    "publisher": "vin-spiegel",
+    "version": "latest",
+    "license": "See repository",
+    "installMethod": "manual-github",
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "dependencies": [],
+    "permissions": [
+      "filesystem-project",
+      "network-http"
+    ],
+    "compatibleAgents": [
+      "antigravity",
+      "opencode",
+      "kimi",
+      "claude",
+      "gemini-cli",
+      "cursor",
+      "windsurf",
+      "roo-code"
+    ],
+    "verificationStatus": "cataloged"
+  }
 ]

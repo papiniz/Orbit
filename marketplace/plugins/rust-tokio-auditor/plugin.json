@@ -1,0 +1,16 @@
+{
+  "name": "rust-tokio-auditor",
+  "displayName": "Rust & Tokio Async Auditor",
+  "version": "1.0.0",
+  "description": "Verify unsafe invariants, eliminate blocking calls in async tasks, prevent locks-across-await deadlocks, and remove untrusted-input panics.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /rust-tokio-auditor on the active file or directory",
+    "Audit this task strictly with Rust & Tokio Async Auditor standards",
+    "Produce a concise verification report using /rust-tokio-auditor"
+  ]
+}

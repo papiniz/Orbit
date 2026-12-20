@@ -1,0 +1,16 @@
+{
+  "name": "lua-js-ast-deobf",
+  "displayName": "Lua & JS AST Deobfuscator",
+  "version": "1.0.0",
+  "description": "Static-only AST simplification for obfuscated JS/Lua: decoder extraction, constant folding, switch-dispatcher unflattening, and safe symbol renaming.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /lua-js-ast-deobf on the active file or directory",
+    "Audit this task strictly with Lua & JS AST Deobfuscator standards",
+    "Produce a concise verification report using /lua-js-ast-deobf"
+  ]
+}

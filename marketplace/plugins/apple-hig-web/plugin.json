@@ -1,0 +1,16 @@
+{
+  "name": "apple-hig-web",
+  "displayName": "Apple-Inspired Web Craft",
+  "version": "1.0.0",
+  "description": "Single-family optical typography (-0.025em display, 1.5 body), disciplined whitespace, hardware-anchored storytelling, native OS cursor restraint, and tabular numerals.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /apple-hig-web on the active file or directory",
+    "Audit this task strictly with Apple-Inspired Web Craft standards",
+    "Produce a concise verification report using /apple-hig-web"
+  ]
+}

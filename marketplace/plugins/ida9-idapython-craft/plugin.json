@@ -1,0 +1,16 @@
+{
+  "name": "ida9-idapython-craft",
+  "displayName": "IDA 9 IDAPython Automation",
+  "version": "1.0.0",
+  "description": "Clean IDA 8/9 compatible IDAPython scripts using ida_funcs/ida_bytes/ida_xref/ida_hexrays with dry-run previews and zero deprecated shims.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /ida9-idapython-craft on the active file or directory",
+    "Audit this task strictly with IDA 9 IDAPython Automation standards",
+    "Produce a concise verification report using /ida9-idapython-craft"
+  ]
+}

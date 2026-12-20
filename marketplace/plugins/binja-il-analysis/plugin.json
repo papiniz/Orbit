@@ -1,0 +1,16 @@
+{
+  "name": "binja-il-analysis",
+  "displayName": "Binary Ninja IL Analysis",
+  "version": "1.0.0",
+  "description": "Evidence-backed analysis across LLIL, MLIL, and HLIL for data-flow tracking, SSA variable recovery, and type propagation.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /binja-il-analysis on the active file or directory",
+    "Audit this task strictly with Binary Ninja IL Analysis standards",
+    "Produce a concise verification report using /binja-il-analysis"
+  ]
+}

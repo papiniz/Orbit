@@ -1,0 +1,16 @@
+{
+  "name": "prompt-quality-gate",
+  "displayName": "Prompt Quality Gate",
+  "version": "1.0.0",
+  "description": "Convert vague prompts into crisp, testable specs with clear constraints, explicit acceptance criteria, and zero filler prose.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /prompt-quality-gate on the active file or directory",
+    "Audit this task strictly with Prompt Quality Gate standards",
+    "Produce a concise verification report using /prompt-quality-gate"
+  ]
+}

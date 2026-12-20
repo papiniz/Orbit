@@ -1,0 +1,16 @@
+{
+  "name": "yara-rule-engineer",
+  "displayName": "High-Signal YARA Engineer",
+  "version": "1.0.0",
+  "description": "Draft low-false-positive YARA rules from verified unique byte/code artifacts with strict filesize guards, metadata, and FP test notes.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /yara-rule-engineer on the active file or directory",
+    "Audit this task strictly with High-Signal YARA Engineer standards",
+    "Produce a concise verification report using /yara-rule-engineer"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "mcp-server-builder",
+  "displayName": "MCP Server Builder",
+  "version": "1.0.0",
+  "description": "Zero-bloat stdio/HTTP MCP server architecture with strict JSON schemas, clean stdout JSON-RPC hygiene, timeouts, and cancellation handling.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /mcp-server-builder on the active file or directory",
+    "Audit this task strictly with MCP Server Builder standards",
+    "Produce a concise verification report using /mcp-server-builder"
+  ]
+}

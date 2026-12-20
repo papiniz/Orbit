@@ -1,0 +1,16 @@
+{
+  "name": "webview2-desktop-polish",
+  "displayName": "WebView2 Native Desktop Polish",
+  "version": "1.0.0",
+  "description": "Frameless Win32 WM_NCCALCSIZE=0 titlebar, DWM corners, native drag/resize, chrome user-select:none, thin scrollbars, and suppressed browser context menu.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /webview2-desktop-polish on the active file or directory",
+    "Audit this task strictly with WebView2 Native Desktop Polish standards",
+    "Produce a concise verification report using /webview2-desktop-polish"
+  ]
+}

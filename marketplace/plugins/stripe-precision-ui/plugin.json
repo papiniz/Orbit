@@ -1,0 +1,16 @@
+{
+  "name": "stripe-precision-ui",
+  "displayName": "Stripe-Inspired Docs & Pricing UI",
+  "version": "1.0.0",
+  "description": "Crystal-clear pricing tables with no dark patterns, interactive API snippets, tight alignment grid, restrained hairline borders, and effortless scannability.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /stripe-precision-ui on the active file or directory",
+    "Audit this task strictly with Stripe-Inspired Docs & Pricing UI standards",
+    "Produce a concise verification report using /stripe-precision-ui"
+  ]
+}

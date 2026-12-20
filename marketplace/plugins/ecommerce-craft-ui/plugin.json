@@ -1,0 +1,16 @@
+{
+  "name": "ecommerce-craft-ui",
+  "displayName": "E-Commerce Craft Storefront",
+  "version": "1.0.0",
+  "description": "Photography-led product grids, clean variant matrices, inline shipping/returns facts, accessible cart drawer, and zero fake urgency timers.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /ecommerce-craft-ui on the active file or directory",
+    "Audit this task strictly with E-Commerce Craft Storefront standards",
+    "Produce a concise verification report using /ecommerce-craft-ui"
+  ]
+}

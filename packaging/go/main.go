@@ -99,6 +99,19 @@ type InstallProgress struct {
 	Error            string `json:"error"`
 }
 
+type PluginDef struct {
+	ID          string   `json:"id"`
+	Name        string   `json:"name"`
+	Version     string   `json:"version"`
+	Author      string   `json:"author"`
+	Description string   `json:"description"`
+	Category    string   `json:"category"`
+	Tags        []string `json:"tags"`
+	Skills      []string `json:"skills"`
+	Kind        string   `json:"kind"`
+	Installed   bool     `json:"installed"`
+}
+
 type AppServer struct {
 	orbitRoot   string
 	store       *StateStore
@@ -106,8 +119,10 @@ type AppServer struct {
 	skillsByID  map[string]SkillIndexEntry
 	collections []CollectionDef
 	mcpServers  []McpDef
+	plugins     []PluginDef
 	blacklist   BlacklistFile
 	blockedIDs  map[string]BlacklistEntry
+	zipStore    mktZipStore
 	instMu      sync.Mutex
 	instProg    InstallProgress
 }
@@ -160,9 +175,31 @@ func (a *AppServer) getInstallStatus() InstallProgress {
 		p.State = "idle"
 	}
 	p.TargetDir = targetMkt
-	p.AlreadyInstalled = exists(filepath.Join(targetMkt, "skills", "_index.json")) && len(a.skills) > 0 && a.installMarkerExists()
+	hasZip := exists(filepath.Join(targetRoot, "marketplace.zip"))
+	hasDisk := exists(filepath.Join(targetMkt, "skills", "_index.json")) && a.installMarkerExists()
+	p.AlreadyInstalled = (hasZip || hasDisk) && len(a.skills) > 0
 	if p.SourceDir == "" {
-		p.SourceDir = resolveMarketplaceSource()
+		if hasZip {
+			p.SourceDir = filepath.Join(targetRoot, "marketplace.zip")
+		} else if info, ok := readSFXFooter(); ok {
+			p.SourceDir = "Orbit.exe (embedded)"
+			if p.TotalFiles == 0 {
+				p.TotalFiles = info.TotalFiles
+				p.TotalBytes = info.TotalBytes
+				p.RemainingFiles = info.TotalFiles
+				p.RemainingBytes = info.TotalBytes
+			}
+		} else if src := resolveMarketplaceSource(); src != "" {
+			p.SourceDir = src
+		} else if defaultMarketplaceBaseURL() != "" {
+			p.SourceDir = "Cloudflare R2"
+			if p.TotalFiles == 0 {
+				p.TotalFiles = remoteMktFiles
+				p.TotalBytes = remoteMktGzSize
+				p.RemainingFiles = remoteMktFiles
+				p.RemainingBytes = remoteMktGzSize
+			}
+		}
 	}
 	return p
 }
@@ -178,8 +215,138 @@ func (a *AppServer) startMarketplaceInstall() InstallProgress {
 		a.instMu.Unlock()
 		return p
 	}
-	src := resolveMarketplaceSource()
 	dst := filepath.Join(a.store.dataDir, "marketplace")
+	if info, ok := readSFXFooter(); ok {
+		a.instProg = InstallProgress{
+			State:          "copying",
+			SourceDir:      "Orbit.exe (embedded)",
+			TargetDir:      dst,
+			TotalFiles:     info.TotalFiles,
+			RemainingFiles: info.TotalFiles,
+			TotalBytes:     info.TotalBytes,
+			RemainingBytes: info.TotalBytes,
+		}
+		a.instMu.Unlock()
+		go func() {
+			err := extractSFXArchive(info, dst, func(copiedFiles int, copiedBytes int64, eta int, current string) {
+				pct := 100
+				if info.TotalBytes > 0 {
+					pct = int((copiedBytes * 100) / info.TotalBytes)
+					if pct > 99 && copiedFiles < info.TotalFiles {
+						pct = 99
+					}
+				}
+				remFiles := info.TotalFiles - copiedFiles
+				if remFiles < 0 {
+					remFiles = 0
+				}
+				remBytes := info.TotalBytes - copiedBytes
+				if remBytes < 0 {
+					remBytes = 0
+				}
+				a.instMu.Lock()
+				a.instProg.CopiedFiles = copiedFiles
+				a.instProg.RemainingFiles = remFiles
+				a.instProg.CopiedBytes = copiedBytes
+				a.instProg.RemainingBytes = remBytes
+				a.instProg.Percent = pct
+				a.instProg.EtaSeconds = eta
+				a.instProg.CurrentFile = current
+				a.instMu.Unlock()
+			})
+			if err != nil {
+				a.instMu.Lock()
+				a.instProg.State = "error"
+				a.instProg.Error = err.Error()
+				a.instMu.Unlock()
+				return
+			}
+			_ = os.WriteFile(filepath.Join(dst, ".orbit-installed"), []byte(time.Now().UTC().Format(time.RFC3339)+"\n"), 0o644)
+			a.orbitRoot = a.store.dataDir
+			a.loadCatalogs()
+			a.instMu.Lock()
+			a.instProg.State = "done"
+			a.instProg.Percent = 100
+			a.instProg.CopiedFiles = info.TotalFiles
+			a.instProg.RemainingFiles = 0
+			a.instProg.CopiedBytes = info.TotalBytes
+			a.instProg.RemainingBytes = 0
+			a.instProg.EtaSeconds = 0
+			a.instProg.AlreadyInstalled = true
+			a.instMu.Unlock()
+		}()
+		return a.getInstallStatus()
+	}
+	src := resolveMarketplaceSource()
+	if src == "" && defaultMarketplaceBaseURL() != "" {
+		a.instProg = InstallProgress{
+			State:          "copying",
+			SourceDir:      "Cloudflare R2",
+			TargetDir:      filepath.Join(a.store.dataDir, "marketplace.zip"),
+			TotalFiles:     remoteMktFiles,
+			RemainingFiles: remoteMktFiles,
+			TotalBytes:     remoteMktGzSize,
+			RemainingBytes: remoteMktGzSize,
+		}
+		a.instMu.Unlock()
+		go func() {
+			mf, err := downloadMarketplaceZip(a.store.dataDir, func(pct, copiedFiles int, copiedBytes, totalBytes int64, eta int, current string) {
+				remFiles := remoteMktFiles - copiedFiles
+				if remFiles < 0 {
+					remFiles = 0
+				}
+				remBytes := totalBytes - copiedBytes
+				if remBytes < 0 {
+					remBytes = 0
+				}
+				a.instMu.Lock()
+				a.instProg.CopiedFiles = copiedFiles
+				a.instProg.RemainingFiles = remFiles
+				a.instProg.TotalBytes = totalBytes
+				a.instProg.CopiedBytes = copiedBytes
+				a.instProg.RemainingBytes = remBytes
+				a.instProg.Percent = pct
+				a.instProg.EtaSeconds = eta
+				a.instProg.CurrentFile = current
+				a.instMu.Unlock()
+			})
+			if err != nil {
+				a.instMu.Lock()
+				a.instProg.State = "error"
+				a.instProg.Error = err.Error()
+				a.instMu.Unlock()
+				return
+			}
+			a.loadCatalogs()
+			a.instMu.Lock()
+			a.instProg.State = "done"
+			a.instProg.Percent = 100
+			a.instProg.TotalFiles = mf.Files
+			a.instProg.CopiedFiles = mf.Files
+			a.instProg.RemainingFiles = 0
+			a.instProg.TotalBytes = mf.archiveSize()
+			a.instProg.CopiedBytes = mf.archiveSize()
+			a.instProg.RemainingBytes = 0
+			a.instProg.EtaSeconds = 0
+			a.instProg.AlreadyInstalled = true
+			a.instMu.Unlock()
+		}()
+		return a.getInstallStatus()
+	}
+	if src != "" {
+		a.orbitRoot = filepath.Dir(src)
+		a.loadCatalogs()
+		a.instProg = InstallProgress{
+			State:            "done",
+			SourceDir:        src,
+			TargetDir:        src,
+			Percent:          100,
+			AlreadyInstalled: true,
+		}
+		p := a.instProg
+		a.instMu.Unlock()
+		return p
+	}
 	if src == "" {
 		a.instProg = InstallProgress{State: "error", TargetDir: dst, Error: "marketplace klasoru bulunamadi"}
 		p := a.instProg
@@ -314,11 +481,19 @@ func (a *AppServer) readCatalogFile(diskRel, embedPath string) []byte {
 }
 
 func (a *AppServer) loadCatalogs() {
-	var idx SkillIndexFile
-	if b := a.readCatalogFile(filepath.Join("marketplace", "skills", "_index.json"), "catalog/skills_index.json"); len(b) > 0 {
-		_ = json.Unmarshal(b, &idx)
+	var idxEmb, idxDisk SkillIndexFile
+	if b, err := embeddedCatalog.ReadFile("catalog/skills_index.json"); err == nil && len(b) > 0 {
+		_ = json.Unmarshal(b, &idxEmb)
+	}
+	if b, err := os.ReadFile(filepath.Join(a.orbitRoot, "marketplace", "skills", "_index.json")); err == nil && len(b) > 0 {
+		_ = json.Unmarshal(b, &idxDisk)
+	}
+	idx := idxEmb
+	if len(idxDisk.Skills) > len(idxEmb.Skills) {
+		idx = idxDisk
 	}
 	a.skills = idx.Skills
+	a.skillsByID = make(map[string]SkillIndexEntry, len(a.skills))
 	for _, s := range a.skills {
 		a.skillsByID[s.ID] = s
 	}
@@ -338,11 +513,31 @@ func (a *AppServer) loadCatalogs() {
 	}
 	a.collections = cols
 
-	var mcps []McpDef
-	if b := a.readCatalogFile(filepath.Join("marketplace", "mcp", "catalog.json"), "catalog/mcp_catalog.json"); len(b) > 0 {
-		_ = json.Unmarshal(b, &mcps)
+	var mcpsEmb, mcpsDisk []McpDef
+	if b, err := embeddedCatalog.ReadFile("catalog/mcp_catalog.json"); err == nil && len(b) > 0 {
+		_ = json.Unmarshal(b, &mcpsEmb)
 	}
-	a.mcpServers = mcps
+	if b, err := os.ReadFile(filepath.Join(a.orbitRoot, "marketplace", "mcp", "catalog.json")); err == nil && len(b) > 0 {
+		_ = json.Unmarshal(b, &mcpsDisk)
+	}
+	if len(mcpsDisk) > len(mcpsEmb) {
+		a.mcpServers = mcpsDisk
+	} else {
+		a.mcpServers = mcpsEmb
+	}
+
+	var plEmb, plDisk []PluginDef
+	if b, err := embeddedCatalog.ReadFile("catalog/plugins_catalog.json"); err == nil && len(b) > 0 {
+		_ = json.Unmarshal(b, &plEmb)
+	}
+	if b, err := os.ReadFile(filepath.Join(a.orbitRoot, "marketplace", "plugins", "catalog.json")); err == nil && len(b) > 0 {
+		_ = json.Unmarshal(b, &plDisk)
+	}
+	if len(plDisk) > len(plEmb) {
+		a.plugins = plDisk
+	} else {
+		a.plugins = plEmb
+	}
 
 	var bl BlacklistFile
 	if b := a.readCatalogFile(filepath.Join("marketplace", "security", "blacklist.json"), "catalog/blacklist.json"); len(b) > 0 {
@@ -438,8 +633,22 @@ func (a *AppServer) installSkillToAgent(skillID, agentID, scope, workspacePath s
 		return map[string]any{"ok": false, "skillId": skillID, "agentId": agentID, "error": "skill katalogda bulunamadi"}
 	}
 	srcDir := a.skillDiskDir(entry)
+	var cleanupStage string
 	if !exists(filepath.Join(srcDir, "SKILL.md")) {
-		return map[string]any{"ok": false, "skillId": skillID, "agentId": agentID, "error": "marketplace/skills klasoru bulunamadi"}
+		zp := a.marketplaceZipPath()
+		if zp == "" || !a.zipStore.hasSkill(zp, entry.Path) {
+			return map[string]any{"ok": false, "skillId": skillID, "agentId": agentID, "error": "marketplace paketi bulunamadi"}
+		}
+		stageDir, err := os.MkdirTemp("", "orbit-skill-*")
+		if err != nil {
+			return map[string]any{"ok": false, "skillId": skillID, "agentId": agentID, "error": err.Error()}
+		}
+		cleanupStage = stageDir
+		defer os.RemoveAll(cleanupStage)
+		if !a.zipStore.extractSkill(zp, entry.Path, stageDir) {
+			return map[string]any{"ok": false, "skillId": skillID, "agentId": agentID, "error": "skill arsivden cikarilamadi"}
+		}
+		srcDir = stageDir
 	}
 	agent, ok := findAgent(agentID)
 	if !ok {
@@ -742,6 +951,12 @@ func (a *AppServer) handler() http.Handler {
 			skillMd := ""
 			if b, err := os.ReadFile(filepath.Join(diskDir, "SKILL.md")); err == nil {
 				skillMd = string(b)
+			} else if zp := a.marketplaceZipPath(); zp != "" {
+				if zb, ok := a.zipStore.readSkillFile(zp, entry.Path, "SKILL.md"); ok {
+					skillMd = string(zb)
+				} else {
+					skillMd = entry.Description
+				}
 			} else {
 				skillMd = entry.Description
 			}
@@ -751,6 +966,13 @@ func (a *AppServer) handler() http.Handler {
 				_ = json.Unmarshal(b, &manifest)
 				if c, ok := manifest["source_commit"].(string); ok {
 					commit = c
+				}
+			} else if zp := a.marketplaceZipPath(); zp != "" {
+				if zb, ok := a.zipStore.readSkillFile(zp, entry.Path, "manifest.json"); ok {
+					_ = json.Unmarshal(zb, &manifest)
+					if c, ok := manifest["source_commit"].(string); ok {
+						commit = c
+					}
 				}
 			}
 			var insts []InstalledSkillRec
@@ -822,6 +1044,67 @@ func (a *AppServer) handler() http.Handler {
 			}
 			writeJSON(w, 200, map[string]any{"collectionId": col.ID, "results": out})
 
+		case r.Method == "GET" && p == "/api/plugins":
+			q := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
+			cat := strings.TrimSpace(r.URL.Query().Get("category"))
+			plRoot := filepath.Join(homeDir(), ".gemini", "config", "plugins")
+			out := make([]PluginDef, 0, len(a.plugins))
+			cats := map[string]int{}
+			for _, pl := range a.plugins {
+				cats[pl.Category]++
+				if cat != "" && pl.Category != cat {
+					continue
+				}
+				if q != "" && !strings.Contains(strings.ToLower(pl.ID+" "+pl.Name+" "+pl.Description+" "+strings.Join(pl.Tags, " ")), q) {
+					continue
+				}
+				cp := pl
+				cp.Installed = exists(filepath.Join(plRoot, pl.ID, "plugin.json"))
+				out = append(out, cp)
+			}
+			writeJSON(w, 200, map[string]any{"plugins": out, "total": len(a.plugins), "categories": sortCounts(cats), "installDir": plRoot})
+
+		case r.Method == "POST" && p == "/api/plugins/install":
+			body := readBody(r)
+			id := asString(body, "pluginId")
+			if !safeIDRe.MatchString(id) {
+				writeJSON(w, 400, map[string]any{"error": "gecersiz plugin id"})
+				return
+			}
+			plRoot := filepath.Join(homeDir(), ".gemini", "config", "plugins")
+			dst := filepath.Join(plRoot, id)
+			srcDisk := filepath.Join(a.orbitRoot, "marketplace", "plugins", id)
+			if exists(filepath.Join(srcDisk, "plugin.json")) {
+				_ = os.RemoveAll(dst)
+				if err := copyDir(srcDisk, dst); err != nil {
+					writeJSON(w, 500, map[string]any{"error": err.Error()})
+					return
+				}
+				writeJSON(w, 200, map[string]any{"ok": true, "pluginId": id, "targetDir": dst})
+				return
+			}
+			if zp := a.marketplaceZipPath(); zp != "" && a.zipStore.extractPlugin(zp, id, dst) {
+				writeJSON(w, 200, map[string]any{"ok": true, "pluginId": id, "targetDir": dst})
+				return
+			}
+			writeJSON(w, 404, map[string]any{"error": "plugin paketi bulunamadi"})
+
+		case r.Method == "POST" && p == "/api/plugins/remove":
+			body := readBody(r)
+			id := asString(body, "pluginId")
+			if !safeIDRe.MatchString(id) {
+				writeJSON(w, 400, map[string]any{"error": "gecersiz plugin id"})
+				return
+			}
+			dst := filepath.Join(homeDir(), ".gemini", "config", "plugins", id)
+			if exists(dst) {
+				if err := os.RemoveAll(dst); err != nil {
+					writeJSON(w, 500, map[string]any{"error": err.Error()})
+					return
+				}
+			}
+			writeJSON(w, 200, map[string]any{"ok": true, "pluginId": id})
+
 		case r.Method == "GET" && p == "/api/mcp":
 			q := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
 			out := make([]McpDef, 0, len(a.mcpServers))
@@ -877,9 +1160,9 @@ func (a *AppServer) handler() http.Handler {
 
 		case r.Method == "GET" && p == "/api/prompts":
 			a.store.mu.Lock()
-			remoteURL, _ := a.store.state.Settings["promptsApiUrl"].(string)
+			remoteURL := resolvePromptsAPIURL(a.store.state.Settings)
 			a.store.mu.Unlock()
-			if remoteURL = strings.TrimRight(strings.TrimSpace(remoteURL), "/"); remoteURL != "" {
+			if remoteURL != "" {
 				client := &http.Client{Timeout: 8 * time.Second}
 				target := remoteURL + "/prompts"
 				if r.URL.RawQuery != "" {
@@ -935,9 +1218,9 @@ func (a *AppServer) handler() http.Handler {
 			}
 			jbVal, _ := body["isJailbreak"].(bool)
 			a.store.mu.Lock()
-			remoteURL, _ := a.store.state.Settings["promptsApiUrl"].(string)
+			remoteURL := resolvePromptsAPIURL(a.store.state.Settings)
 			a.store.mu.Unlock()
-			if remoteURL = strings.TrimRight(strings.TrimSpace(remoteURL), "/"); remoteURL != "" {
+			if remoteURL != "" {
 				payload, _ := json.Marshal(map[string]any{
 					"title": title, "model": firstNonEmpty(asString(body, "model"), "Other"),
 					"type": firstNonEmpty(asString(body, "type"), "other"), "isJailbreak": jbVal,
@@ -975,9 +1258,9 @@ func (a *AppServer) handler() http.Handler {
 		case r.Method == "DELETE" && strings.HasPrefix(p, "/api/prompts/"):
 			id := strings.TrimPrefix(p, "/api/prompts/")
 			a.store.mu.Lock()
-			remoteURL, _ := a.store.state.Settings["promptsApiUrl"].(string)
+			remoteURL := resolvePromptsAPIURL(a.store.state.Settings)
 			a.store.mu.Unlock()
-			if remoteURL = strings.TrimRight(strings.TrimSpace(remoteURL), "/"); remoteURL != "" {
+			if remoteURL != "" {
 				reqOut, _ := http.NewRequest("DELETE", remoteURL+"/prompts/"+url.PathEscape(id), nil)
 				client := &http.Client{Timeout: 8 * time.Second}
 				resp, err := client.Do(reqOut)

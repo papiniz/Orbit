@@ -1,0 +1,16 @@
+{
+  "name": "api-auth-hardener",
+  "displayName": "API Auth & Session Hardener",
+  "version": "1.0.0",
+  "description": "Audit Argon2id/bcrypt hashing, CSPRNG tokens, cookie flags, JWT pinning/exp/aud/iss, OAuth2 PKCE, refresh rotation, and endpoint RBAC checks.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /api-auth-hardener on the active file or directory",
+    "Audit this task strictly with API Auth & Session Hardener standards",
+    "Produce a concise verification report using /api-auth-hardener"
+  ]
+}

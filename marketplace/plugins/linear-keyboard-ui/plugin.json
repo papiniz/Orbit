@@ -1,0 +1,16 @@
+{
+  "name": "linear-keyboard-ui",
+  "displayName": "Linear-Inspired Fast SaaS UI",
+  "version": "1.0.0",
+  "description": "Keyboard-first command palette workflows, instant state feedback, dense yet calm list rows, monochrome chrome with surgical status color.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /linear-keyboard-ui on the active file or directory",
+    "Audit this task strictly with Linear-Inspired Fast SaaS UI standards",
+    "Produce a concise verification report using /linear-keyboard-ui"
+  ]
+}

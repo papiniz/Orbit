@@ -23,6 +23,12 @@ export const api = {
   removeSkill: (payload) => request('/api/skills/remove', { method: 'POST', body: JSON.stringify(payload) }),
   collections: () => request('/api/collections'),
   installCollection: (payload) => request('/api/collections/install', { method: 'POST', body: JSON.stringify(payload) }),
+  plugins: (params = {}) => {
+    const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v)).toString();
+    return request(`/api/plugins${query ? `?${query}` : ''}`);
+  },
+  installPlugin: (pluginId) => request('/api/plugins/install', { method: 'POST', body: JSON.stringify({ pluginId }) }),
+  removePlugin: (pluginId) => request('/api/plugins/remove', { method: 'POST', body: JSON.stringify({ pluginId }) }),
   mcp: (params = {}) => {
     const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v)).toString();
     return request(`/api/mcp${query ? `?${query}` : ''}`);

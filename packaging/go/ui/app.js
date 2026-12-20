@@ -1,5 +1,11 @@
 import { api } from '/api.js';
 
+document.addEventListener('contextmenu', (e) => {
+  const tag = e.target?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.closest?.('pre, code, .mono, .selectable')) return;
+  e.preventDefault();
+});
+
 const I18N = {
   tr: {
     nav: {
@@ -7,6 +13,7 @@ const I18N = {
       agents: 'Araçların',
       skills: 'Yetenekler',
       packs: 'Paketler',
+      plugins: 'Pluginler',
       prompts: 'Promptlar',
       mcp: 'Bağlantılar',
       security: 'Güvenlik ve yedek',
@@ -26,6 +33,7 @@ const I18N = {
       agents: ['Araçların', 'Algılanan yapay zeka araçlarını yönet ve uyumluluğunu kontrol et'],
       skills: ['Yetenekler', 'Orijinal GitHub kaynaklarından indirilen yetenekleri incele ve kur'],
       packs: ['Paketler', 'İhtiyacına göre hazırlanmış hazır yetenek setlerini tek seferde kur'],
+      plugins: ['Pluginler', 'Antigravity için slash komutlu yerel pluginleri tek tıkla kur ve yönet'],
       prompts: ['Promptlar', 'Model, tür ve jailbreak etiketine göre prompt paylaş ve sakla'],
       mcp: ['Bağlantılar', 'Araçlarına dosya, tarayıcı, veritabanı ve servis bağlantıları ekle'],
       security: ['Güvenlik ve yedek', 'Yapılan tüm değişikliklerin yedeğini gör ve tek tıkla geri al'],
@@ -165,7 +173,7 @@ const I18N = {
       switchDark: 'Koyu temaya geç',
       workspace: 'Varsayılan proje klasörü',
       promptsApi: 'Topluluk Prompt API (Cloudflare D1)',
-      promptsApiSub: 'Boş bırakırsan yerel diske kaydedilir. Worker URL girersen herkes aynı veritabanını kullanır.',
+      promptsApiSub: 'Boş bırakırsan gömülü topluluk sunucusu kullanılır. İstersen kendi API adresinle değiştirebilirsin.',
       save: 'Kaydet',
       rerun: 'Kurulum sihirbazını tekrar aç',
       dataDir: 'Yerel veri klasörü',
@@ -218,6 +226,7 @@ const I18N = {
       agents: 'Agents',
       skills: 'Skills',
       packs: 'Packs',
+      plugins: 'Plugins',
       prompts: 'Prompts',
       mcp: 'Connections',
       security: 'Security & backups',
@@ -237,6 +246,7 @@ const I18N = {
       agents: ['Agents', 'Manage detected AI tools and verify compatibility'],
       skills: ['Skills', 'Browse original upstream GitHub skills and install in one click'],
       packs: ['Packs', 'Install curated skill bundles tailored to your workflow'],
+      plugins: ['Plugins', 'Browse and install native slash-command plugins for Antigravity in one click'],
       prompts: ['Prompts', 'Upload, tag, and filter prompts by AI model, type, and jailbreak flag'],
       mcp: ['Connections', 'Add filesystem, browser, database, and service tools via MCP'],
       security: ['Security & backups', 'Inspect backups and restore any previous state in one click'],
@@ -376,7 +386,7 @@ const I18N = {
       switchDark: 'Switch to dark',
       workspace: 'Default project folder',
       promptsApi: 'Community Prompts API (Cloudflare D1)',
-      promptsApiSub: 'Leave blank for local disk storage. Paste your Worker URL to share prompts globally.',
+      promptsApiSub: 'Leave blank to use the built-in community server, or enter a custom API URL to override.',
       save: 'Save',
       rerun: 'Run setup wizard again',
       dataDir: 'Local data folder',
@@ -789,9 +799,15 @@ async function launchSetupWizard() {
     setupScreen.querySelectorAll('[data-wiz-pack]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.wizPack;
-        if (state.selectedPacks.has(id)) state.selectedPacks.delete(id);
-        else state.selectedPacks.add(id);
-        draw();
+        if (state.selectedPacks.has(id)) {
+          state.selectedPacks.delete(id);
+          btn.classList.remove('selected');
+        } else {
+          state.selectedPacks.add(id);
+          btn.classList.add('selected');
+        }
+        const nb = document.getElementById('wiz-next');
+        if (nb) nb.disabled = state.selectedPacks.size === 0;
       });
     });
     setupScreen.querySelectorAll('input[name="wiz-scope"]').forEach((r) => {
@@ -804,26 +820,35 @@ async function launchSetupWizard() {
       draw();
       const agentIds = Array.from(state.selectedAgents);
       const selectedCols = collections.filter((c) => state.selectedPacks.has(c.id));
+      const uniqueSkillIds = Array.from(new Set(selectedCols.flatMap((c) => c.skillIds || [])));
       let ok = 0;
       let fail = 0;
       const bar = document.getElementById('wiz-progress');
       const txt = document.getElementById('wiz-progress-text');
-      for (let i = 0; i < selectedCols.length; i += 1) {
-        const col = selectedCols[i];
-        if (txt) txt.textContent = `${packMeta(col).title} (${i + 1} / ${selectedCols.length})`;
-        if (bar) bar.style.width = `${Math.round(((i + 0.5) / selectedCols.length) * 100)}%`;
-        try {
-          const res = await api.installCollection({ collectionId: col.id, agentIds, scope: state.scope, workspacePath: state.scope === 'workspace' ? state.workspacePath : null });
-          for (const entry of res.results || []) {
-            for (const item of entry.results || []) {
+      let nextIdx = 0;
+      let doneCount = 0;
+      const workerCount = Math.min(4, uniqueSkillIds.length);
+      const runWorker = async () => {
+        while (nextIdx < uniqueSkillIds.length) {
+          const i = nextIdx;
+          nextIdx += 1;
+          const skillId = uniqueSkillIds[i];
+          if (txt) txt.textContent = `${skillId} (${doneCount + 1} / ${uniqueSkillIds.length})`;
+          try {
+            const res = await api.installSkill({ skillId, agentIds, scope: state.scope, workspacePath: state.scope === 'workspace' ? state.workspacePath : null });
+            for (const item of res.results || []) {
               if (item.ok) ok += 1;
               else fail += 1;
             }
+          } catch {
+            fail += 1;
           }
-        } catch {
-          fail += 1;
+          doneCount += 1;
+          if (bar) bar.style.width = `${Math.round((doneCount / Math.max(uniqueSkillIds.length, 1)) * 100)}%`;
+          if (txt) txt.textContent = `${skillId} (${doneCount} / ${uniqueSkillIds.length})`;
         }
-      }
+      };
+      await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
       if (bar) bar.style.width = '100%';
       await api.saveSettings({ setupCompleted: true, defaultWorkspace: state.workspacePath });
       state.installing = false;
@@ -856,6 +881,7 @@ async function renderView(view) {
     else if (view === 'agents') await renderAgents();
     else if (view === 'skills') await renderSkills();
     else if (view === 'packs') await renderPacks();
+    else if (view === 'plugins') await renderPlugins();
     else if (view === 'prompts') await renderPrompts();
     else if (view === 'mcp') await renderMcp();
     else if (view === 'security') await renderSecurity();
@@ -1185,6 +1211,114 @@ async function renderMcp() {
   });
 }
 
+async function renderPlugins() {
+  const isTr = cachedLang === 'tr';
+  const labels = isTr ? {
+    searchPh: 'Plugin ara (freeslop, apple, ghidra, mcp...)',
+    allCats: 'Tüm kategoriler',
+    install: 'Kur',
+    remove: 'Kaldır',
+    installed: 'Kurulu',
+    doneInstall: (n) => `${n} plugini kuruldu.`,
+    doneRemove: (n) => `${n} plugini kaldırıldı.`,
+    target: 'Kurulum dizini',
+    empty: 'Eşleşen plugin bulunamadı.',
+    allBtn: 'Tümü',
+  } : {
+    searchPh: 'Search plugins (freeslop, apple, ghidra, mcp...)',
+    allCats: 'All categories',
+    install: 'Install',
+    remove: 'Remove',
+    installed: 'Installed',
+    doneInstall: (n) => `${n} plugin installed.`,
+    doneRemove: (n) => `${n} plugin removed.`,
+    target: 'Install directory',
+    empty: 'No matching plugins found.',
+    allBtn: 'All',
+  };
+
+  let curQ = '';
+  let curCat = '';
+  const initial = await api.plugins({});
+
+  viewRoot.innerHTML = `
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <input id="pl-search" class="input" style="flex:1;min-width:220px" placeholder="${esc(labels.searchPh)}" />
+      <select id="pl-cat" class="input" style="width:200px">
+        <option value="">${esc(labels.allCats)} (${initial.total})</option>
+        ${(initial.categories || []).map((c) => `<option value="${esc(c.id)}">${esc(c.id)} (${c.count})</option>`).join('')}
+      </select>
+    </div>
+    <div class="muted mono" style="font-size:11.5px;margin-bottom:12px">${esc(labels.target)}: ${esc(initial.installDir || '')}</div>
+    <div id="pl-grid" class="pack-grid"></div>
+  `;
+
+  const paint = (list) => {
+    const grid = document.getElementById('pl-grid');
+    if (!grid) return;
+    if (!list.length) {
+      grid.innerHTML = `<div class="muted">${esc(labels.empty)}</div>`;
+      return;
+    }
+    grid.innerHTML = list.map((p) => `
+      <div class="pack-card">
+        <div class="pack-card-head">
+          <span class="pack-title">${esc(p.name)}</span>
+          <span class="muted mono" style="font-size:11px">${esc(p.author || 'Papiniz')}</span>
+        </div>
+        <p class="pack-desc">${esc(p.description)}</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+          ${(p.skills || []).slice(0, 4).map((s) => `<span class="tag mono">/${esc(s)}</span>`).join('')}
+          ${p.installed ? `<span class="tag tag-ok">${esc(labels.installed)}</span>` : ''}
+        </div>
+        <div style="display:flex;gap:8px">
+          ${p.installed
+            ? `<button class="btn btn-quiet btn-sm" data-pl-rm="${esc(p.id)}">${esc(labels.remove)}</button>`
+            : `<button class="btn btn-primary btn-sm" data-pl-in="${esc(p.id)}">${esc(labels.install)}</button>`}
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('[data-pl-in]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-pl-in');
+        btn.disabled = true;
+        try {
+          await api.installPlugin(id);
+          showNotice(labels.doneInstall(id), 'ok');
+          await reload();
+        } catch (e) {
+          showNotice(e.message, 'error');
+          btn.disabled = false;
+        }
+      });
+    });
+    grid.querySelectorAll('[data-pl-rm]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-pl-rm');
+        btn.disabled = true;
+        try {
+          await api.removePlugin(id);
+          showNotice(labels.doneRemove(id), 'ok');
+          await reload();
+        } catch (e) {
+          showNotice(e.message, 'error');
+          btn.disabled = false;
+        }
+      });
+    });
+  };
+
+  const reload = async () => {
+    const res = await api.plugins({ q: curQ, category: curCat });
+    paint(res.plugins || []);
+  };
+
+  paint(initial.plugins || []);
+  document.getElementById('pl-search').addEventListener('input', (e) => { curQ = e.target.value.trim(); reload(); });
+  document.getElementById('pl-cat').addEventListener('change', (e) => { curCat = e.target.value; reload(); });
+}
+
 async function renderPrompts() {
   const isTr = cachedLang === 'tr';
   const labels = isTr ? {
@@ -1401,7 +1535,7 @@ async function renderSettings() {
         <label style="display:flex;flex-direction:column;gap:6px">
           <span style="font-weight:600">${esc(dict.promptsApi)}</span>
           <span class="muted" style="font-size:12.5px">${esc(dict.promptsApiSub)}</span>
-          <input id="set-prm-api" class="input mono" value="${esc(settings.promptsApiUrl || '')}" placeholder="https://orbit-prompts-api.yourname.workers.dev" />
+          <input id="set-prm-api" class="input mono" value="${esc(settings.promptsApiUrl || '')}" placeholder="https://..." />
         </label>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn btn-primary btn-sm" id="set-save-btn">${esc(dict.save)}</button>

@@ -1,0 +1,16 @@
+{
+  "name": "shader-math-optimizer",
+  "displayName": "GLSL / HLSL Shader Optimizer",
+  "version": "1.0.0",
+  "description": "Tight ALU/texture budgets, branchless hot paths, sRGB/linear accuracy, NaN/Inf guards, half/float precision discipline, and zero redundant taps.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /shader-math-optimizer on the active file or directory",
+    "Audit this task strictly with GLSL / HLSL Shader Optimizer standards",
+    "Produce a concise verification report using /shader-math-optimizer"
+  ]
+}

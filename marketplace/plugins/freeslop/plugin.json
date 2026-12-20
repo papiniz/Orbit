@@ -1,0 +1,17 @@
+{
+  "name": "freeslop",
+  "displayName": "freeslop",
+  "version": "1.4.0",
+  "description": "Papiniz anti-slop plugin inspired by Apple, Samsung, Netflix, Linear & Stripe craftsmanship: real typography, restrained native cursors, controlled blur/motion, upfront design discovery, RE (packers/VM devirt/anti-mutation), malware triage, and MCP engineering.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /freeslop-re to analyze this binary, driver, or obfuscated JS/Lua statically",
+    "Run /freeslop-malware to triage this sample safely and extract defanged IOCs + YARA",
+    "Run /freeslop-mcp to design or audit a least-privilege MCP server"
+  ]
+}

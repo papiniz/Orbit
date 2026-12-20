@@ -1,0 +1,16 @@
+{
+  "name": "blender-gltf-pipeline",
+  "displayName": "Blender to glTF Web Pipeline",
+  "version": "1.0.0",
+  "description": "Normalize scale/axes, texel density, ORM PBR packing, Geometry Nodes realization, Draco/Meshopt + KTX2 compression, and bpy validation checks.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /blender-gltf-pipeline on the active file or directory",
+    "Audit this task strictly with Blender to glTF Web Pipeline standards",
+    "Produce a concise verification report using /blender-gltf-pipeline"
+  ]
+}

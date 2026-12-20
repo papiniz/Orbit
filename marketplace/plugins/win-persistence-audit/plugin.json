@@ -1,0 +1,16 @@
+{
+  "name": "win-persistence-audit",
+  "displayName": "Windows Persistence Auditor",
+  "version": "1.0.0",
+  "description": "Read-only endpoint persistence inspection across Run/RunOnce keys, Startup folders, Scheduled Tasks, Services, WMI subscriptions, and Defender exclusions.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /win-persistence-audit on the active file or directory",
+    "Audit this task strictly with Windows Persistence Auditor standards",
+    "Produce a concise verification report using /win-persistence-audit"
+  ]
+}

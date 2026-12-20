@@ -1,0 +1,16 @@
+{
+  "name": "motion-physics-craft",
+  "displayName": "GPU Motion Physics Craft",
+  "version": "1.0.0",
+  "description": "Transform/opacity-only micro-interactions, 120-320ms calibrated curves, click-origin ripples, zero sibling flicker, and prefers-reduced-motion compliance.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /motion-physics-craft on the active file or directory",
+    "Audit this task strictly with GPU Motion Physics Craft standards",
+    "Produce a concise verification report using /motion-physics-craft"
+  ]
+}

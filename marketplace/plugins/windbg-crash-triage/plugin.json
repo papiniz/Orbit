@@ -1,0 +1,16 @@
+{
+  "name": "windbg-crash-triage",
+  "displayName": "WinDbg Crash & Stack Triage",
+  "version": "1.0.0",
+  "description": "Read-only WinDbg dump triage (!analyze -v, kP, lmvm, !pool, !irql, !locks) separating faulting frame from root caller with next verification steps.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /windbg-crash-triage on the active file or directory",
+    "Audit this task strictly with WinDbg Crash & Stack Triage standards",
+    "Produce a concise verification report using /windbg-crash-triage"
+  ]
+}

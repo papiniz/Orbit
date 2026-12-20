@@ -1,0 +1,16 @@
+{
+  "name": "windows-ci-diagnostics",
+  "displayName": "Windows CI & DSE Diagnostics",
+  "version": "1.0.0",
+  "description": "Read-only diagnostics for Secure Boot, VBS/HVCI, WDAC SiPolicy, CI Operational event IDs (3001/3002/3004/3076/3077), and legitimate signing chains.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /windows-ci-diagnostics on the active file or directory",
+    "Audit this task strictly with Windows CI & DSE Diagnostics standards",
+    "Produce a concise verification report using /windows-ci-diagnostics"
+  ]
+}

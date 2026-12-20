@@ -1,0 +1,16 @@
+{
+  "name": "mcp-schema-optimizer",
+  "displayName": "MCP Schema Token Optimizer",
+  "version": "1.0.0",
+  "description": "Shrink MCP tool schemas and output payloads using strict pagination, field selection, compact JSON, and progressive disclosure.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /mcp-schema-optimizer on the active file or directory",
+    "Audit this task strictly with MCP Schema Token Optimizer standards",
+    "Produce a concise verification report using /mcp-schema-optimizer"
+  ]
+}

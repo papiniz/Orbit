@@ -1,0 +1,16 @@
+{
+  "name": "sql-query-tuner",
+  "displayName": "SQL Schema & Query Tuner",
+  "version": "1.0.0",
+  "description": "Audit constraints, data types, N+1 loops, missing indexes, lock contention, and unbounded scans; supply concrete CREATE INDEX and EXPLAIN plans.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /sql-query-tuner on the active file or directory",
+    "Audit this task strictly with SQL Schema & Query Tuner standards",
+    "Produce a concise verification report using /sql-query-tuner"
+  ]
+}

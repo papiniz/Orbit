@@ -1,0 +1,16 @@
+{
+  "name": "vm-devirt-analyst",
+  "displayName": "VM Devirtualization Analyst",
+  "version": "1.0.0",
+  "description": "Analytical workflow for VM-based obfuscation: VIP/VSP entry mapping, semantic handler classification, IR lifting, and dead scratch elimination.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /vm-devirt-analyst on the active file or directory",
+    "Audit this task strictly with VM Devirtualization Analyst standards",
+    "Produce a concise verification report using /vm-devirt-analyst"
+  ]
+}

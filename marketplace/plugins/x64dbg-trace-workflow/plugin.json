@@ -1,0 +1,16 @@
+{
+  "name": "x64dbg-trace-workflow",
+  "displayName": "x64dbg Dynamic Trace Workflow",
+  "version": "1.0.0",
+  "description": "Methodical user-mode debugging using hardware/conditional log breakpoints, x64 ABI register inspection (RCX/RDX/R8/R9), and call-stack snapshots.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /x64dbg-trace-workflow on the active file or directory",
+    "Audit this task strictly with x64dbg Dynamic Trace Workflow standards",
+    "Produce a concise verification report using /x64dbg-trace-workflow"
+  ]
+}

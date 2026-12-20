@@ -1,0 +1,16 @@
+{
+  "name": "design-token-architect",
+  "displayName": "Design Token Architect",
+  "version": "1.0.0",
+  "description": "Three-tier CSS custom properties (primitive, semantic, component) with clean light/dark polarity and nested border-radius math.",
+  "author": {
+    "name": "Papiniz",
+    "url": "https://github.com/papiniz/Orbit"
+  },
+  "repository": "https://github.com/papiniz/Orbit",
+  "suggestedPrompts": [
+    "Run /design-token-architect on the active file or directory",
+    "Audit this task strictly with Design Token Architect standards",
+    "Produce a concise verification report using /design-token-architect"
+  ]
+}
