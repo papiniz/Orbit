@@ -1145,11 +1145,82 @@ async function openPackInstallDrawer(collectionId) {
     const btn = document.getElementById('pack-confirm-btn');
     btn.disabled = true;
     btn.textContent = t().wiz.installing;
-    await api.installCollection({ collectionId: col.id, agentIds, scope: 'global' });
-    showNotice(p.doneMsg(meta.title, agentIds.length), 'ok');
-    closeDrawer();
+    const skillIds = Array.from(new Set(col.skillIds || []));
+    let done = 0;
+    let ok = 0;
+    let fail = 0;
+    const job = showBgJob(meta.title);
+    job.update(0, skillIds.length, '');
+    await runParallelJobs(skillIds, 4, async (sid) => {
+      try {
+        const res = await api.installSkill({ skillId: sid, agentIds, scope: 'global' });
+        for (const it of res.results || []) { if (it.ok) ok += 1; else fail += 1; }
+      } catch { fail += 1; }
+      done += 1;
+      job.update(done, skillIds.length, sid);
+    });
+    const summary = p.doneMsg(meta.title, agentIds.length);
+    job.finish(`${summary} (${ok} ok${fail ? `, ${fail} err` : ''})`);
+    showNotice(summary, 'ok');
     renderView(activeView);
   });
+}
+
+function showBgJob(title) {
+  let dock = document.getElementById('bg-job-dock');
+  if (!dock) {
+    dock = document.createElement('div');
+    dock.id = 'bg-job-dock';
+    dock.className = 'bg-job-dock';
+    dock.innerHTML = `
+      <div class="bg-job-head"><span id="bg-job-title"></span><span id="bg-job-pct" class="mono muted">0%</span></div>
+      <div class="progress-track"><div id="bg-job-bar" class="progress-fill" style="width:0%"></div></div>
+      <div id="bg-job-sub" class="bg-job-sub mono"></div>
+    `;
+    document.body.appendChild(dock);
+    requestAnimationFrame(() => dock.classList.add('is-open'));
+  }
+  document.getElementById('bg-job-title').textContent = title;
+  document.getElementById('bg-job-pct').textContent = '0%';
+  document.getElementById('bg-job-bar').style.width = '0%';
+  document.getElementById('bg-job-sub').textContent = '';
+  return {
+    update(done, total, label) {
+      const pct = total > 0 ? Math.round((done / total) * 100) : 100;
+      const bar = document.getElementById('bg-job-bar');
+      const pctEl = document.getElementById('bg-job-pct');
+      const subEl = document.getElementById('bg-job-sub');
+      if (bar) bar.style.width = `${pct}%`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (subEl) subEl.textContent = `${done} / ${total} · ${label || ''}`;
+    },
+    finish(msg) {
+      const bar = document.getElementById('bg-job-bar');
+      const pctEl = document.getElementById('bg-job-pct');
+      const subEl = document.getElementById('bg-job-sub');
+      if (bar) bar.style.width = '100%';
+      if (pctEl) pctEl.textContent = '100%';
+      if (subEl) subEl.textContent = msg || '';
+      setTimeout(() => {
+        const d = document.getElementById('bg-job-dock');
+        if (d) { d.classList.remove('is-open'); setTimeout(() => d.remove(), 340); }
+      }, 2800);
+    },
+  };
+}
+
+async function runParallelJobs(items, concurrency, fn) {
+  let nextIdx = 0;
+  let done = 0;
+  const workers = Math.min(Math.max(concurrency, 1), items.length || 1);
+  await Promise.all(Array.from({ length: workers }, async () => {
+    while (nextIdx < items.length) {
+      const i = nextIdx;
+      nextIdx += 1;
+      await fn(items[i], i, () => done);
+      done += 1;
+    }
+  }));
 }
 
 async function renderPacks() {
@@ -1335,11 +1406,15 @@ async function renderPlugins() {
       btn.addEventListener('click', async () => {
         const id = btn.getAttribute('data-pl-in');
         btn.disabled = true;
+        const job = showBgJob(id);
+        job.update(0, 1, isTr ? 'kuruluyor...' : 'installing...');
         try {
           await api.installPlugin(id);
+          job.finish(labels.doneInstall(id));
           showNotice(labels.doneInstall(id), 'ok');
           await reload();
         } catch (e) {
+          job.finish(e.message);
           showNotice(e.message, 'error');
           btn.disabled = false;
         }
