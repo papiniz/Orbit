@@ -89,7 +89,7 @@ export default {
         binds.push(like, like, like);
       }
 
-      const sql = `SELECT id, title, model, type, is_jailbreak, content, author, created_at FROM prompts WHERE ${clauses.join(" AND ")} ORDER BY created_at DESC LIMIT 200`;
+      const sql = `SELECT id, title, model, type, is_jailbreak, content, author, COALESCE(likes, 0) AS likes, created_at FROM prompts WHERE ${clauses.join(" AND ")} ORDER BY created_at DESC LIMIT 200`;
       const stmt = env.DB.prepare(sql);
       const { results } = binds.length ? await stmt.bind(...binds).all() : await stmt.all();
 
@@ -101,6 +101,7 @@ export default {
         isJailbreak: Boolean(row.is_jailbreak),
         content: row.content,
         author: row.author,
+        likes: Number(row.likes || 0),
         createdAt: row.created_at,
       }));
       return json({ prompts, total: prompts.length });
@@ -134,6 +135,14 @@ export default {
         ok: true,
         prompt: { id, title, model, type, isJailbreak: Boolean(isJailbreak), content, author, createdAt },
       }, 201);
+    }
+
+    if (request.method === "POST" && path.startsWith("/prompts/") && path.endsWith("/like")) {
+      const id = path.slice("/prompts/".length, -"/like".length);
+      if (!id) return json({ error: "Invalid prompt id" }, 400);
+      await env.DB.prepare("UPDATE prompts SET likes = COALESCE(likes, 0) + 1 WHERE id = ?").bind(id).run();
+      const row = await env.DB.prepare("SELECT COALESCE(likes, 0) AS likes FROM prompts WHERE id = ?").bind(id).first();
+      return json({ ok: true, id, likes: Number(row?.likes || 0) });
     }
 
     if (request.method === "DELETE" && path.startsWith("/prompts/")) {

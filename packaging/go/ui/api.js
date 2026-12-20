@@ -29,6 +29,18 @@ export const api = {
   },
   installPlugin: (pluginId) => request('/api/plugins/install', { method: 'POST', body: JSON.stringify({ pluginId }) }),
   removePlugin: (pluginId) => request('/api/plugins/remove', { method: 'POST', body: JSON.stringify({ pluginId }) }),
+  pluginDetail: (id) => request(`/api/plugins/${encodeURIComponent(id)}`),
+  appstore: (params = {}) => {
+    const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v)).toString();
+    return request(`/api/appstore${query ? `?${query}` : ''}`);
+  },
+  openAppUrl: (url) => request('/api/appstore/open', { method: 'POST', body: JSON.stringify({ url }) }),
+  wingetInstall: (wingetId) => request('/api/appstore/winget', { method: 'POST', body: JSON.stringify({ wingetId }) }),
+  doctor: () => request('/api/doctor'),
+  exportProfile: () => request('/api/profile/export'),
+  importProfile: (payload) => request('/api/profile/import', { method: 'POST', body: JSON.stringify(payload) }),
+  search: (q) => request(`/api/search?q=${encodeURIComponent(q)}`),
+  likePrompt: (id) => request(`/api/prompts/${encodeURIComponent(id)}/like`, { method: 'POST', body: '{}' }),
   mcp: (params = {}) => {
     const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v)).toString();
     return request(`/api/mcp${query ? `?${query}` : ''}`);

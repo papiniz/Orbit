@@ -120,6 +120,7 @@ type AppServer struct {
 	collections []CollectionDef
 	mcpServers  []McpDef
 	plugins     []PluginDef
+	apps        []AppStoreItem
 	blacklist   BlacklistFile
 	blockedIDs  map[string]BlacklistEntry
 	zipStore    mktZipStore
@@ -538,6 +539,7 @@ func (a *AppServer) loadCatalogs() {
 	} else {
 		a.plugins = plEmb
 	}
+	a.loadAppStore()
 
 	var bl BlacklistFile
 	if b := a.readCatalogFile(filepath.Join("marketplace", "security", "blacklist.json"), "catalog/blacklist.json"); len(b) > 0 {
@@ -1043,6 +1045,112 @@ func (a *AppServer) handler() http.Handler {
 				out = append(out, map[string]any{"skillId": sid, "results": rs})
 			}
 			writeJSON(w, 200, map[string]any{"collectionId": col.ID, "results": out})
+
+		case r.Method == "GET" && p == "/api/appstore":
+			q := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
+			cat := strings.TrimSpace(r.URL.Query().Get("category"))
+			cats := map[string]int{}
+			filtered := make([]AppStoreItem, 0, 120)
+			for _, it := range a.apps {
+				cats[it.Category]++
+				if cat != "" && it.Category != cat {
+					continue
+				}
+				if q != "" && !strings.Contains(strings.ToLower(it.ID+" "+it.Name+" "+it.Description+" "+it.Publisher+" "+it.Requirements), q) {
+					continue
+				}
+				filtered = append(filtered, it)
+			}
+			limit := 120
+			if len(filtered) > limit {
+				filtered = filtered[:limit]
+			}
+			writeJSON(w, 200, map[string]any{"apps": filtered, "total": len(a.apps), "matched": len(filtered), "categories": sortCounts(cats)})
+
+		case r.Method == "POST" && p == "/api/appstore/open":
+			body := readBody(r)
+			if err := openURLInBrowser(asString(body, "url")); err != nil {
+				writeJSON(w, 400, map[string]any{"error": err.Error()})
+				return
+			}
+			writeJSON(w, 200, map[string]any{"ok": true})
+
+		case r.Method == "POST" && p == "/api/appstore/winget":
+			body := readBody(r)
+			if err := launchWingetInstall(asString(body, "wingetId")); err != nil {
+				writeJSON(w, 400, map[string]any{"error": err.Error()})
+				return
+			}
+			writeJSON(w, 200, map[string]any{"ok": true})
+
+		case r.Method == "GET" && strings.HasPrefix(p, "/api/plugins/"):
+			id := strings.TrimPrefix(p, "/api/plugins/")
+			prev, ok := a.readPluginPreview(id)
+			if !ok {
+				writeJSON(w, 404, map[string]any{"error": "plugin bulunamadi"})
+				return
+			}
+			writeJSON(w, 200, prev)
+
+		case r.Method == "GET" && p == "/api/doctor":
+			writeJSON(w, 200, a.runDoctor())
+
+		case r.Method == "GET" && p == "/api/profile/export":
+			writeJSON(w, 200, a.exportProfile())
+
+		case r.Method == "POST" && p == "/api/profile/import":
+			body := readBody(r)
+			if stMap, ok := body["settings"].(map[string]any); ok {
+				a.store.mu.Lock()
+				for k, v := range stMap {
+					a.store.state.Settings[k] = v
+				}
+				_ = a.store.saveLocked()
+				a.store.mu.Unlock()
+			}
+			installedPls := 0
+			if rawPls, ok := body["installedPlugins"].([]any); ok {
+				plRoot := filepath.Join(homeDir(), ".gemini", "config", "plugins")
+				for _, x := range rawPls {
+					id, ok := x.(string)
+					if !ok || !safeIDRe.MatchString(id) {
+						continue
+					}
+					dst := filepath.Join(plRoot, id)
+					srcDisk := filepath.Join(a.orbitRoot, "marketplace", "plugins", id)
+					if exists(filepath.Join(srcDisk, "plugin.json")) {
+						_ = copyDir(srcDisk, dst)
+						installedPls++
+					} else if zp := a.marketplaceZipPath(); zp != "" && a.zipStore.extractPlugin(zp, id, dst) {
+						installedPls++
+					}
+				}
+			}
+			writeJSON(w, 200, map[string]any{"ok": true, "installedPlugins": installedPls})
+
+		case r.Method == "GET" && p == "/api/search":
+			writeJSON(w, 200, a.globalSearch(r.URL.Query().Get("q")))
+
+		case r.Method == "POST" && strings.HasPrefix(p, "/api/prompts/") && strings.HasSuffix(p, "/like"):
+			id := strings.TrimSuffix(strings.TrimPrefix(p, "/api/prompts/"), "/like")
+			a.store.mu.Lock()
+			remoteURL := resolvePromptsAPIURL(a.store.state.Settings)
+			a.store.mu.Unlock()
+			if remoteURL == "" {
+				writeJSON(w, 400, map[string]any{"error": "remote prompts API unavailable"})
+				return
+			}
+			client := &http.Client{Timeout: 8 * time.Second}
+			resp, err := client.Post(remoteURL+"/prompts/"+url.PathEscape(id)+"/like", "application/json", nil)
+			if err != nil {
+				writeJSON(w, 502, map[string]any{"error": err.Error()})
+				return
+			}
+			defer resp.Body.Close()
+			raw, _ := io.ReadAll(resp.Body)
+			w.Header().Set("Content-Type", "application/json; charset=utf-8")
+			w.WriteHeader(resp.StatusCode)
+			_, _ = w.Write(raw)
 
 		case r.Method == "GET" && p == "/api/plugins":
 			q := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))

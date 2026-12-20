@@ -14,8 +14,10 @@ const I18N = {
       skills: 'Yetenekler',
       packs: 'Paketler',
       plugins: 'Pluginler',
+      appstore: 'App Store',
       prompts: 'Promptlar',
       mcp: 'Bağlantılar',
+      doctor: 'Sistem doktoru',
       security: 'Güvenlik ve yedek',
       settings: 'Ayarlar',
     },
@@ -34,8 +36,10 @@ const I18N = {
       skills: ['Yetenekler', 'Orijinal GitHub kaynaklarından indirilen yetenekleri incele ve kur'],
       packs: ['Paketler', 'İhtiyacına göre hazırlanmış hazır yetenek setlerini tek seferde kur'],
       plugins: ['Pluginler', 'Antigravity için slash komutlu yerel pluginleri tek tıkla kur ve yönet'],
+      appstore: ['App Store', '918 doğrulanmış araç — resmi indirme linkleri, gereksinimler ve winget desteği'],
       prompts: ['Promptlar', 'Model, tür ve jailbreak etiketine göre prompt paylaş ve sakla'],
       mcp: ['Bağlantılar', 'Araçlarına dosya, tarayıcı, veritabanı ve servis bağlantıları ekle'],
+      doctor: ['Sistem doktoru', 'Geliştirme araçları, bağımlılıklar ve profil yedekleme/geri yükleme'],
       security: ['Güvenlik ve yedek', 'Yapılan tüm değişikliklerin yedeğini gör ve tek tıkla geri al'],
       settings: ['Ayarlar', 'Dil, görünüm teması, varsayılan proje klasörü ve sihirbaz'],
     },
@@ -227,8 +231,10 @@ const I18N = {
       skills: 'Skills',
       packs: 'Packs',
       plugins: 'Plugins',
+      appstore: 'App Store',
       prompts: 'Prompts',
       mcp: 'Connections',
+      doctor: 'Doctor',
       security: 'Security & backups',
       settings: 'Settings',
     },
@@ -247,8 +253,10 @@ const I18N = {
       skills: ['Skills', 'Browse original upstream GitHub skills and install in one click'],
       packs: ['Packs', 'Install curated skill bundles tailored to your workflow'],
       plugins: ['Plugins', 'Browse and install native slash-command plugins for Antigravity in one click'],
+      appstore: ['App Store', '918 verified tools from official upstream links with requirements and winget'],
       prompts: ['Prompts', 'Upload, tag, and filter prompts by AI model, type, and jailbreak flag'],
       mcp: ['Connections', 'Add filesystem, browser, database, and service tools via MCP'],
+      doctor: ['Doctor', 'System dependencies, agent health checks, and profile export/import'],
       security: ['Security & backups', 'Inspect backups and restore any previous state in one click'],
       settings: ['Settings', 'Language, theme, default project folder, and setup wizard'],
     },
@@ -882,8 +890,10 @@ async function renderView(view) {
     else if (view === 'skills') await renderSkills();
     else if (view === 'packs') await renderPacks();
     else if (view === 'plugins') await renderPlugins();
+    else if (view === 'appstore') await renderAppStore();
     else if (view === 'prompts') await renderPrompts();
     else if (view === 'mcp') await renderMcp();
+    else if (view === 'doctor') await renderDoctor();
     else if (view === 'security') await renderSecurity();
     else if (view === 'settings') await renderSettings();
   } catch (err) {
@@ -1289,7 +1299,7 @@ async function renderPlugins() {
     grid.innerHTML = filtered.map((p) => `
       <article class="pl-card ${p.installed ? 'is-installed' : ''}" data-pl-card="${esc(p.id)}">
         <div class="pl-card-head">
-          <div class="pl-title">${esc(p.name)}</div>
+          <div class="pl-title" data-pl-prev="${esc(p.id)}" style="cursor:pointer">${esc(p.name)}</div>
           <span class="pl-author mono">${esc(p.author || 'Papiniz')}</span>
         </div>
         <div class="pl-cat">${esc(p.category || 'general')}</div>
@@ -1306,6 +1316,20 @@ async function renderPlugins() {
         </div>
       </article>
     `).join('');
+
+    grid.querySelectorAll('[data-pl-prev]').forEach((el) => {
+      el.addEventListener('click', async () => {
+        try {
+          const d = await api.pluginDetail(el.dataset.plPrev);
+          openDrawer(d.plugin?.name || el.dataset.plPrev, `
+            <div class="muted mono" style="font-size:11.5px;margin-bottom:10px">${esc(d.plugin?.author || '')} · v${esc(d.plugin?.version || '1.0.0')} · ${esc(d.plugin?.category || '')}</div>
+            <pre class="doc-preview selectable">${esc(d.previewMd || d.pluginJson || '')}</pre>
+          `);
+        } catch (e) {
+          showNotice(e.message, 'error');
+        }
+      });
+    });
 
     grid.querySelectorAll('[data-pl-in]').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -1370,6 +1394,262 @@ async function renderPlugins() {
     }
   });
 }
+
+async function renderAppStore() {
+  const isTr = cachedLang === 'tr';
+  const labels = isTr ? {
+    searchPh: 'Uygulama ara (ghidra, die, x64dbg, wireshark, vscode...)',
+    allCats: 'Tüm kategoriler',
+    all: 'Tümü',
+    favs: 'Favoriler',
+    open: 'Resmi İndir',
+    wg: 'winget Kur',
+    req: 'Gereksinim',
+    showing: (m, t) => `${m} / ${t} uygulama · resmi kaynaklardan indirilir`,
+    empty: 'Eşleşen uygulama bulunamadı.',
+    started: (n) => `${n} için winget kurulumu başlatıldı.`,
+  } : {
+    searchPh: 'Search apps (ghidra, die, x64dbg, wireshark, vscode...)',
+    allCats: 'All categories',
+    all: 'All',
+    favs: 'Favorites',
+    open: 'Official Download',
+    wg: 'Install (winget)',
+    req: 'Requirements',
+    showing: (m, t) => `${m} / ${t} apps · fetched directly from official sources`,
+    empty: 'No matching apps found.',
+    started: (n) => `Launched winget install for ${n}.`,
+  };
+
+  let curQ = '';
+  let curCat = '';
+  let onlyFav = false;
+  let favSet = new Set();
+  try { favSet = new Set(JSON.parse(localStorage.getItem('orbit-fav-apps') || '[]')); } catch {}
+  const saveFavs = () => localStorage.setItem('orbit-fav-apps', JSON.stringify(Array.from(favSet)));
+
+  const initial = await api.appstore({});
+  viewRoot.innerHTML = `
+    <div class="pl-toolbar">
+      <input id="as-q" class="input pl-search" placeholder="${esc(labels.searchPh)}" />
+      <select id="as-cat" class="input pl-select">
+        <option value="">${esc(labels.allCats)} (${initial.total})</option>
+        ${(initial.categories || []).map((c) => `<option value="${esc(c.id)}">${esc(c.id)} (${c.count})</option>`).join('')}
+      </select>
+      <div class="pl-seg">
+        <button type="button" class="pl-seg-btn active" id="as-all">${esc(labels.all)}</button>
+        <button type="button" class="pl-seg-btn" id="as-fav">${esc(labels.favs)}</button>
+      </div>
+    </div>
+    <div class="pl-meta"><span id="as-meta"></span></div>
+    <div id="as-grid" class="pl-grid"></div>
+  `;
+
+  const paint = (list, total) => {
+    const grid = document.getElementById('as-grid');
+    const meta = document.getElementById('as-meta');
+    if (!grid) return;
+    const rows = onlyFav ? list.filter((a) => favSet.has(a.id)) : list;
+    if (meta) meta.textContent = labels.showing(rows.length, total);
+    if (!rows.length) {
+      grid.innerHTML = `<div class="muted">${esc(labels.empty)}</div>`;
+      return;
+    }
+    grid.innerHTML = rows.map((a) => {
+      const initials = (a.name || '?').slice(0, 2).toUpperCase();
+      const iconUrl = a.githubOwner
+        ? `https://github.com/${encodeURIComponent(a.githubOwner)}.png?size=64`
+        : a.iconDomain ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(a.iconDomain)}&sz=64` : '';
+      const pinned = favSet.has(a.id);
+      return `
+        <article class="pl-card">
+          <div class="app-card-head">
+            <div class="app-icon-box">
+              ${iconUrl ? `<img src="${esc(iconUrl)}" alt="" loading="lazy" onerror="this.remove();this.parentElement.textContent='${esc(initials)}'" />` : esc(initials)}
+            </div>
+            <div style="flex:1;min-width:0">
+              <div class="pl-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(a.name)}</div>
+              <div class="pl-cat">${esc(a.publisher)} · ${esc(a.category)}</div>
+            </div>
+            <button type="button" class="pin-btn ${pinned ? 'active' : ''}" data-as-pin="${esc(a.id)}">${pinned ? 'PINNED' : 'PIN'}</button>
+          </div>
+          <p class="pl-desc">${esc(a.description)}</p>
+          <div class="app-req">${esc(labels.req)}: ${esc(a.requirements || 'Windows 10/11')}</div>
+          <div class="pl-foot">
+            <span class="muted mono" style="font-size:10.5px">${esc(a.license || '')}</span>
+            <div style="display:flex;gap:6px">
+              ${a.wingetId ? `<button type="button" class="btn btn-quiet btn-sm" data-as-wg="${esc(a.wingetId)}" data-as-name="${esc(a.name)}">${esc(labels.wg)}</button>` : ''}
+              <button type="button" class="btn btn-primary btn-sm" data-as-open="${esc(a.url)}">${esc(labels.open)}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-as-pin]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const id = b.dataset.asPin;
+        if (favSet.has(id)) favSet.delete(id);
+        else favSet.add(id);
+        saveFavs();
+        b.classList.toggle('active', favSet.has(id));
+        b.textContent = favSet.has(id) ? 'PINNED' : 'PIN';
+        if (onlyFav) reload();
+      });
+    });
+    grid.querySelectorAll('[data-as-open]').forEach((b) => {
+      b.addEventListener('click', () => api.openAppUrl(b.dataset.asOpen).catch((e) => showNotice(e.message, 'error')));
+    });
+    grid.querySelectorAll('[data-as-wg]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        try {
+          await api.wingetInstall(b.dataset.asWg);
+          showNotice(labels.started(b.dataset.asName), 'ok');
+        } catch (e) {
+          showNotice(e.message, 'error');
+        }
+      });
+    });
+  };
+
+  const reload = async () => {
+    const r = await api.appstore({ q: curQ, category: curCat });
+    paint(r.apps || [], r.total || 0);
+  };
+
+  paint(initial.apps || [], initial.total || 0);
+  document.getElementById('as-q').addEventListener('input', (e) => { curQ = e.target.value.trim(); reload(); });
+  document.getElementById('as-cat').addEventListener('change', (e) => { curCat = e.target.value; reload(); });
+  document.getElementById('as-all').addEventListener('click', (e) => {
+    onlyFav = false;
+    e.currentTarget.classList.add('active');
+    document.getElementById('as-fav').classList.remove('active');
+    reload();
+  });
+  document.getElementById('as-fav').addEventListener('click', (e) => {
+    onlyFav = true;
+    e.currentTarget.classList.add('active');
+    document.getElementById('as-all').classList.remove('active');
+    reload();
+  });
+}
+
+async function renderDoctor() {
+  const isTr = cachedLang === 'tr';
+  const d = await api.doctor();
+  viewRoot.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+      <div class="muted mono" style="font-size:12.5px">
+        ${isTr ? `Araçlar: ${d.okCount}/${d.totalTools} hazır · Algılanan ajanlar: ${d.detectedAgents}/${d.totalAgents}` : `Tools: ${d.okCount}/${d.totalTools} ready · Detected agents: ${d.detectedAgents}/${d.totalAgents}`}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-quiet btn-sm" id="doc-export">${isTr ? 'Profili dışa aktar' : 'Export profile'}</button>
+        <label class="btn btn-quiet btn-sm" style="cursor:pointer">
+          ${isTr ? 'Profil içe aktar' : 'Import profile'}
+          <input type="file" id="doc-import" accept=".json" hidden />
+        </label>
+      </div>
+    </div>
+    <div class="doc-grid">
+      ${(d.tools || []).map((t) => `
+        <div class="doc-card">
+          <div class="doc-row-top">
+            <span>${esc(t.name)}</span>
+            <span class="${t.ok ? 'doc-ok' : 'doc-miss'} mono">${t.ok ? 'OK' : 'MISSING'}</span>
+          </div>
+          <div class="muted" style="font-size:12px">${esc(t.role)}</div>
+          <div class="mono muted" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.version || t.bin)}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('doc-export').addEventListener('click', async () => {
+    const prof = await api.exportProfile();
+    const blob = new Blob([JSON.stringify(prof, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'orbit-profile.json';
+    a.click();
+    showNotice(isTr ? 'orbit-profile.json indirildi.' : 'orbit-profile.json exported.', 'ok');
+  });
+
+  document.getElementById('doc-import').addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      const payload = JSON.parse(await f.text());
+      const res = await api.importProfile(payload);
+      showNotice(isTr ? `Profil içe aktarıldı (${res.installedPlugins || 0} plugin).` : `Profile imported (${res.installedPlugins || 0} plugins).`, 'ok');
+    } catch (err) {
+      showNotice(err.message, 'error');
+    }
+  });
+}
+
+function openCommandPalette() {
+  if (document.getElementById('cmdk-backdrop')) return;
+  const isTr = cachedLang === 'tr';
+  const wrap = document.createElement('div');
+  wrap.id = 'cmdk-backdrop';
+  wrap.className = 'cmdk-backdrop';
+  wrap.innerHTML = `
+    <div class="cmdk-box" role="dialog" aria-modal="true">
+      <input id="cmdk-input" class="cmdk-input" placeholder="${isTr ? 'Skill, plugin, uygulama, MCP veya sekme ara... (Esc kapatır)' : 'Search skills, plugins, apps, MCP, or views... (Esc to close)'}" />
+      <div id="cmdk-list" class="cmdk-list"></div>
+    </div>
+  `;
+  document.body.appendChild(wrap);
+  const input = document.getElementById('cmdk-input');
+  const list = document.getElementById('cmdk-list');
+  const close = () => { wrap.remove(); window.removeEventListener('keydown', onEsc); };
+  const onEsc = (e) => { if (e.key === 'Escape') close(); };
+  window.addEventListener('keydown', onEsc);
+  wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
+
+  const renderViews = () => {
+    const navs = ['home', 'agents', 'skills', 'packs', 'plugins', 'appstore', 'prompts', 'mcp', 'doctor', 'security', 'settings'];
+    list.innerHTML = `<div class="cmdk-group">${isTr ? 'Sekmeler' : 'Views'}</div>` +
+      navs.map((v) => `<button type="button" class="cmdk-item" data-go="${v}"><span>${esc(t().nav[v] || v)}</span><span class="mono muted">${v}</span></button>`).join('');
+    list.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { close(); renderView(b.dataset.go); }));
+  };
+
+  let timer;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    if (!q) { renderViews(); return; }
+    timer = setTimeout(async () => {
+      const r = await api.search(q);
+      let html = '';
+      if (r.apps?.length) {
+        html += `<div class="cmdk-group">App Store</div>` + r.apps.map((a) => `<button type="button" class="cmdk-item" data-open-url="${esc(a.url)}"><span>${esc(a.name)}</span><span class="mono muted">${esc(a.category)}</span></button>`).join('');
+      }
+      if (r.plugins?.length) {
+        html += `<div class="cmdk-group">Plugins</div>` + r.plugins.map((p) => `<button type="button" class="cmdk-item" data-go="plugins"><span>${esc(p.name)}</span><span class="mono muted">${esc(p.category)}</span></button>`).join('');
+      }
+      if (r.skills?.length) {
+        html += `<div class="cmdk-group">Skills</div>` + r.skills.map((s) => `<button type="button" class="cmdk-item" data-go="skills"><span>${esc(s.name)}</span><span class="mono muted">${esc(s.category)}</span></button>`).join('');
+      }
+      if (r.mcp?.length) {
+        html += `<div class="cmdk-group">MCP</div>` + r.mcp.map((m) => `<button type="button" class="cmdk-item" data-go="mcp"><span>${esc(m.name)}</span><span class="mono muted">${esc(m.category)}</span></button>`).join('');
+      }
+      list.innerHTML = html || `<div class="muted" style="padding:12px">${isTr ? 'Sonuç yok.' : 'No results.'}</div>`;
+      list.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { close(); renderView(b.dataset.go); }));
+      list.querySelectorAll('[data-open-url]').forEach((b) => b.addEventListener('click', () => { close(); api.openAppUrl(b.dataset.openUrl); }));
+    }, 120);
+  });
+
+  renderViews();
+  input.focus();
+}
+
+window.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    openCommandPalette();
+  }
+});
 
 async function renderPrompts() {
   const isTr = cachedLang === 'tr';
@@ -1437,11 +1717,24 @@ async function renderPrompts() {
           <div class="muted" style="font-size:11.5px;margin-top:4px">${esc(p.author || 'Papiniz')}</div>
         </div>
         <div class="list-row-actions">
+          <button class="btn btn-quiet btn-sm" data-prm-like="${esc(p.id)}">+1 (${Number(p.likes || 0)})</button>
           <button class="btn btn-secondary btn-sm" data-prm-copy="${esc(p.id)}">${esc(labels.copy)}</button>
           <button class="btn btn-danger btn-sm" data-prm-del="${esc(p.id)}">${esc(labels.del)}</button>
         </div>
       </div>
     `).join('');
+    el.querySelectorAll('[data-prm-like]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        try {
+          const r = await api.likePrompt(btn.dataset.prmLike);
+          btn.textContent = `+1 (${Number(r.likes || 0)})`;
+        } catch (e) {
+          showNotice(e.message, 'error');
+        }
+        btn.disabled = false;
+      });
+    });
     el.querySelectorAll('[data-prm-copy]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const hit = res.prompts.find((x) => x.id === btn.dataset.prmCopy);
